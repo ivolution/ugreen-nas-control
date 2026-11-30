@@ -3,9 +3,9 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "ugreen-nas-control">
 <!ENTITY author    "Alexander Schubert, Jens Thomas">
-<!ENTITY version   "5.7.0">
+<!ENTITY version   "5.8.0">
 <!ENTITY launch    "Settings/UGREENNASControl">
-<!ENTITY releaseURL "https://github.com/ugreen-nas-control/ugreen-nas-control/releases/download/v5.7.0">
+<!ENTITY releaseURL "https://github.com/ugreen-nas-control/ugreen-nas-control/releases/download/v5.8.0">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/ugreen-nas-control/ugreen-nas-control/main/plugin/ugreen-nas-control.plg">
 <!ENTITY bootDIR   "/boot/config/plugins/&name;">
 <!ENTITY srcDIR    "&bootDIR;/&version;">
@@ -23,6 +23,19 @@
 >
 
 <CHANGES>
+
+### 5.8.0
+- Temperatures can be shown in °F: a Temperature unit setting on the Settings page changes the display, and a switch adds the other unit in brackets; fan curves, limits and MQTT stay in °C. Thanks to [jmsaham](https://github.com/jmsaham) for the request (#338).
+- Use the actual default-route interface for gateway neighbour checks, including Unraid's shim-br0; keep the physical uplink for network LED speed/activity. Beep conflict errors no longer claim root is needed. First-time LED enabling initializes status mode and a steady white power LED only when settings are absent or empty, preserving existing and imported settings. Reported by [deiviest](https://github.com/deiviest) (#332, #333, #334).
+- LED commands poll for a delayed controller acknowledgement before resending, while still reporting commands that exhaust their retries. Addresses a timing weakness investigated after [halloleo](https://github.com/halloleo)'s DXP8800 Ultra report ([#340](https://github.com/ugreen-nas-control/ugreen-nas-control/issues/340)); confirmation on that hardware is still needed.
+- DXP4800 Plus case view: each RAM label now sits next to its own socket and the hint calls DIMM1 the front socket, so DIMM1 and DIMM2 are no longer mixed up. Reported by [ivolution](https://github.com/ivolution), who also proposed the clearer socket labels (#297).
+- Power on after AC loss: IT8613E models (DXP2800, DXP4800, DXP4800 Plus/Pro, DXP6800 Pro, DXP8800 Plus) write the saved choice back at every boot, because the BIOS set its own default again at each start. Reported by [manilx](https://github.com/manilx).
+- Fans: on the DXP4800 Plus/Pro and the other probed IT8613E models, the minimum speed, the targets shown and "Measure fans" now use the 25 % floor the fan chip already enforces. Reported by [bram-van](https://github.com/bram-van).
+- DXP2800 GT: the CS201x LEDs are confirmed working with `cs201x_leds="1"` in leds.cfg, and diag no longer lists that key as unknown. Thanks to [nlvw](https://github.com/nlvw) for testing and reporting (#366).
+- DXP8800 Ultra: record LED colour and Identify bay-order confirmation, with intermittent controller errors still open; skip fan startup on models without fan control. Thanks to [halloleo](https://github.com/halloleo) for testing and reporting [#293](https://github.com/ugreen-nas-control/ugreen-nas-control/issues/293).
+- Document concise support replies, explicit credit for code and non-code contributions, release follow-ups, fan safety-floor diagnosis and hardware test evidence.
+- Release cleanup also posts the publication link and removes the waiting label when GitHub already closed an issue from a release merge's closing keyword.
+- Release notes preserve the changelog's reporter and testing acknowledgements and list commit authors and co-authors, including contributors whose work was incorporated through another person's PR.
 
 ### 5.7.0
 - MQTT: a card on the Settings page sets the broker, login, topic name and interval and what a display may control, shows whether the publisher is connected and tests a connection.
@@ -208,22 +221,16 @@
 - Models without fan control show no fan controller chip in the title row
 - Scripts: install-dev.sh installs into a staging folder first, plg-hashes.py reports what it could not hash and exits 0 after a normal refresh, the test harness listens on localhost only
 
-### 3.4
-- Models without fan control (all but DXP6800 Pro and DXP4800 GT): no fan card, no "fan mode" tile and no "fan controller not usable" warning on the overview any more; Settings explains that there is no fan control for the model and no switch is needed
-- DXP8800 Plus: the rear view drawn after a photo of the device: one wide mesh with the UGREEN lettering and the two fans behind it, the PCIe slot, HDMI, USB 3.2, two USB 2.0, the two LAN ports, reset and the power inlet
-- DXP4800 GT: the rear view is the chassis of the DXP4800 Plus (mesh with the fan behind it, the ports in one row, two 10G LAN ports)
-- Case view of the DXP4800 family, DXP4800 GT, DXP2800 and DXP8800 Plus: the LEDs sit below the bays as on the DXP6800 Pro (no separate LED strip next to the LAN LED any more)
-
 </CHANGES>
 
 <!-- All plugin files in one archive (web files, the one Go binary and the links to it at their install-relative paths), cached on
      the boot device (/boot: USB flash drive or SSD) per version so a reboot needs no network.
      The plugin manager checks the SHA256 of the download (MD5 is kept for Community Applications). -->
 
-<FILE Name="&srcDIR;/ugreen-nas-control-5.7.0.tar.xz">
-<URL>&releaseURL;/ugreen-nas-control-5.7.0.tar.xz</URL>
-<SHA256>4b2628ac635a4bd6c0d48c1aa24554f150264da2a3c1f22a5e4ffdb4c36b7b2e</SHA256>
-<MD5>9b50d895a37b59f030247ad71d3117d2</MD5>
+<FILE Name="&srcDIR;/ugreen-nas-control-5.8.0.tar.xz">
+<URL>&releaseURL;/ugreen-nas-control-5.8.0.tar.xz</URL>
+<SHA256>73e4d769692caf11d1f42ccc767dedf8da3fbcb16b44a869b65a3ee8d063e526</SHA256>
+<MD5>056f2831532d07bb82038ca8fe2d33fd</MD5>
 </FILE>
 
 <!-- ========================================================= -->
@@ -236,7 +243,7 @@
 NAME="&name;"
 VERSION="&version;"
 BOOT_DIR="&bootDIR;"
-ARCHIVE="&srcDIR;/ugreen-nas-control-5.7.0.tar.xz"
+ARCHIVE="&srcDIR;/ugreen-nas-control-5.8.0.tar.xz"
 EXEC_FILES="backend/ugreen-nas event/stopping"
 DATA_FILES="api.php UGREENNASControl.page UGREENNASDashboard.page images/ugreen-nas-control.png icons/ugreen-nas-control.png README.md LICENSE third-party.md include/diag.php include/lang.php include/fan_v2.php include/fan_schedule.php include/fan_history.php include/fan_inputs.php include/fan_profile.php include/fan_probe.php include/fan_backlight.php include/panel.php include/power_ac.php include/mqtt.php css/app.css css/fan-inputs.css css/fan-schedule.css css/fan-history.css css/fan-tools.css js/i18n.js js/app.js js/ledfx.js js/dash.js led/api.php led/css/app.css led/js/app.js led/js/i18n.js led/include/views.php css/led-embed.css led/images/ugreen-led-control.png"
 # Symbolic links, "path=target": the tool names are links to the one binary backend/ugreen-nas.
