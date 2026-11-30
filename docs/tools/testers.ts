@@ -20,7 +20,8 @@ export const TESTERS: { login: string; did: string }[] = [
     { login: 'halloleo', did: 'DXP8800 Ultra: diagnostics, LED colour and Identify bay-order confirmation, probe and update error reports (#293, #340)' },
     { login: 'jmsaham', did: 'Fahrenheit display request (#338)' },
     { login: 'NotRetarded', did: 'Unassigned Devices standby LED idea and confirmation (#146), DXP6800 Pro fan report (#348)' },
-    { login: 'rogvalinger-ops', did: 'DXP4800 testing, dual-LAN and single-RAM-slot corrections with photos (#299)' }
+    { login: 'rogvalinger-ops', did: 'DXP4800 testing, dual-LAN and single-RAM-slot corrections with photos (#299)' },
+    { login: 'nlvw', did: 'DXP2800 GT: LED confirmation and model report (#366)' }
 ];
 
 /** Testers on the Unraid forum without a known GitHub account: named, not linked. */

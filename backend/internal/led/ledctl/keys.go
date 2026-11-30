@@ -16,6 +16,7 @@ var staticKeys = []string{
 	"night_enabled", "night_action", "night_start", "night_end", "night_brightness",
 	"netdev_status", "netdev_speed_enabled",
 	"fx_name", "fx_leds", "fx_speed", "fx_reverse", "fx_idle",
+	"cs201x_leds", "lpss_leds", // read by internal/led/chip
 }
 
 var (
