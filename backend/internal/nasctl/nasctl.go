@@ -4,6 +4,8 @@ package nasctl
 
 import (
 	"bytes"
+	"cmp"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -16,6 +18,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ugreen-nas-control/ugreen-nas-control/internal/fan"
 	"github.com/ugreen-nas-control/ugreen-nas-control/internal/fan/conflict"
 	"github.com/ugreen-nas-control/ugreen-nas-control/internal/fsx"
 	"github.com/ugreen-nas-control/ugreen-nas-control/internal/panel"
@@ -257,13 +260,37 @@ func probeError(probe string) string {
 
 // start: the failure of the publisher or the power button watcher must not stop the fans from starting, nor the other way round.
 func (c *Ctl) start() int {
+	c.powerACRestore()
 	rc := c.fanStart()
 	c.pubStart()
 	c.powerStart()
 	return rc
 }
 
+// powerACRestore writes the saved "power on after AC loss" choice back: the BIOS sets its own default again at every boot. The fan tool
+// opens nothing when no choice was ever saved, and writes only when the board differs. A failure is reported, never an install failure.
+func (c *Ctl) powerACRestore() {
+	var out bytes.Buffer
+	ok := run(c.Env.FanTool, &out, io.Discard, "power-on-ac", "restore")
+	var r struct {
+		Restored bool   `json:"restored"`
+		Set      string `json:"set"`
+		Error    string `json:"error"`
+	}
+	_ = json.Unmarshal(out.Bytes(), &r)
+	switch {
+	case !ok:
+		c.errf("Power on after AC loss: the saved choice could not be restored: %s\n", cmp.Or(r.Error, "the fan tool gave no answer"))
+	case r.Restored:
+		c.out("Power on after AC loss: restored %q.\n", r.Set)
+	}
+}
+
 func (c *Ctl) fanStart() int {
+	if !fan.ModelSupported(c.ledModel()) {
+		c.out("Fan control is not supported on this model.\n")
+		return 0
+	}
 	if c.fanOff() {
 		c.out("Fan control is switched off in the settings.\n")
 		return 0
@@ -600,17 +627,36 @@ func (c *Ctl) ledEnable() int {
 		c.errf("ERROR: The LEDs cannot be switched on: %v\n", err)
 		return 1
 	}
+	if err := c.initializeLEDCfg(); err != nil {
+		c.errf("ERROR: The LED settings could not be initialized: %v\n", err)
+		return 1
+	}
 	if err := fsx.WriteFile(c.Env.LEDFlag, nil, 0o644); err != nil {
 		c.errf("ERROR: The LEDs cannot be switched on: %v\n", err)
 		return 1
 	}
+	return c.ledBoot()
+}
 
-	// First use with an installed UGREEN LED Control: start with its settings instead of the defaults.
-	if _, err := os.Stat(c.Env.LEDCfg); err != nil && nonEmpty(c.Env.LEDImportSrc) {
-		copyFile(c.Env.LEDImportSrc, c.Env.LEDCfg)
+func (c *Ctl) initializeLEDCfg() error {
+	data, err := os.ReadFile(c.Env.LEDCfg)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	if os.IsNotExist(err) && nonEmpty(c.Env.LEDImportSrc) {
+		data, err = os.ReadFile(c.Env.LEDImportSrc)
+		if err != nil {
+			return err
+		}
+		if err := fsx.WriteFile(c.Env.LEDCfg, data, 0o644); err != nil {
+			return err
+		}
 		c.out("Took over the settings of UGREEN LED Control.\n")
 	}
-	return c.ledBoot()
+	if len(strings.TrimSpace(string(data))) != 0 {
+		return nil
+	}
+	return fsx.WriteFile(c.Env.LEDCfg, []byte("mode=\"status\"\npower_color=\"255 255 255\"\npower_brightness=\"255\"\npower_effect=\"none\"\n"), 0o644)
 }
 
 // ledImport takes over the settings of UGREEN LED Control (colours, effects, status mode, night mode, ...). What

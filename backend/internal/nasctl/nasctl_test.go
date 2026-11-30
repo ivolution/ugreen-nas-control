@@ -262,8 +262,27 @@ func TestMQTTPublisherOnlyRunsWhenSwitchedOn(t *testing.T) {
 	}
 }
 
-// The publisher starts with the fan daemon, also where fan control is off, and a publisher that cannot start leaves
-// the fan daemon's result alone.
+func TestFanStartSkipsUnsupportedModels(t *testing.T) {
+	for _, model := range []string{"DXP8800 Ultra", "DXP480T Plus", "iDX6011", "unknown", "DXP6800 Pro", "DXP4800 Plus"} {
+		t.Run(model, func(t *testing.T) {
+			f := newFixture(t)
+			write(t, filepath.Join(f.c.Env.DMIDir, "product_name"), model+"\n")
+			args := fakePublisher(t, f, "echo probe failed >&2; exit 1")
+			rc := f.c.fanStart()
+			_, err := os.Stat(args)
+			supported := model == "DXP6800 Pro" || model == "DXP4800 Plus"
+			if supported {
+				if rc != 1 || err != nil || !strings.Contains(f.errw.String(), "probe failed") {
+					t.Fatalf("supported model: rc %d, tool call %v, stderr %q", rc, err, f.errw)
+				}
+			} else if rc != 0 || !os.IsNotExist(err) || f.errw.Len() != 0 {
+				t.Fatalf("unsupported model: rc %d, tool call %v, stderr %q", rc, err, f.errw)
+			}
+		})
+	}
+}
+
+// The publisher starts even on models without fan control; its failure leaves the fan startup result alone.
 func TestStartRunsThePublisherNextToTheFans(t *testing.T) {
 	f := newFixture(t)
 	fakePublisher(t, f, "echo no MQTT host in the settings >&2; exit 1")
@@ -275,6 +294,7 @@ func TestStartRunsThePublisherNextToTheFans(t *testing.T) {
 		}
 	}
 	write(t, f.c.Env.FanCfg, "fan_control=\"0\"\nmqtt_enabled=\"1\"\n")
+	write(t, filepath.Join(f.c.Env.DMIDir, "product_name"), "DXP8800 Ultra\n")
 	if rc := f.c.Main([]string{"start"}); rc != 0 {
 		t.Errorf("start: rc %d", rc)
 	}
@@ -286,6 +306,33 @@ func TestStartRunsThePublisherNextToTheFans(t *testing.T) {
 	}
 	if rc := f.c.Main([]string{"mqtt-start"}); rc != 1 {
 		t.Errorf("mqtt-start alone reports the failure: rc %d", rc)
+	}
+}
+
+// The BIOS sets its own default again at every boot: start asks the fan tool to write the saved choice back, says so only
+// when it did, and reports a failure without failing the start.
+func TestPowerACRestoreAtStart(t *testing.T) {
+	for name, tc := range map[string]struct{ script, out, err string }{
+		"restored":  {`echo '{"ok":true,"restored":true,"set":"last"}'`, `restored "last"`, ""},
+		"unchanged": {`echo '{"ok":true,"restored":false,"reason":"no saved choice"}'`, "", ""},
+		"refused":   {`echo '{"ok":false,"error":"FanCtrl Plus controls the fans too"}'; exit 1`, "", "FanCtrl Plus controls the fans too"},
+		"silent":    {`exit 1`, "", "the fan tool gave no answer"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := newFixture(t)
+			args := fakePublisher(t, f, tc.script)
+			f.c.powerACRestore()
+			got, err := os.ReadFile(args)
+			if err != nil || strings.TrimSpace(string(got)) != "power-on-ac restore" {
+				t.Fatalf("tool call %q %v", got, err)
+			}
+			if tc.out == "" && f.out.Len() != 0 || !strings.Contains(f.out.String(), tc.out) {
+				t.Errorf("stdout %q, want %q", f.out, tc.out)
+			}
+			if tc.err == "" && f.errw.Len() != 0 || !strings.Contains(f.errw.String(), tc.err) {
+				t.Errorf("stderr %q, want %q", f.errw, tc.err)
+			}
+		})
 	}
 }
 

@@ -37,18 +37,18 @@ rivals: -
 ```
 registry: dxp4800-gt (DXP4800 GT), overall verified
 note: Four bays (SATA or U.2), two M.2 slots, two 10G LAN ports. Fan control through the IT5571 embedded controller; LEDs through /dev/mem.
-leds: verified on 5.3.0 2026-11-06 - Through /dev/mem on the AMD DesignWare I2C controller.
+leds: verified on 5.7.0 2026-11-30 - Through /dev/mem on the AMD DesignWare I2C controller. Identify per bay and power LED colours seen on the box.
   led_support: expected bays, detected supported true, blocker - [n/a]
   led_controller: expected ok, detected ok [ok]
-fans: verified on 5.3.0 2026-11-06 - CPU fan and case fan measured; the roles are not swapped.
+fans: verified on 5.7.0 2026-11-30 - CPU fan and case fan measured; the roles are not swapped.
   fan_chip: expected it5571, detected it5571 [ok]
   fan_headers: expected ["fan1:cpu","fan3:case"], detected ["fan1:cpu","fan3:case"] [ok]
   fans_spin: expected all fans above 0 rpm, detected false [MISMATCH]
-case: verified on 5.3.0 2026-11-06 - Inside view drawn from the service panel; RAM/M.2 slot numbering assumed, open an issue if your box differs.
+case: verified on 5.7.0 2026-11-30 - Inside view drawn from the service panel. LAN 1 is eth0 (checked by unplugging it). RAM/M.2 slot numbering assumed, open an issue if your box differs.
   bays: expected 4, detected 2 [MISMATCH]
   nvme_slots: expected ["m2-1","m2-2"], detected ["m2-1","m2-2"] [ok]
   lan_ports: expected 2, detected 2 [ok]
-sensors: verified on 5.3.0 2026-11-06 - CPU temperature (k10temp) and board temperature from the IT5571, read while developing the support.
+sensors: verified on 5.7.0 2026-11-30 - CPU temperature (k10temp), board temperature from the IT5571, NVMe and disk temperatures.
   cpu_temperature: expected true, detected true [ok]
 panel: expected - Buttons from UGREEN's driver source; the vendor driver has no beeper for this model.
   panel_tables: expected true, detected true [ok]
@@ -110,7 +110,7 @@ led.shutdown: shutdown_blink true, shutdown_effect blink, shutdown_color 255 140
 led.effects: fx -, fx_leds disk1,disk2, fx_speed 2, fx_reverse false, fx_idle false
 led.identify: identify []
 led.import: leds.cfg of the UGREEN LED Control plugin available to import: false
-fan.control: on true (setting true), kind probe, 0 channels, chip it8613, min speed floor 0%
+fan.control: on true (setting true), kind probe, 0 channels, chip it8613, min speed floor 25%
 fan.daemon: running true, mode auto, job mover, yielding to -
 fan.mode: custom (config version 2), case fans follow the CPU curve too: false, warnings: -
 fan.curves: cpu 40:30,60:50,80:100; case 35:40,55:100
@@ -134,7 +134,7 @@ lcd.backlight: n/a for this model
 mqtt: enabled true, publisher running true, host set (hidden), login set (hidden), tls false, port 1883, interval 5s, control true, control updates false, control containers false, connection: failing: connection refused
 conflicts: detected: module:it87 (warn); fan daemon yields to: -; LED takeover blocked by: -; rival processes running: 0
 ui.dashboard: dashboard tile installed: true
-ui.language_theme: language de, theme auto
+ui.language_theme: language de, theme auto, unit default
 ```
 
 </details>

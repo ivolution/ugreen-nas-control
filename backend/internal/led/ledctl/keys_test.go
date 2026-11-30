@@ -93,3 +93,12 @@ func TestKnownKey(t *testing.T) {
 		}
 	}
 }
+
+// The chip package reads these opt-in keys itself, so the parser test above does not see them.
+func TestKeyTableKnowsChipOptIns(t *testing.T) {
+	for _, k := range []string{"cs201x_leds", "lpss_leds"} {
+		if known, private := KnownKey(k); !known || private {
+			t.Errorf("KnownKey(%q) = %v, %v; want true, false", k, known, private)
+		}
+	}
+}

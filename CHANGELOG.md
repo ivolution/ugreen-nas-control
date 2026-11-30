@@ -2,6 +2,20 @@
 
 User-visible changes per release, newest first. Written by `bun plugin/tools/changes.ts release` from the files in .changes/; the plugin's change list is generated from this file.
 
+## 5.8.0
+
+- Temperatures can be shown in °F: a Temperature unit setting on the Settings page changes the display, and a switch adds the other unit in brackets; fan curves, limits and MQTT stay in °C. Thanks to [jmsaham](https://github.com/jmsaham) for the request (#338).
+- Use the actual default-route interface for gateway neighbour checks, including Unraid's shim-br0; keep the physical uplink for network LED speed/activity. Beep conflict errors no longer claim root is needed. First-time LED enabling initializes status mode and a steady white power LED only when settings are absent or empty, preserving existing and imported settings. Reported by [deiviest](https://github.com/deiviest) (#332, #333, #334).
+- LED commands poll for a delayed controller acknowledgement before resending, while still reporting commands that exhaust their retries. Addresses a timing weakness investigated after [halloleo](https://github.com/halloleo)'s DXP8800 Ultra report ([#340](https://github.com/ugreen-nas-control/ugreen-nas-control/issues/340)); confirmation on that hardware is still needed.
+- DXP4800 Plus case view: each RAM label now sits next to its own socket and the hint calls DIMM1 the front socket, so DIMM1 and DIMM2 are no longer mixed up. Reported by [ivolution](https://github.com/ivolution), who also proposed the clearer socket labels (#297).
+- Power on after AC loss: IT8613E models (DXP2800, DXP4800, DXP4800 Plus/Pro, DXP6800 Pro, DXP8800 Plus) write the saved choice back at every boot, because the BIOS set its own default again at each start. Reported by [manilx](https://github.com/manilx).
+- Fans: on the DXP4800 Plus/Pro and the other probed IT8613E models, the minimum speed, the targets shown and "Measure fans" now use the 25 % floor the fan chip already enforces. Reported by [bram-van](https://github.com/bram-van).
+- DXP2800 GT: the CS201x LEDs are confirmed working with `cs201x_leds="1"` in leds.cfg, and diag no longer lists that key as unknown. Thanks to [nlvw](https://github.com/nlvw) for testing and reporting (#366).
+- DXP8800 Ultra: record LED colour and Identify bay-order confirmation, with intermittent controller errors still open; skip fan startup on models without fan control. Thanks to [halloleo](https://github.com/halloleo) for testing and reporting [#293](https://github.com/ugreen-nas-control/ugreen-nas-control/issues/293).
+- Document concise support replies, explicit credit for code and non-code contributions, release follow-ups, fan safety-floor diagnosis and hardware test evidence.
+- Release cleanup also posts the publication link and removes the waiting label when GitHub already closed an issue from a release merge's closing keyword.
+- Release notes preserve the changelog's reporter and testing acknowledgements and list commit authors and co-authors, including contributors whose work was incorporated through another person's PR.
+
 ## 5.7.0
 
 - MQTT: a card on the Settings page sets the broker, login, topic name and interval and what a display may control, shows whether the publisher is connected and tests a connection.

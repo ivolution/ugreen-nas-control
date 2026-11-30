@@ -2,7 +2,10 @@
 export const TESTERS: { login: string; did: string }[] = [
     { login: 'bram-van', did: 'DXP4800 Plus LED/fan confirmation and missing-NIC case-view report (#323)' },
     { login: 'Killerkomando', did: 'iDX6011 Pro model report, night-mode blinking and rear-port feedback (#324)' },
-    { login: 'manilx', did: 'DXP6800 Pro confirmation on 5.6.0 (#302), fan-curve feedback (#304), history time-zone report (#305)' },
+    {
+        login: 'manilx',
+        did: 'DXP6800 Pro confirmation on 5.6.0 (#302), fan-curve feedback (#304), history time-zone report (#305), power-on-after-AC-loss reboot test (#346)'
+    },
     { login: 'snipah', did: 'CPU spike measurements, diagnostic serial-scrubbing report and LAN investigation (#306)' },
     { login: 'Waxonwaxoffmyson', did: 'DXP4800 Plus diagnostic and model report (#317)' },
     { login: 'sbbbsbbb', did: 'Non-Pro DX4600: upstream CLI LED control test on DSM (miskcoo PR 132)' },
@@ -14,12 +17,15 @@ export const TESTERS: { login: string; did: string }[] = [
     { login: 'ivolution', did: 'Spanish translation, DXP4800 Plus tests, RAM layout and NVMe slot mapping/photos (#297), UI bug reports' },
     { login: 'DanielRuppen', did: 'DXP2800 SUB2: ACPI and PCI data, lpss-probe runs, LED path confirmation' },
     { login: 'jsaltzman', did: 'DXP6800 Pro bug reports, the cause of the failing update check' },
-    { login: 'halloleo', did: 'DXP8800 Ultra: diagnostics, LED read/write tests and probe-message report (#293)' },
-    { login: 'rogvalinger-ops', did: 'DXP4800 testing, dual-LAN and single-RAM-slot corrections with photos (#299)' }
+    { login: 'halloleo', did: 'DXP8800 Ultra: diagnostics, LED colour and Identify bay-order confirmation, probe and update error reports (#293, #340)' },
+    { login: 'jmsaham', did: 'Fahrenheit display request (#338)' },
+    { login: 'NotRetarded', did: 'Unassigned Devices standby LED idea and confirmation (#146), DXP6800 Pro fan report (#348)' },
+    { login: 'rogvalinger-ops', did: 'DXP4800 testing, dual-LAN and single-RAM-slot corrections with photos (#299)' },
+    { login: 'nlvw', did: 'DXP2800 GT: LED confirmation and model report (#366)' }
 ];
 
 /** Testers on the Unraid forum without a known GitHub account: named, not linked. */
-export const FORUM_TESTERS = ['fkiesler', 'gigios', 'NullNull67', 'cardsdoc', 'gonzlobo', 'NotRetarded'];
+export const FORUM_TESTERS = ['fkiesler', 'gigios', 'NullNull67', 'cardsdoc', 'gonzlobo'];
 
 /** Maintainers, shown first in the README credits. */
 export const MAINTAINERS: { login: string; name: string }[] = [
