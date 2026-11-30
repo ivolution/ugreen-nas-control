@@ -3,16 +3,24 @@ import { parseChangelog } from './changes';
 
 const escape = (text: string) => text.replace(/[\\`*_[\]<>]/g, '\\$&');
 
-export function contributors(log: string): string[] {
-    const people = new Map<string, string>();
+const compare = (a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base' }) || (a < b ? -1 : a > b ? 1 : 0);
+
+export function contributors(log: string, credited: string[], repository: string): { logins: string[]; names: string[] } {
+    const owner = repository.split('/')[0].toLowerCase();
+    const logins = new Map<string, string>();
+    const names = new Map<string, string>();
+    const addLogin = (login: string) => {
+        if (/\[bot\]/i.test(login) || login.toLowerCase() === owner) return;
+        if (!logins.has(login.toLowerCase())) logins.set(login.toLowerCase(), login);
+    };
     function add(name: string, email: string) {
         name = name.trim();
         email = email.trim().toLowerCase();
         if (/\[bot\]/i.test(name + email)) return;
-        const login = email.match(/^(?:\d+\+)?([a-z\d-]+)@users\.noreply\.github\.com$/)?.[1];
-        const key = login ?? email;
         if (!name || !email) throw new Error('Missing contributor identity');
-        if (!people.has(key)) people.set(key, login ? `[${escape(name)}](https://github.com/${login})` : escape(name));
+        const login = email.match(/^(?:\d+\+)?([a-z\d-]+)@users\.noreply\.github\.com$/)?.[1];
+        if (login) addLogin(login);
+        else if (!names.has(email)) names.set(email, escape(name));
     }
     for (const record of log.split('\x1e').map(s => s.trim()).filter(Boolean)) {
         const fields = record.split('\0');
@@ -21,25 +29,31 @@ export function contributors(log: string): string[] {
         add(name, email);
         for (const coauthor of body.matchAll(/^Co-authored-by:\s*(.+?)\s*<([^<>]+)>\s*$/gim)) add(coauthor[1], coauthor[2]);
     }
-    return [...people.values()].sort((a, b) => a.localeCompare(b, 'en'));
+    for (const line of credited) for (const match of line.matchAll(/\]\(https:\/\/github\.com\/([A-Za-z\d](?:[A-Za-z\d-]*[A-Za-z\d])?)\/?\)/g)) addLogin(match[1]);
+    return { logins: [...logins.values()].sort(compare), names: [...names.values()].sort(compare) };
+}
+
+function joinNames(names: string[]): string {
+    return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
 }
 
 export function releaseNotes(version: string, changelog: string, log: string, repository: string): string {
     const release = parseChangelog(changelog).find(r => r.version === version);
     if (!release?.lines.length) throw new Error(`No changelog entries for ${version}`);
-    const people = contributors(log);
-    if (!people.length) throw new Error('No release contributors found');
+    const { logins, names } = contributors(log, release.lines, repository);
+    if (!logins.length && !names.length) throw new Error('No release contributors found');
+    const line = [logins.map(login => `@${login}`).join(' '), names.length && logins.length ? 'and' : '', names.length ? joinNames(names) : ''].filter(Boolean).join(' ');
     return `Install: https://raw.githubusercontent.com/${repository}/main/plugin/ugreen-nas-control.plg
 
 ## What's changed
 
 ${release.lines.map(line => `- ${line}`).join('\n')}
 
-## Commit contributors
+## Contributors
 
-${people.map(person => `- ${person}`).join('\n')}
+${line}
 
-Includes commit authors and credited co-authors across the release, including work incorporated through another contributor's PR. Reporter and testing acknowledgements are preserved in the changes above.
+Commit authors, co-authors and everyone credited in the changes above.
 `;
 }
 
