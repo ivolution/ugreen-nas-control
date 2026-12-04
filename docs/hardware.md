@@ -112,7 +112,7 @@ Models that cannot run Unraid (ARM): [faq.md](faq.md#which-models-cannot-run-it)
 - **DXP6800S**: Known from the name in UGREEN driver sources only; hardware details are not known, the case view is drawn after the DXP6800 Pro. LEDs are enabled but nobody has confirmed them.
 - **DXP8800 / DXP8800 Pro**: Eight bays. UGREEN's driver sources list a plain DXP8800 and a DXP8800 Pro next to the Plus; nobody has reported either to this plugin yet. Fan control after a fan probe.
 - **DXP8800 Plus**: Eight bays, two M.2 slots, two 10G LAN ports and two Thunderbolt 4 ports. Fan control after a fan probe.
-- **DXP8800 Ultra**: Eight bays, two M.2 slots, two 10G LAN ports and two Thunderbolt 4 ports. LED colour control and Identify bay order confirmed by an owner; intermittent controller communication errors remain unresolved. No fan control.
+- **DXP8800 Ultra**: Eight bays, two M.2 slots, two 10G LAN ports and two Thunderbolt 4 ports. LED colour control and Identify bay order confirmed by an owner; intermittent controller communication errors remain unresolved. M.2 slots numbered by the manual: 00:06.0 is M.2-1 (bottom, PCIe 4.0 x4), 00:1c.0 is M.2-2 (right, PCIe 3.0 x2). No fan control.
 - **iDX6011**: Plain six-bay iDX6011: LED control confirmed with 5.6.0. No fan control; read-only fan backend. Activity and full physical bay mapping remain unconfirmed.
 - **iDX6012 / iDX6011 Pro**: Six bays, two M.2 slots, a display at the front (Pro: 3.7 inch LCD), two 10G LAN ports, two Thunderbolt 4 ports, OCuLink. Fan control on the Pro only; the plain iDX6011 and iDX6012 show fan readings only (read-only).
 

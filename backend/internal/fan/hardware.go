@@ -116,7 +116,14 @@ func layoutFor(model string) layout {
 		return layout{[]int{1, 2, 3, 4, 5, 6, 7, 8}, map[string]string{
 			"0000:00:06.0": "m2-1", "0000:00:1c.0": "m2-2", "0000:00:1c.2": "system", "0000:00:06.2": "pcie",
 		}, ""}
-	case model == "DXP8800", model == "DXP8800 Pro", strings.HasPrefix(model, "DXP8800 Ultra"):
+	case strings.HasPrefix(model, "DXP8800 Ultra"):
+		// Owner's diag and the manual's M.2 page (issue 376): 00:06.0 is slot 1 (bottom, PCIe 4.0 x4) and
+		// 00:1c.0 slot 2 (right, PCIe 3.0 x2). Both held the same SSD model, so nobody has moved a drive
+		// between them. Bays ata1..ata8 in order as in the diag. Other ports stay unknown.
+		return layout{bayPorts: []int{1, 2, 3, 4, 5, 6, 7, 8}, slots: map[string]string{
+			"0000:00:06.0": "m2-1", "0000:00:1c.0": "m2-2",
+		}, otherSlot: "m2"}
+	case model == "DXP8800", model == "DXP8800 Pro":
 		return layout{bayPorts: []int{1, 2, 3, 4, 5, 6, 7, 8}, otherSlot: "m2"}
 	}
 	return layout{}

@@ -38,6 +38,6 @@ export default {
         'https://nascompares.com/2026/06/22/ugreen-dxp6800-ultra-and-dxp8800-ultra-nas-revealed/',
         'https://github.com/ugreen-nas-control/ugreen-nas-control/issues/293'
     ],
-    note: 'Eight bays, two M.2 slots, two 10G LAN ports and two Thunderbolt 4 ports. LED colour control and Identify bay order confirmed by an owner; intermittent controller communication errors remain unresolved. No fan control.',
+    note: 'Eight bays, two M.2 slots, two 10G LAN ports and two Thunderbolt 4 ports. LED colour control and Identify bay order confirmed by an owner; intermittent controller communication errors remain unresolved. M.2 slots numbered by the manual: 00:06.0 is M.2-1 (bottom, PCIe 4.0 x4), 00:1c.0 is M.2-2 (right, PCIe 3.0 x2). No fan control.',
     shots: true
 } satisfies Model;
