@@ -258,7 +258,8 @@ export const zh: Record<Key, string> = {
     'case.inside_hint_gt': '底部检修盖板，正面在左侧。RAM 1 / RAM 2 与 M.2-1 / M.2-2 的编号为假设；如果你的机器不同，请提交 issue。',
     'case.inside_hint_8800':
         '底部检修盖板，依据 UGREEN 手册绘制：两个内存插槽，M.2 位于其下方和旁边；PCIe 插槽在机架内部。RAM 1 / RAM 2 与 M.2-1 / M.2-2 的编号为假设；如果你的机器不同，请提交 issue。',
-    'case.inside_hint_like_8800plus': '内部按 DXP8800 Plus 绘制:本型号主板的布局尚不清楚。内存和 M.2 的编号为假定;如果你的机器不同,请提交 issue。',
+    'case.inside_hint_8800ultra':
+        '内部依据一位用户的照片和 UGREEN 手册绘制：两个内存插槽，M.2-1 位于其下方，M.2-2 位于旁边；RAM 1 是紧邻 M.2 插槽的那个。如果你的机器不同，请提交 issue。',
     'case.inside_hint_4800base':
         '底部检修盖板，依据 UGREEN 手册和打开盖板的照片绘制：左侧两个 M.2 插槽，右侧一个 SO-DIMM 插槽（出厂已装一条内存）。哪块 SSD 在哪个 M.2 插槽为假设；如果你的机器不同，请提交 issue。',
     'case.inside_hint_4800plus':

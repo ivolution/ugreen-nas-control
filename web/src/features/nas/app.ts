@@ -2176,9 +2176,15 @@ function main(root: HTMLElement): void {
     const KENSINGTON_SVG =
         '<svg viewBox="0 0 10 24"><rect x="1" y="1" width="8" height="22" rx="4" class="shell"/><circle cx="5" cy="9" r="1.7" class="tongue"/><rect x="3.2" y="11.2" width="3.6" height="4.4" rx=".7" class="tongue"/></svg>';
 
-    // After a photo of the DXP8800 Plus.
+    // The inlet of the DXP8800 Ultra stands upright (manual p3): the socket icon turned by 90°.
+    const AC_UPRIGHT_SVG = SOCKET.ac
+        .replace('viewBox="0 0 56 34"', 'viewBox="0 0 34 56"')
+        .replace(/^(<svg[^>]*>)(.*)<\/svg>$/, '$1<g transform="translate(34 0) rotate(90)">$2</g></svg>');
+
+    // After a photo of the DXP8800 Plus; the Ultra differs in the inlet.
     function rear8800Html(hw: Hardware): string {
         const k = rearKit(hw);
+        const ultra = caseModel(hw).ultra8800;
 
         return `
             <div class="unc-rear6800 unc-rear8800">
@@ -2195,7 +2201,7 @@ function main(root: HTMLElement): void {
                 <div class="r-abs r-usb2" style="left:26%;top:80%">${SOCKET.usb2}<b>USB2.0</b>${SOCKET.usb2}<b>USB2.0</b></div>
                 ${k.lan(0, 33.1, 80, 'LAN 1')}${k.lan(1, 40.4, 80, 'LAN 2')}
                 ${k.port(46.2, 80, 'reset', 'RESET')}
-                <div class="r-abs r-ac" style="left:68.5%;top:80%">${SOCKET.ac}<b>POWER</b></div>
+                <div class="r-abs r-ac${ultra ? ' r-ac-up' : ''}" style="left:68.5%;top:80%">${ultra ? AC_UPRIGHT_SVG : SOCKET.ac}<b>POWER</b></div>
                 <div class="r-abs r-psufan" style="left:82%;top:80%">${PSU_FAN_SVG}</div>
                 <div class="r-abs r-kens" style="left:96%;top:80%">${KENSINGTON_SVG}</div>
             </div>`;
@@ -2569,16 +2575,21 @@ function main(root: HTMLElement): void {
 
     // DXP8800 Plus / DXP8800 / Pro: the bottom service panel, drawn after UGREEN's manual (p9-12): two SO-DIMM sockets
     // side by side, one M.2 slot below them (lengthwise), one M.2 slot upright to their right. The PCIe slot sits
-    // inside the frame, below. Which M.2 slot is 1 and which RAM socket is 1 is assumed.
+    // inside the frame, below. Which M.2 slot is 1 and which RAM socket is 1 is assumed. The Ultra (owner's photo, manual p9): RAM 1 is the
+    // socket beside the M.2 slots with its module turned by 180°, and M.2-1 has its connector at the right.
     function inside8800Html(hw: Hardware): string {
+        const ultra = caseModel(hw).ultra8800;
         const ssd = (slot: string): Nvme | undefined => hw.nvme.find(d => d.slot === slot);
         const [m2a, m2b] = m2Drives(hw);
         const memory = hw.memory;
         const card = ssd('pcie') ?? m2Surplus(hw)[0];
-        const ram = (x: number, mod: Dimm | undefined): string => {
+        const ram = (x: number, mod: Dimm | undefined, turned = false): string => {
             const socket = `<rect x="${x}" y="16" width="84" height="200" rx="5" style="fill:var(--bd-sock);stroke:var(--bd-sockedge)" stroke-width="2"/><rect x="${x + 39}" y="196" width="6" height="14" rx="2" style="fill:var(--bd-sock2)"/><rect x="${x - 8}" y="40" width="8" height="26" rx="2" fill="#aeb6bf"/><rect x="${x + 84}" y="40" width="8" height="26" rx="2" fill="#aeb6bf"/>`;
 
-            return socket + (mod && mod.size_mb ? place(x + 3, 19, 194, true, ramModule(194, 78, mod)) : '');
+            if (!mod || !mod.size_mb) return socket;
+            const module = ramModule(194, 78, mod);
+
+            return socket + (turned ? `<g transform="translate(${x + 81} 19) rotate(90)">${module}</g>` : place(x + 3, 19, 194, true, module));
         };
         const ramLabel = (y: number, mod: Dimm | undefined, n: number): string => {
             const filled = Boolean(mod?.size_mb);
@@ -2616,8 +2627,8 @@ function main(root: HTMLElement): void {
                 <rect x="60" y="40" width="464" height="326" rx="10" style="fill:var(--bd-plate);stroke:var(--bd-edge)" stroke-width="2"/>
                 <g transform="translate(76 52)">
                     <rect width="432" height="302" rx="4" style="fill:var(--bd-g1)"/>
-                    <g transform="translate(14 0)">${ram(0, memory[0])}${ram(106, memory[1])}</g>
-                    <g transform="translate(14 226)">${m2a ? nvmeModule(262, 62, m2a) : m2Empty(262, 62)}</g>
+                    <g transform="translate(14 0)">${ultra ? ram(0, memory[1]) + ram(106, memory[0], true) : ram(0, memory[0]) + ram(106, memory[1])}</g>
+                    <g transform="translate(14 226)">${m2a ? nvmeModule(262, 62, m2a, ultra) : m2Empty(262, 62)}</g>
                     <g transform="translate(346 14)">${place(0, 0, 276, true, m2b ? nvmeModule(276, 62, m2b) : m2Empty(276, 62))}</g>
                     <circle cx="410" cy="290" r="7" fill="#b87333"/><circle cx="322" cy="22" r="6" fill="#b87333"/>
                 </g>

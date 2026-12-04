@@ -264,8 +264,8 @@ export const it: Record<Key, string> = {
         'Il pannello di servizio sul fondo, fronte a sinistra. La numerazione di RAM 1 / RAM 2 e M.2-1 / M.2-2 è presunta; se il tuo dispositivo è diverso, apri una issue.',
     'case.inside_hint_8800':
         'Il pannello di servizio sul fondo secondo il manuale UGREEN: due zoccoli RAM, M.2 sotto e accanto; lo slot PCIe si trova nel telaio. La numerazione di RAM 1 / RAM 2 e M.2-1 / M.2-2 è presunta; se il tuo dispositivo è diverso, apri una issue.',
-    'case.inside_hint_like_8800plus':
-        "L'interno è disegnato sul DXP8800 Plus: la scheda di questo modello non è nota. La numerazione di RAM e M.2 è presunta; apri una issue se il tuo box è diverso.",
+    'case.inside_hint_8800ultra':
+        "L'interno secondo la foto di un proprietario e il manuale UGREEN: due zoccoli RAM, M.2-1 sotto e M.2-2 accanto; RAM 1 è lo zoccolo vicino agli slot M.2. Se il tuo dispositivo è diverso, apri una issue.",
     'case.inside_hint_4800base':
         'Il pannello di servizio sul fondo secondo il manuale UGREEN e una foto del pannello aperto: due slot M.2 a sinistra, uno zoccolo SO-DIMM alla loro destra (un modulo è montato di fabbrica). Quale SSD si trova in quale slot M.2 è presunto; se il tuo dispositivo è diverso, apri una issue.',
     'case.inside_hint_4800plus':
