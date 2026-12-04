@@ -92,7 +92,7 @@
         <article class="ulc-card">
             <h2 data-i18n="preview.title">Vorschau</h2>
             <div class="ulc-preview">
-                <div class="ulc-nas" data-nas></div>
+                <div class="unc-hero front" data-nas></div>
             </div>
             <p class="ulc-muted ulc-night-note" id="ulc-night-note" hidden></p>
             <div class="ulc-actions">
