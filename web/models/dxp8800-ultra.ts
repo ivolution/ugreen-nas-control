@@ -28,7 +28,7 @@ export default {
         fans: { status: 'unsupported' },
         case: {
             status: 'expected',
-            note: "Front and rear after UGREEN's product renders. The inside is drawn after the DXP8800 Plus (photos of the Plus used as proxy), slot positions and numbering assumed."
+            note: "Front and rear after UGREEN's product renders. The inside layout follows an owner's photo of the board and the manual (RAM 1 beside the M.2 slots; M.2-1 below the RAM, M.2-2 beside it)."
         },
         sensors: { status: 'expected' },
         panel: { status: 'unsupported', note: "Newer than UGREEN's driver source, which names no button or beeper path for it." }

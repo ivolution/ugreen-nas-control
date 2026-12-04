@@ -46,6 +46,8 @@ export interface CaseModel {
     // SO-DIMM sockets drawn in the inside view of the GT chassis and the DXP4800 family (default 2).
     ramSlots?: number;
     inside8800?: boolean;
+    // The DXP8800 Ultra's variants of rear8800 and inside8800: upright power inlet, RAM 1 beside the M.2 slots, M.2-1 with its connector at the right.
+    ultra8800?: boolean;
     inside4800?: boolean;
     inside4800plus?: boolean;
     lanAuto?: boolean;
@@ -236,8 +238,8 @@ export const CASE_MODELS: [RegExp, CaseModel][] = [
         }
     ],
     // DXP6800 Ultra and DXP8800 Ultra: the front after UGREEN's renders (power button and LAN / DISK LEDs in a strip, no bay
-    // LED bars), the back after the vendor's rear shot (ports as on the DXP6800 Pro / DXP8800 Plus). No photo of the board
-    // exists, so the inside is the sister model's, slot positions assumed.
+    // LED bars), the back after the vendor's rear shot (ports as on the DXP6800 Pro / DXP8800 Plus). The DXP6800 Ultra has no photo of the
+    // board, so its inside is the sister model's, slot positions assumed; the DXP8800 Ultra's follows an owner's photo and the manual.
     [
         /^DXP6800 Ultra/,
         {
@@ -269,7 +271,8 @@ export const CASE_MODELS: [RegExp, CaseModel][] = [
             rear: [],
             pcie: true,
             inside8800: true,
-            hint: 'case.inside_hint_like_8800plus'
+            ultra8800: true,
+            hint: 'case.inside_hint_8800ultra'
         }
     ],
     // DXP8800 Plus: eight bays; the back after a photo (rear8800Html); the inside after UGREEN's manual. No fan control.
