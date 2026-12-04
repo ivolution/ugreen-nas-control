@@ -15,7 +15,7 @@ An unknown model is refused before anything is opened.
 
 ## Buttons
 
-Read-only: `/dev/mem` is opened read-only and one page-aligned page is mapped per register; the code has no write path. A button is bit 1 of a 32-bit pad register (bit 16 on the GT models). Power is active high and reset active low, except on the DXP2800 GT where both are active low. Source: `ug_gpio_btn.c:248-471`.
+Read-only: `/dev/mem` is opened read-only and one page-aligned page is mapped per register; the code has no write path. A button is bit 1 of a 32-bit pad register (bit 16 on the GT models). Power is active high and reset active low, except on the DXP2800 GT, where power is active low. Source: `ug_gpio_btn.c:248-471`.
 
 | DMI product_name                                     | Power register                 | Reset register     |
 | ---------------------------------------------------- | ------------------------------ | ------------------ |
@@ -27,7 +27,9 @@ Read-only: `/dev/mem` is opened read-only and one page-aligned page is mapped pe
 | `DH2600*`                                            | 0xFD6D0B20                     | 0xFD6E0800         |
 | `DX4600*`, `DX4700*`                                 | 0xFD6D0690                     | 0xFD6D0890         |
 | `DXP4800 GT` (exact)                                 | 0xFED81524, bit 16             | 0xFED81520, bit 16 |
-| `DXP2800 GT` (exact)                                 | 0xFED81510, bit 16, active low | 0xFED8150C, bit 16 |
+| `DXP2800 GT` (exact)                                 | 0xFED81510, bit 16, active low | none (no button)   |
+
+The DXP2800 GT has no reset button: UGREEN's table lists a pad (0xFED8150C, bit 16), but an owner has no button or pinhole (issue #366) and the pad only idles high. The table has no pad for it: `panel buttons` prints `reset: not readable by address`, the API (`panel_buttons`) returns `reset: null` and the Front panel page shows no reset line.
 
 `*` = prefix match, as the vendor driver does. `DXP6800 Ultra` and `DXP8800 Ultra` are newer than the vendor source and are refused. The vendor reads the DXP4800 GT at the unaligned addresses 0xFED81526 and 0xFED81522, bit 0; the tool reads the aligned word, which is the same bit.
 

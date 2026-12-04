@@ -19,7 +19,7 @@ function panel_run(array $args): array
 }
 
 // GET panel_buttons: whether power and reset are held. The tool prints "model: <name> (...)", an optional
-// "power: not readable by address" or "power|reset: not readable on this box (...)" lines and "power held|released, reset held|released".
+// "power|reset: not readable by address" or "power|reset: not readable on this box (...)" lines and "power held|released, reset held|released".
 function panel_buttons(): never
 {
     $result = panel_run(['buttons']);
@@ -38,7 +38,7 @@ function panel_buttons(): never
         'ok' => true,
         'model' => $model,
         'power' => $state[1],
-        'reset' => $state[2],
+        'reset' => preg_match('/^reset: not readable by address$/m', $result['output']) === 1 ? null : $state[2],
         'power_readable' => preg_match('/^power: not readable by address$/m', $result['output']) !== 1 && $state[1] !== 'unreadable',
         'time' => time(),
     ]);

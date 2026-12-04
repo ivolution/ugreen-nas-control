@@ -169,6 +169,9 @@ func runButtons(ctx context.Context, env Env, args []string, stdout, stderr io.W
 	if spec.Power == nil {
 		say(stdout, "power: not readable by address")
 	}
+	if spec.Reset == nil {
+		say(stdout, "reset: not readable by address")
+	}
 	if !*watch {
 		st, err := spec.ReadState(m)
 		if err != nil {
