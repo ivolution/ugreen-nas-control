@@ -89,9 +89,10 @@ func layoutFor(model string) layout {
 		// Owner's physical placement, models and sysfs paths (issue 297): Patriot P400L on
 		// 00:06.2 is M2-KEYM1 beside the RAM; X16 on 00:06.0 is M2-KEYM3 farther left.
 		// The API's m2-2 is the second user slot; the case view labels it M.2-3.
-		// Other ports (including the unconfirmed internal M2-KEYM2) stay unknown.
+		// 00:1c.4 is the internal M2-KEYM2 slot (the boot SSD, issues 365 and 375), "system" as on the DXP6800 Pro.
+		// Other ports stay unknown.
 		return layout{[]int{1, 2, 3, 4}, map[string]string{
-			"0000:00:06.2": "m2-1", "0000:00:06.0": "m2-2",
+			"0000:00:06.2": "m2-1", "0000:00:06.0": "m2-2", "0000:00:1c.4": "system",
 		}, "m2"}
 	case model == "DXP4800" || model == "DXP4800 Pro":
 		return layout{bayPorts: []int{1, 2, 3, 4}, otherSlot: "m2"}
