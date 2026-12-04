@@ -233,6 +233,9 @@ func TestLayoutFor(t *testing.T) {
 	if len(l.bayPorts) != 4 || l.bayPorts[3] != 4 || l.slots["0000:00:01.4"] != "m2-1" || l.slots["0000:00:01.6"] != "m2-2" {
 		t.Errorf("DXP4800 GT: %+v", l)
 	}
+	if l := layoutFor("DXP4800 Plus"); len(l.bayPorts) != 4 || l.otherSlot != "m2" || l.slots["0000:00:06.2"] != "m2-1" || l.slots["0000:00:06.0"] != "m2-2" || l.slots["0000:00:1c.4"] != "system" || len(l.slots) != 3 {
+		t.Errorf("DXP4800 Plus: %+v", l)
+	}
 	for _, model := range []string{"DXP4800", "DXP4800 Pro"} {
 		if l := layoutFor(model); len(l.bayPorts) != 4 || l.bayPorts[0] != 1 || l.otherSlot != "m2" || l.slots != nil {
 			t.Errorf("%q: %+v", model, l)
