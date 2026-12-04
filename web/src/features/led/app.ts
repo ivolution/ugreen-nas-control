@@ -1,13 +1,14 @@
 // The LED pages (Overview, Drives, Night mode, System) inside the NAS page. One closure over the page state;
 // the pure parts (texts, theme, api client) live in ../shared and ./text.
 import { createClient, errorMessage } from '../../core/api';
-import type { LedBay, LedNetworkPort, LedGet, LedPost, LedSchedule, LedState, LedStatusResponse, LedWriteAction } from '../../core/contract';
+import type { Hardware, LedBay, LedNetworkPort, LedGet, LedPost, LedSchedule, LedState, LedStatusResponse, LedWriteAction } from '../../core/contract';
 import { hit, setRangeFill } from '../../core/dom';
 import { degCompact, linkSpeed, speedShort, tempValue } from '../../core/format';
 import { hexToRgb, levelFromPercent, normalizeHex, rgbToHex } from '../../core/color';
 import { isLedAllResponse, isLedStatusResponse } from '../../core/guard';
 import { escapeHtml } from '../../core/html';
 import { LED_ICONS } from '../../core/icons';
+import { frontHtml } from '../nas/components/front';
 import { resolveTheme } from '../../core/theme';
 import { findText, type Key, lang, t, tRaw } from './text';
 
@@ -298,38 +299,55 @@ function main(root: HTMLElement): void {
         q('#ulc-foreign').hidden = !state.status.foreign_monitor;
     }
 
-    function buildLayout() {
-        qa('[data-nas]').forEach(element => {
-            element.style.setProperty('--bays', String(disks().length || 1));
-            element.innerHTML =
-                '<div class="ulc-nas-bays">' +
-                disks()
-                    .map(
-                        (led, i) => `
-                    <div class="ulc-bay">
-                        <span class="ulc-bay-no">${String(i + 1).padStart(2, '0')}</span>
-                        <span class="ulc-bay-info" data-bay-info="${led}"></span>
-                        <span class="ulc-bay-knob"></span>
-                        <span class="ulc-led" data-led="${led}"></span>
-                    </div>`
-                    )
-                    .join('') +
-                '</div>' +
-                '<div class="ulc-nas-front">' +
-                '<span class="ulc-led" data-led="power"></span><span class="ulc-led-label">Power</span>' +
-                '<span class="ulc-led" data-led="netdev"></span><span class="ulc-led-label">LAN</span><span class="ulc-led-label ulc-link-speed" data-link-speed hidden></span>' +
-                (state.order.includes('netdev2') ? '<span class="ulc-led" data-led="netdev2"></span><span class="ulc-led-label">LAN 2</span>' : '') +
-                '<span class="ulc-nas-brand">UGREEN</span>' +
-                '</div>';
-        });
+    // The model's own front, the one the Overview draws, with the LEDs as paint targets. What the front shows of the bays
+    // is only the model's shape and which bays hold a disk; the condition is written by renderCaseInfo.
+    function frontHardware(): Hardware {
+        const bays = disks().map(led => {
+            const info = state.bayInfo.find(b => b.led === led);
 
+            return { bay: Number(led.slice(4)), present: Boolean(info?.device), device: info?.device ?? '', hdd: true, temp: null, standby: false };
+        });
+        const ports = state.status.network_ports || [];
+
+        return {
+            ok: true,
+            model: state.model,
+            memory: [],
+            nvme: [],
+            bays,
+            net: ports.map(p => ({ name: p.name, link: p.link, speed_mbit: p.speed, max_mbit: p.max }))
+        };
+    }
+
+    let frontKey = '';
+
+    function buildFront() {
+        const html = frontHtml(frontHardware(), { leds: state.order });
+        if (html === frontKey) return;
+        frontKey = html;
+
+        qa('[data-nas]').forEach(element => {
+            element.innerHTML = html;
+        });
+        paintAll();
+        renderLinkSpeed();
+        renderCaseInfo();
+    }
+
+    function buildLayout() {
+        buildFront();
         buildRows(q('#ulc-system-table'), systemLeds());
         buildRows(q('#ulc-drives-table'), disks().length ? ['drives'] : []);
         buildRows(q('#ulc-bay-table'), disks(), true);
     }
 
+    // The LEDs of the table rows and of the front (data-nas).
+    function paintAll(): void {
+        qa('.ulc-led[data-led], [data-nas] [data-led]').forEach(element => paintLed(element, element.dataset.led ?? ''));
+    }
+
     function render() {
-        qa('.ulc-led[data-led]').forEach(element => paintLed(element, element.dataset.led ?? ''));
+        paintAll();
         renderGeneral();
         renderEffects();
         renderTables();
@@ -730,6 +748,7 @@ function main(root: HTMLElement): void {
 
         container.querySelectorAll<HTMLElement>('.ulc-led[data-led]').forEach(element => paintLed(element, element.dataset.led ?? ''));
 
+        buildFront();
         renderCaseInfo();
         renderLedSubtitles();
     }
@@ -764,29 +783,27 @@ function main(root: HTMLElement): void {
         qa('[data-bay-info]').forEach(element => {
             const bay = state.bayInfo.find(b => b.led === element.dataset.bayInfo);
             let text = '';
-            let kind = '';
+            let kind = 'ok';
 
-            if (bay && bay.device) {
-                if (bay.error) {
-                    text = t('case.error');
-                    kind = 'error';
-                } else if (bay.smart_warnings) {
-                    text = 'SMART';
-                    kind = 'warning';
-                } else if (bay.standby) {
-                    text = t('bays.standby');
-                    kind = 'standby';
-                } else {
-                    text = bay.temp != null ? `${tempValue(bay.temp)}°` : 'OK';
-                }
+            // An empty bay keeps the "Empty" the front drew.
+            if (!bay?.device) return;
+
+            if (bay.error) {
+                text = t('case.error');
+                kind = 'hot';
+            } else if (bay.smart_warnings) {
+                text = 'SMART';
+                kind = 'warm';
+            } else if (bay.standby) {
+                text = t('bays.standby');
+                kind = 'standby';
+            } else {
+                text = bay.temp != null ? `${tempValue(bay.temp)}°` : 'OK';
             }
 
             element.textContent = text;
-            element.className = `ulc-bay-info ${kind}`;
-            element.title =
-                bay && bay.device
-                    ? [t('led.bay', { n: bay.bay }), bay.status ? tRaw(`disk.${bay.status}`) : '', bayCondition(bay)].filter(Boolean).join(' · ')
-                    : '';
+            element.className = `info ${kind}`;
+            element.title = [t('led.bay', { n: bay.bay }), bay.status ? tRaw(`disk.${bay.status}`) : '', bayCondition(bay)].filter(Boolean).join(' · ');
         });
     }
 
@@ -1031,7 +1048,7 @@ function main(root: HTMLElement): void {
             if ('effect' in change) Object.assign(state.leds[led], { sent_ms: undefined, now_ms: undefined, rx: undefined });
         }
 
-        qa('.ulc-led[data-led]').forEach(element => paintLed(element, element.dataset.led ?? ''));
+        paintAll();
     }
 
     function applyColor(leds: string[], hex: string): Promise<void> | undefined {
