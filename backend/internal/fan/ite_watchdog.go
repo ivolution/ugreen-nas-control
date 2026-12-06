@@ -126,6 +126,11 @@ type ITEWdt struct {
 	val       uint16
 }
 
+// raw is the four registers as read, for the status and the diag.
+func (w ITEWdt) raw() string {
+	return fmt.Sprintf("0x71=%02x 0x72=%02x 0x73=%02x 0x74=%02x", w.ctrl, w.cfg, byte(w.val), byte(w.val>>8))
+}
+
 // WatchdogRead reads the four registers, nothing else, no write. The value is read high byte, low byte, high byte
 // again (a borrow between the two reads would be off by 256) and taken as is when it keeps moving.
 func (c *Chip) WatchdogRead() (w ITEWdt, err error) {

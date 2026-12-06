@@ -270,6 +270,7 @@ func runDaemon(chip Fans) (runErr error) {
 	notified := map[string]bool{}
 	var calibCache tableCache
 	lastMode, lastFailsafe, lastMissing := "", "", ""
+	var missingList []string
 	var y yielding
 	var cpuSmooth cpuFilter
 	k := newController()
@@ -391,8 +392,8 @@ func runDaemon(chip Fans) (runErr error) {
 			d := plan.Decision
 			drives = plan.Drive
 			st.Failsafe, st.CaseTemp, st.CaseFrom, st.CaseDriver = d.Failsafe, d.CaseTemp, d.CaseFrom, d.CaseDriver
-			st.InputsMissing, st.QuietActive, st.Job, st.Cap = plan.Missing, plan.QuietActive, plan.Job, plan.Cap
-			lastMissing = reportMissingInputs(lastMissing, plan.Missing, logf)
+			missingList, lastMissing = trackMissingInputs(plan, missingList, lastMissing, logf)
+			st.InputsMissing, st.QuietActive, st.Job, st.Cap = missingList, plan.QuietActive, plan.Job, plan.Cap
 			if d.Failsafe != lastFailsafe {
 				if d.Failsafe != "" {
 					logf("emergency: %s, all fans at 100%%", d.Failsafe)
@@ -750,6 +751,15 @@ func runWatchdogOnly(chip Fans) error {
 		case <-ticker.C:
 		}
 	}
+}
+
+// trackMissingInputs returns the missing inputs of this tick and the reported state. An emergency tick does not read the
+// inputs (plan.Missing is empty then), so it keeps what the last tick found: no "readable again" in between.
+func trackMissingInputs(plan Plan, prev []string, last string, logf func(string, ...any)) ([]string, string) {
+	if plan.Failsafe == "" {
+		prev = plan.Missing
+	}
+	return prev, reportMissingInputs(last, prev, logf)
 }
 
 // reportMissingInputs logs and notifies when the set of unreadable inputs changes (once per change, not per tick) and
