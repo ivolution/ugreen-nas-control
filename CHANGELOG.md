@@ -2,6 +2,20 @@
 
 User-visible changes per release, newest first. Written by `bun plugin/tools/changes.ts release` from the files in .changes/; the plugin's change list is generated from this file.
 
+## 5.9.0
+
+- Front panel: the DXP2800 GT no longer shows a reset button, it has none; thanks to [nlvw](https://github.com/nlvw) for reporting it.
+- DXP8800 Ultra: the case view draws the power inlet upright, RAM 1 beside the M.2 slots and the connector of M.2-1 on the right, after the photo and manual pages from [pullingj](https://github.com/pullingj).
+- Fans: no "Fan input unreadable" notification or log warning while all disks of a disk input are spun down; an awake disk without a reading or a missing disk still warns. Thanks to [Bollex43](https://github.com/Bollex43) for the report (#388).
+- LED overview: the preview draws the front of your model, the same as the Overview, instead of a generic case. Thanks to [nlvw](https://github.com/nlvw) for the report.
+- DXP2800 GT: Identify, colour, blink and brightness are confirmed on all 4 LEDs with `cs201x_leds="1"` in leds.cfg. Thanks to [nlvw](https://github.com/nlvw) for testing (#366).
+- DXP4800 Plus: the internal M2-KEYM2 slot (root port 00:1c.4) is named as the system slot, so the boot SSD no longer counts as one M.2 SSD too many in the report; thanks to [zeusmaggy-web](https://github.com/zeusmaggy-web) for identifying the slot and [Atsukio](https://github.com/Atsukio) for the second report.
+- DXP4800 Pro: the M.2 slots are mapped by root port like the Plus (00:06.2 M.2-1, 00:06.0 M.2-2, 00:1c.4 the internal system slot), so the case view no longer shows the boot SSD in a user slot; thanks to [DawidZwd](https://github.com/DawidZwd) for the report with the diagnostic.
+- DXP6800 Plus: LEDs, fan control, case view, sensors, the reset button and the beeper are confirmed on plugin 5.8.0; the held power button is not. Thanks to [LiboGuo](https://github.com/LiboGuo) for the first DXP6800 Plus report: a full diag, a fan probe run, the LED, fan, case view and sensor confirmation and the front-panel button and beeper tests (#386).
+- DXP8800 Ultra: the two M.2 slots are named by their root ports (00:06.0 is M.2-1, 00:1c.0 is M.2-2) instead of a plain "M.2"; thanks to [pullingj](https://github.com/pullingj) for the diag and the manual pages.
+- Power on after AC loss: confirmed on a DXP6800 Pro after a pulled plug on 5.8.0, the saved choice survived ([manilx](https://github.com/manilx)).
+- Release notes @-mention every contributor and credited reporter, so GitHub shows their avatars.
+
 ## 5.8.0
 
 - Temperatures can be shown in °F: a Temperature unit setting on the Settings page changes the display, and a switch adds the other unit in brackets; fan curves, limits and MQTT stay in °C. Thanks to [jmsaham](https://github.com/jmsaham) for the request (#338).
