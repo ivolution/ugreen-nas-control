@@ -53,7 +53,14 @@ const CS201X_READ = {
 export interface Shaped {
     status: ReturnType<typeof status>;
     fan: ReturnType<typeof fanSamples>;
-    panel: { buttons: boolean; beeper: boolean; confirmed: boolean; power: 'held' | 'released'; reset: 'held' | 'released'; power_readable: boolean };
+    panel: {
+        buttons: boolean;
+        beeper: boolean;
+        confirmed: boolean;
+        power: 'held' | 'released';
+        reset: 'held' | 'released' | null;
+        power_readable: boolean;
+    };
     /** Power on after AC loss: what the model offers and the value the board starts with; null where the tool reaches nothing. */
     powerAc: (PowerAc & { mode: 'on' | 'off' | 'last' }) | null;
     /** The DXP2800 GT only: the sample of `cs201x` and the status fields once the fans are confirmed. */
@@ -77,7 +84,7 @@ export function shape(model: Model): Shaped {
             beeper: hasBeeper(dmi),
             confirmed: hasButtons(dmi) && panelConfirmed(dmi),
             power: 'released',
-            reset: 'released',
+            reset: dmi === 'DXP2800 GT' ? null : 'released',
             power_readable: !powerDoubtful(dmi)
         },
         powerAc: ac && { ...ac, mode: ac.settable.includes('last') ? 'last' : 'on' }

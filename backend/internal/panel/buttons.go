@@ -34,7 +34,7 @@ type ButtonSpec struct {
 	Name  string // vendor's group name, for the docs
 	Match matcher
 	Power *Pad // nil: not readable by address
-	Reset *Pad
+	Reset *Pad // nil: the model has no reset button
 	// PowerPressPolls is the number of polls the power button must stay down before the vendor reports a press: 1
 	// (the MCU forwards the press) and 100 (5 s) on the DXP2800 GT (ug_gpio_btn.c:88-96@c75c5ab).
 	PowerPressPolls int
@@ -74,7 +74,9 @@ var ButtonSpecs = []ButtonSpec{
 		Power: &Pad{Addr: 0xFED81526, Bit: 0, ActiveHigh: true}, Reset: &Pad{Addr: 0xFED81522, Bit: 0, ActiveHigh: false},
 		PowerPressPolls: 1, Cite: "ug_gpio_btn.c:424-447@c75c5ab"},
 	{Name: "DXP2800 GT", Match: matcher{exact: []string{"DXP2800 GT"}},
-		Power: &Pad{Addr: 0xFED81510, Bit: 16, ActiveHigh: false}, Reset: &Pad{Addr: 0xFED8150C, Bit: 16, ActiveHigh: false},
+		// UGREEN's table lists a reset pad (0xFED8150C, bit 16), but the owner in #366 has no reset button or
+		// pinhole and the pad only idles high.
+		Power:           &Pad{Addr: 0xFED81510, Bit: 16, ActiveHigh: false},
 		PowerPressPolls: 100, Cite: "ug_gpio_btn.c:448-471@c75c5ab"},
 }
 

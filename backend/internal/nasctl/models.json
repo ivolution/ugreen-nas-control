@@ -286,8 +286,10 @@
         "leds": {
           "status": "community",
           "by": "nlvw (issue 366)",
+          "version": "5.7.0",
+          "date": "2026-11-30",
           "ref": "https://github.com/ugreen-nas-control/ugreen-nas-control/issues/366",
-          "note": "A community tester (plugin 5.7.0, BIOS APS15024) found 4 LEDs (probe ok at cs201x) and they worked after setting `cs201x_leds=\"1\"` in leds.cfg; the opt-in stays and the UI has no switch for it. Bay order and Identify not confirmed. The path writes the boot-finish 1 to 0x20005440 like other tools (issue 123)."
+          "note": "Found 4 LEDs (probe ok at cs201x, BIOS APS15024). After setting `cs201x_leds=\"1\"` in leds.cfg, Identify on the Drive status page blinks the correct LED for each bay, and colour, blink and brightness work on all 4 LEDs. The opt-in stays and the UI has no switch for it. The path writes the boot-finish 1 to 0x20005440 like other tools (issue 123)."
         },
         "fans": {
           "status": "community",
@@ -302,7 +304,7 @@
         "sensors": { "status": "expected" },
         "panel": { "status": "expected", "note": "Buttons from UGREEN's driver source; the vendor driver has no beeper for this model." }
       },
-      "note": "Two bays (U.2 capable), two M.2 slots, one 10G LAN port. LEDs work after `cs201x_leds=\"1\"` in leds.cfg (confirmed by a community tester; bay order not confirmed). Case view (front and rear after the product photos, inside after the UGREEN manual); fan control after `/usr/local/emhttp/plugins/ugreen-nas-control/backend/ugreen-nas-fan cs201x confirm` (Chipsea CS201x embedded controller; wiring from the UGREEN driver, confirmed on a device by a community tester)."
+      "note": "Two bays (U.2 capable), two M.2 slots, one 10G LAN port. LEDs work after `cs201x_leds=\"1\"` in leds.cfg (confirmed by a community tester: Identify, colour, blink and brightness on all 4 LEDs). Case view (front and rear after the product photos, inside after the UGREEN manual); fan control after `/usr/local/emhttp/plugins/ugreen-nas-control/backend/ugreen-nas-fan cs201x confirm` (Chipsea CS201x embedded controller; wiring from the UGREEN driver, confirmed on a device by a community tester)."
     },
     {
       "id": "dxp2800s",
@@ -464,7 +466,7 @@
       "cpu": "Intel Pentium Gold 8505 (Plus), Core i3-1315U (Pro)",
       "bays": 4,
       "m2Slots": 2,
-      "m2": { "slots": ["m2-1", "m2-2"], "pcieSlot": false },
+      "m2": { "slots": ["m2-1", "m2-2", "system"], "pcieSlot": false },
       "lan": { "maxMbit": [10000, 2500] },
       "led": "bays",
       "caseView": "full",
@@ -502,7 +504,7 @@
           "version": "5.2.0",
           "date": "2026-11-05",
           "ref": "https://github.com/ugreen-nas-control/ugreen-nas-control/issues/184",
-          "note": "Front and rear confirmed by a Plus owner. The two M.2 slots of the underside panel are printed M2-KEYM1 (next to the RAM) and M2-KEYM3 on the board, shown as M.2-1 and M.2-3 (UGREEN's photos agree); the third slot, M2-KEYM2, is inside the case. The Plus inside view follows the owner photo in #297: overlapping RAM sockets at the right, M2-KEYM1 beside the RAM and M2-KEYM3 farther left. The owner confirmed the SSD-to-slot mapping in #297: root port 00:06.2 is M2-KEYM1 beside the RAM, 00:06.0 is M2-KEYM3 farther left (API slots m2-1 and m2-2 respectively). The owner also confirmed the physical RAM labels: DIMM1 is the upper socket nearer the service cover, DIMM2 the lower socket nearer the PCB. Matching software memory entries to those sockets and the internal M2-KEYM2 root port remain unconfirmed; the Pro retains the manual layout and was not compared. Works on 5.5.0 too (#266)."
+          "note": "Front and rear confirmed by a Plus owner. The two M.2 slots of the underside panel are printed M2-KEYM1 (next to the RAM) and M2-KEYM3 on the board, shown as M.2-1 and M.2-3 (UGREEN's photos agree); the third slot, M2-KEYM2, is inside the case and reported as the system slot. The Plus inside view follows the owner photo in #297: overlapping RAM sockets at the right, M2-KEYM1 beside the RAM and M2-KEYM3 farther left. The owner confirmed the SSD-to-slot mapping in #297: root port 00:06.2 is M2-KEYM1 beside the RAM, 00:06.0 is M2-KEYM3 farther left (API slots m2-1 and m2-2 respectively). The owner also confirmed the physical RAM labels: DIMM1 is the upper socket nearer the service cover, DIMM2 the lower socket nearer the PCB. The internal M2-KEYM2 is root port 00:1c.4, from two Plus owners' reports of the boot SSD there (#365, #375); the inside view does not draw it. A Pro owner's diagnostic lists the same three root ports with the boot SSD on 00:1c.4 (#391), so the Pro uses the same slot map; the Pro inside view keeps the manual layout and was not compared. Matching software memory entries to those sockets remains unconfirmed. Works on 5.5.0 too (#266)."
         },
         "sensors": {
           "status": "expected",
@@ -563,24 +565,50 @@
       "led": "bays",
       "caseView": "full",
       "fan": { "chip": "ITE IT8613E", "fans": { "fan2": "cpu", "fan3": "case", "fan4": "case" }, "kind": "probe", "minPctFloor": 25 },
-      "overall": "expected",
+      "overall": "community",
       "verified": {
         "leds": {
-          "status": "expected",
-          "note": "UGREEN's LED driver lists the plain DXP6800 with six bay LEDs, but with another frame than the one that works on the DXP6800 Pro; the plugin has not been tried on this model. Use Identify to confirm the bay order."
+          "status": "community",
+          "by": "LiboGuo (issue 386)",
+          "version": "5.8.0",
+          "date": "2026-12-04",
+          "ref": "https://github.com/ugreen-nas-control/ugreen-nas-control/issues/386",
+          "note": "Reported working on a DXP6800 Plus. UGREEN's LED driver lists the plain DXP6800 with another frame; the plain DXP6800 was not tested."
         },
         "fans": {
-          "status": "expected",
-          "note": "Same IT8613E as the DXP6800 Pro. UGREEN's own fan driver wires the whole DXP6800 family like the Pro (cpu on header 2, case fans on headers 3 and 4; header 4 is switched through UGREEN's register 0x1e, not yet checked on this model), but this model is probed first: fan control stays off until you confirm the result of the fan probe. Not run on this model yet."
+          "status": "community",
+          "by": "LiboGuo (issue 386)",
+          "version": "5.8.0",
+          "date": "2026-12-04",
+          "ref": "https://github.com/ugreen-nas-control/ugreen-nas-control/issues/386",
+          "note": "Reported working on a DXP6800 Plus: the fan probe agrees with UGREEN's wiring (cpu on header 2, case fans on headers 3 and 4). Fan control stays off until you confirm the result of the fan probe. The plain DXP6800 was not tested."
         },
         "case": {
-          "status": "expected",
-          "note": "Drawn like the DXP6800 Pro, as the plugin does for every model without a drawing of its own; not compared on a device."
+          "status": "community",
+          "by": "LiboGuo (issue 386)",
+          "version": "5.8.0",
+          "date": "2026-12-04",
+          "ref": "https://github.com/ugreen-nas-control/ugreen-nas-control/issues/386",
+          "note": "Reported working on a DXP6800 Plus: six bays, M.2 slots m2-1, m2-2 and system. Drawn like the DXP6800 Pro; the plain DXP6800 was not tested."
         },
-        "sensors": { "status": "expected" },
-        "panel": { "status": "expected" }
+        "sensors": {
+          "status": "community",
+          "by": "LiboGuo (issue 386)",
+          "version": "5.8.0",
+          "date": "2026-12-04",
+          "ref": "https://github.com/ugreen-nas-control/ugreen-nas-control/issues/386",
+          "note": "Reported working on a DXP6800 Plus. The plain DXP6800 was not tested."
+        },
+        "panel": {
+          "status": "partial",
+          "by": "LiboGuo (issue 386)",
+          "version": "5.8.0",
+          "date": "2026-12-04",
+          "ref": "https://github.com/ugreen-nas-control/ugreen-nas-control/issues/386",
+          "note": "Reset button and beeper reported working on a DXP6800 Plus; held power-button detection has not been confirmed."
+        }
       },
-      "note": "Six bays. UGREEN's driver sources list the DXP6800 and a DXP6800+; nobody has reported either to this plugin yet. Fan control after a fan probe."
+      "note": "Six bays. LEDs, fans, case view, sensors, reset button and beeper reported working on a DXP6800 Plus; the plain DXP6800 has not been reported. Fan control after a fan probe."
     },
     {
       "id": "dxp6800-pro",
@@ -822,12 +850,12 @@
         "fans": { "status": "unsupported" },
         "case": {
           "status": "expected",
-          "note": "Front and rear after UGREEN's product renders. The inside is drawn after the DXP8800 Plus (photos of the Plus used as proxy), slot positions and numbering assumed."
+          "note": "Front and rear after UGREEN's product renders. The inside layout follows an owner's photo of the board and the manual (RAM 1 beside the M.2 slots; M.2-1 below the RAM, M.2-2 beside it)."
         },
         "sensors": { "status": "expected" },
         "panel": { "status": "unsupported", "note": "Newer than UGREEN's driver source, which names no button or beeper path for it." }
       },
-      "note": "Eight bays, two M.2 slots, two 10G LAN ports and two Thunderbolt 4 ports. LED colour control and Identify bay order confirmed by an owner; intermittent controller communication errors remain unresolved. No fan control."
+      "note": "Eight bays, two M.2 slots, two 10G LAN ports and two Thunderbolt 4 ports. LED colour control and Identify bay order confirmed by an owner; intermittent controller communication errors remain unresolved. M.2 slots numbered by the manual: 00:06.0 is M.2-1 (bottom, PCIe 4.0 x4), 00:1c.0 is M.2-2 (right, PCIe 3.0 x2). No fan control."
     },
     {
       "id": "idx6011-plain",

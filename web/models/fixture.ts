@@ -56,7 +56,8 @@ export function hardware(m: Model) {
             : { bay: i + 1, present: false, hdd: false }
     );
     const slots = m.m2?.slots ?? [];
-    const second = slots.includes('system') ? 'system' : (slots[1] ?? 'm2');
+    // The DXP4800 inside view draws no system SSD: its sample box keeps both SSDs in the M.2 slots.
+    const second = slots.includes('system') && !caseModel({ model: m.fixtureDmi }).inside4800 ? 'system' : (slots[1] ?? 'm2');
     const nvmeSlots = m.caseView === 'none' ? ['pcie', 'pcie'] : [slots[0] ?? 'm2', second];
     const ports = m.lan?.maxMbit ?? [2500];
     // All flash: the four M.2 slots stand in for the bays (the plugin lists them by PCIe address, front.ts withM2Bays).

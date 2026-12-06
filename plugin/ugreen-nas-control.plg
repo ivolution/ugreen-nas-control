@@ -3,9 +3,9 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "ugreen-nas-control">
 <!ENTITY author    "Alexander Schubert, Jens Thomas">
-<!ENTITY version   "5.8.0">
+<!ENTITY version   "5.9.0">
 <!ENTITY launch    "Settings/UGREENNASControl">
-<!ENTITY releaseURL "https://github.com/ugreen-nas-control/ugreen-nas-control/releases/download/v5.8.0">
+<!ENTITY releaseURL "https://github.com/ugreen-nas-control/ugreen-nas-control/releases/download/v5.9.0">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/ugreen-nas-control/ugreen-nas-control/main/plugin/ugreen-nas-control.plg">
 <!ENTITY bootDIR   "/boot/config/plugins/&name;">
 <!ENTITY srcDIR    "&bootDIR;/&version;">
@@ -23,6 +23,19 @@
 >
 
 <CHANGES>
+
+### 5.9.0
+- Front panel: the DXP2800 GT no longer shows a reset button, it has none; thanks to [nlvw](https://github.com/nlvw) for reporting it.
+- DXP8800 Ultra: the case view draws the power inlet upright, RAM 1 beside the M.2 slots and the connector of M.2-1 on the right, after the photo and manual pages from [pullingj](https://github.com/pullingj).
+- Fans: no "Fan input unreadable" notification or log warning while all disks of a disk input are spun down; an awake disk without a reading or a missing disk still warns. Thanks to [Bollex43](https://github.com/Bollex43) for the report (#388).
+- LED overview: the preview draws the front of your model, the same as the Overview, instead of a generic case. Thanks to [nlvw](https://github.com/nlvw) for the report.
+- DXP2800 GT: Identify, colour, blink and brightness are confirmed on all 4 LEDs with `cs201x_leds="1"` in leds.cfg. Thanks to [nlvw](https://github.com/nlvw) for testing (#366).
+- DXP4800 Plus: the internal M2-KEYM2 slot (root port 00:1c.4) is named as the system slot, so the boot SSD no longer counts as one M.2 SSD too many in the report; thanks to [zeusmaggy-web](https://github.com/zeusmaggy-web) for identifying the slot and [Atsukio](https://github.com/Atsukio) for the second report.
+- DXP4800 Pro: the M.2 slots are mapped by root port like the Plus (00:06.2 M.2-1, 00:06.0 M.2-2, 00:1c.4 the internal system slot), so the case view no longer shows the boot SSD in a user slot; thanks to [DawidZwd](https://github.com/DawidZwd) for the report with the diagnostic.
+- DXP6800 Plus: LEDs, fan control, case view, sensors, the reset button and the beeper are confirmed on plugin 5.8.0; the held power button is not. Thanks to [LiboGuo](https://github.com/LiboGuo) for the first DXP6800 Plus report: a full diag, a fan probe run, the LED, fan, case view and sensor confirmation and the front-panel button and beeper tests (#386).
+- DXP8800 Ultra: the two M.2 slots are named by their root ports (00:06.0 is M.2-1, 00:1c.0 is M.2-2) instead of a plain "M.2"; thanks to [pullingj](https://github.com/pullingj) for the diag and the manual pages.
+- Power on after AC loss: confirmed on a DXP6800 Pro after a pulled plug on 5.8.0, the saved choice survived ([manilx](https://github.com/manilx)).
+- Release notes @-mention every contributor and credited reporter, so GitHub shows their avatars.
 
 ### 5.8.0
 - Temperatures can be shown in °F: a Temperature unit setting on the Settings page changes the display, and a switch adds the other unit in brackets; fan curves, limits and MQTT stay in °C. Thanks to [jmsaham](https://github.com/jmsaham) for the request (#338).
@@ -211,26 +224,16 @@
 ### 3.6
 - Dashboard tile: it always takes its colours from the dashboard behind it (light or dark Unraid theme), whatever the colour scheme of the plugin says. Before, a fixed "dark" scheme gave light text on a light tile (issue #87)
 
-### 3.5
-- Fans: "Measure fans" runs every fan through 10 to 100 % (about 6 minutes, started on the Fans page, the daemon pauses meanwhile) and stores the rpm per speed. The curves then show a real rpm axis and the point table the rpm of each point. A short CPU burst no longer stops the measurement (4 checks in a row above 80 °C; 95 °C and above stops at once; the hottest reading goes to the syslog)
-- Fans: the Custom curve is set up in three steps (measure, lowest fan speed, curves), starting from Quiet, Standard or Performance; a floating save bar with Discard; "Case fans help the CPU" (the case fans never run slower than the CPU curve asks for; off by default); the minimum speed moved here from Safety
-- Quiet mode: the CPU curve starts at 15 % and is up to 5 points lower between about 55 and 85 °C (at the default minimum speed of 25 % the difference is smaller); the other modes are unchanged
-- Safety: all fans run at 100 % when the hottest NVMe SSD minus the NVMe offset reaches the disk limit (70 °C with the defaults), with the usual alert; the page shows the headroom to each limit
-- New Sensors page: the detected controllers and every reading by part with its source, the Safety limit and the fan it drives (sleeping disks are not woken up)
-- Overview regrouped (case and drives, cooling, processor and memory, network); the dashboard tile has a compact summary with fan mode, rpm, hottest temperature and alerts
-- Models without fan control show no fan controller chip in the title row
-- Scripts: install-dev.sh installs into a staging folder first, plg-hashes.py reports what it could not hash and exits 0 after a normal refresh, the test harness listens on localhost only
-
 </CHANGES>
 
 <!-- All plugin files in one archive (web files, the one Go binary and the links to it at their install-relative paths), cached on
      the boot device (/boot: USB flash drive or SSD) per version so a reboot needs no network.
      The plugin manager checks the SHA256 of the download (MD5 is kept for Community Applications). -->
 
-<FILE Name="&srcDIR;/ugreen-nas-control-5.8.0.tar.xz">
-<URL>&releaseURL;/ugreen-nas-control-5.8.0.tar.xz</URL>
-<SHA256>73e4d769692caf11d1f42ccc767dedf8da3fbcb16b44a869b65a3ee8d063e526</SHA256>
-<MD5>056f2831532d07bb82038ca8fe2d33fd</MD5>
+<FILE Name="&srcDIR;/ugreen-nas-control-5.9.0.tar.xz">
+<URL>&releaseURL;/ugreen-nas-control-5.9.0.tar.xz</URL>
+<SHA256>4ca5057e9c85a71e2e4b32a7e95257063e976e3274ea197fe12808fd439438d0</SHA256>
+<MD5>71d60fd525422767db13f3339784e5d5</MD5>
 </FILE>
 
 <!-- ========================================================= -->
@@ -243,7 +246,7 @@
 NAME="&name;"
 VERSION="&version;"
 BOOT_DIR="&bootDIR;"
-ARCHIVE="&srcDIR;/ugreen-nas-control-5.8.0.tar.xz"
+ARCHIVE="&srcDIR;/ugreen-nas-control-5.9.0.tar.xz"
 EXEC_FILES="backend/ugreen-nas event/stopping"
 DATA_FILES="api.php UGREENNASControl.page UGREENNASDashboard.page images/ugreen-nas-control.png icons/ugreen-nas-control.png README.md LICENSE third-party.md include/diag.php include/lang.php include/fan_v2.php include/fan_schedule.php include/fan_history.php include/fan_inputs.php include/fan_profile.php include/fan_probe.php include/fan_backlight.php include/panel.php include/power_ac.php include/mqtt.php css/app.css css/fan-inputs.css css/fan-schedule.css css/fan-history.css css/fan-tools.css js/i18n.js js/app.js js/ledfx.js js/dash.js led/api.php led/css/app.css led/js/app.js led/js/i18n.js led/include/views.php css/led-embed.css led/images/ugreen-led-control.png"
 # Symbolic links, "path=target": the tool names are links to the one binary backend/ugreen-nas.

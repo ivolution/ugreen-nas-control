@@ -2,6 +2,7 @@ package fan
 
 import (
 	"context"
+	"slices"
 	"time"
 )
 
@@ -142,8 +143,11 @@ func (k *controller) curveTarget(ctx context.Context, t tickIn, d Decision, id, 
 		if temp, ok = t.In.Read(ctx, g.Input); ok {
 			drive = inputDrive(t.In, g.Input, t.Sens, c, temp)
 		} else {
-			*missing = append(*missing, g.Input.String())
-			drive.Mods |= ModMissing
+			asleep := spunDown(g.Input, t.Sens, c.IgnoreDrives)
+			if !asleep { // sleeping disks are normal operation, not a fault to report
+				*missing = append(*missing, g.Input.String())
+				drive.Mods |= ModMissing
+			}
 			rule := g.OnMissing
 			if rule == "hold" {
 				if h, ok := k.held[id]; ok {
@@ -157,6 +161,9 @@ func (k *controller) curveTarget(ctx context.Context, t tickIn, d Decision, id, 
 			case "curve_low":
 				temp = -1
 				drive.Source = SrcMissing
+				if asleep {
+					drive.Source = SrcIdle
+				}
 			default: // fallback: the default input
 				temp, hasTemp = autoTemp(d, t.Sens, role)
 				drive = autoDrive(d, t.Sens, c, role, temp, hasTemp, drive.Mods)
@@ -188,6 +195,38 @@ func (k *controller) curveTarget(ctx context.Context, t tickIn, d Decision, id, 
 		drive.Mods |= ModFloor
 	}
 	return curveResult{max(target, c.MinPct), drive}
+}
+
+// spunDown: the input has no reading only because every disk it selects is in standby. A selected disk that is awake
+// without a temperature, or absent, is a real fault.
+func spunDown(spec InputSpec, s Sensors, ignore map[string]bool) bool {
+	switch spec.Kind {
+	case "disk_max", "disk_avg":
+		n := 0
+		for _, d := range s.Disks {
+			if ignore[d.Name] || len(spec.Disks) > 0 && !hasName(spec.Disks, d.Name) {
+				continue
+			}
+			if !d.Standby {
+				return false
+			}
+			n++
+		}
+		for _, name := range spec.Disks { // a listed name that is no disk (absent, NVMe) is not asleep
+			if !ignore[name] && !slices.ContainsFunc(s.Disks, func(d Disk) bool { return d.Name == name }) {
+				return false
+			}
+		}
+		return n > 0
+	case "max":
+		for _, p := range spec.Parts {
+			if !spunDown(p, s, ignore) {
+				return false
+			}
+		}
+		return len(spec.Parts) > 0
+	}
+	return false
 }
 
 func autoTemp(d Decision, s Sensors, role string) (float64, bool) {

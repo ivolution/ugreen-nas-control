@@ -21,7 +21,16 @@ export const TESTERS: { login: string; did: string }[] = [
     { login: 'jmsaham', did: 'Fahrenheit display request (#338)' },
     { login: 'NotRetarded', did: 'Unassigned Devices standby LED idea and confirmation (#146), DXP6800 Pro fan report (#348)' },
     { login: 'rogvalinger-ops', did: 'DXP4800 testing, dual-LAN and single-RAM-slot corrections with photos (#299)' },
-    { login: 'nlvw', did: 'DXP2800 GT: LED confirmation and model report (#366)' }
+    { login: 'nlvw', did: 'DXP2800 GT: LED confirmation, model report and the missing reset button (#366)' },
+    { login: 'zeusmaggy-web', did: 'DXP4800 Plus: internal M.2 slot identification (#365)' },
+    { login: 'Atsukio', did: 'DXP4800 Plus: model report with the internal M.2 slot (#375)' },
+    { login: 'pullingj', did: 'DXP8800 Ultra: diagnostics, M.2 slot numbering from the manual and case-view reports (#376)' },
+    {
+        login: 'LiboGuo',
+        did: 'DXP6800 Plus: first model report with full diag, fan probe run, LED, fan, case view and sensors confirmation and front-panel button and beeper tests (#386)'
+    },
+    { login: 'DawidZwd', did: 'DXP4800 Pro: model report with the M.2 root ports and the fan-mode report (#391)' },
+    { login: 'Bollex43', did: 'DXP8800 Plus: report of the warning on spun-down disk inputs (#388)' }
 ];
 
 /** Testers on the Unraid forum without a known GitHub account: named, not linked. */

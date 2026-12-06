@@ -233,13 +233,19 @@ func TestLayoutFor(t *testing.T) {
 	if len(l.bayPorts) != 4 || l.bayPorts[3] != 4 || l.slots["0000:00:01.4"] != "m2-1" || l.slots["0000:00:01.6"] != "m2-2" {
 		t.Errorf("DXP4800 GT: %+v", l)
 	}
-	for _, model := range []string{"DXP4800", "DXP4800 Pro"} {
-		if l := layoutFor(model); len(l.bayPorts) != 4 || l.bayPorts[0] != 1 || l.otherSlot != "m2" || l.slots != nil {
+	for _, model := range []string{"DXP4800 Plus", "DXP4800 Pro"} {
+		if l := layoutFor(model); len(l.bayPorts) != 4 || l.otherSlot != "m2" || l.slots["0000:00:06.2"] != "m2-1" || l.slots["0000:00:06.0"] != "m2-2" || l.slots["0000:00:1c.4"] != "system" || len(l.slots) != 3 {
 			t.Errorf("%q: %+v", model, l)
 		}
 	}
+	if l := layoutFor("DXP4800"); len(l.bayPorts) != 4 || l.bayPorts[0] != 1 || l.otherSlot != "m2" || l.slots != nil {
+		t.Errorf("DXP4800: %+v", l)
+	}
 	if l := layoutFor("DXP8800 Plus"); len(l.bayPorts) != 8 || l.bayPorts[7] != 8 || l.slots["0000:00:06.0"] != "m2-1" || l.slots["0000:00:1c.0"] != "m2-2" || l.slots["0000:00:1c.2"] != "system" {
 		t.Errorf("DXP8800 Plus: %+v", l)
+	}
+	if l := layoutFor("DXP8800 Ultra"); len(l.bayPorts) != 8 || l.bayPorts[0] != 1 || l.bayPorts[7] != 8 || l.otherSlot != "m2" || l.slots["0000:00:06.0"] != "m2-1" || l.slots["0000:00:1c.0"] != "m2-2" || len(l.slots) != 2 {
+		t.Errorf("DXP8800 Ultra: %+v", l)
 	}
 	for _, model := range []string{"DXP8800", "DXP8800 Pro"} {
 		if l := layoutFor(model); len(l.bayPorts) != 8 || l.otherSlot != "m2" || l.slots != nil {
@@ -254,7 +260,7 @@ func TestLayoutFor(t *testing.T) {
 			t.Errorf("%s: %+v", model, l)
 		}
 	}
-	for model, want := range map[string][]int{"DXP4800S": {1, 2, 3, 4}, "DXP2800S": {1, 2}, "DXP6800S": {3, 4, 5, 6, 1, 2}, "DXP6800 Ultra": {3, 4, 5, 6, 1, 2}, "DXP8800 Ultra": {1, 2, 3, 4, 5, 6, 7, 8}, "DX4600 Pro": {1, 2, 3, 4}, "DX4700+": {1, 2, 3, 4}, "DH2600": {1, 2}} {
+	for model, want := range map[string][]int{"DXP4800S": {1, 2, 3, 4}, "DXP2800S": {1, 2}, "DXP6800S": {3, 4, 5, 6, 1, 2}, "DXP6800 Ultra": {3, 4, 5, 6, 1, 2}, "DX4600 Pro": {1, 2, 3, 4}, "DX4700+": {1, 2, 3, 4}, "DH2600": {1, 2}} {
 		if l := layoutFor(model); !slices.Equal(l.bayPorts, want) || l.otherSlot != "m2" || l.slots != nil {
 			t.Errorf("%q: %+v", model, l)
 		}

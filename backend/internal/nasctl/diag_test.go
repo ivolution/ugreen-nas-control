@@ -773,6 +773,29 @@ func TestM2SlotsMatch(t *testing.T) {
 	}
 }
 
+// The DXP4800 Plus and Pro list the internal system slot (00:1c.4) next to their two M.2 slots; the plain DXP4800 reports plain "m2" drives.
+func TestM2SlotsMatchPlusInternalSlot(t *testing.T) {
+	three := []string{"m2-1", "m2-2", "system"}
+	for _, c := range []struct {
+		name string
+		det  []string
+		want bool
+	}{
+		{"Plus with the internal SSD", []string{"m2-1", "m2-2", "system"}, true},
+		{"Plus without the internal SSD", []string{"m2-1", "m2-2"}, true},
+		{"Plus with one user SSD", []string{"m2-2", "system"}, true},
+		{"plain DXP4800, plain m2 drives", []string{"m2", "m2"}, true},
+		{"plain DXP4800, three plain m2 drives", []string{"m2", "m2", "m2"}, true},
+		{"plain DXP4800, four plain m2 drives", []string{"m2", "m2", "m2", "m2"}, false},
+		{"two SSDs in the system slot", []string{"system", "system"}, false},
+		{"PCIe card on a model without that slot", []string{"m2-1", "pcie"}, false},
+	} {
+		if got := m2SlotsMatch(three, c.det, false); got != c.want {
+			t.Errorf("%s %v: got %v, want %v", c.name, c.det, got, c.want)
+		}
+	}
+}
+
 // A stale non-zero timer with the BIOS watchdog off reads as not_counting (docs/watchdog.md): nothing is wrong.
 func TestWatchdogNotCountingIsNotAMismatch(t *testing.T) {
 	models, _ := loadRegistry(modelsJSON)

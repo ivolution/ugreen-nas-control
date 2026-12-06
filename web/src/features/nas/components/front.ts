@@ -46,6 +46,8 @@ export interface CaseModel {
     // SO-DIMM sockets drawn in the inside view of the GT chassis and the DXP4800 family (default 2).
     ramSlots?: number;
     inside8800?: boolean;
+    // The DXP8800 Ultra's variants of rear8800 and inside8800: upright power inlet, RAM 1 beside the M.2 slots, M.2-1 with its connector at the right.
+    ultra8800?: boolean;
     inside4800?: boolean;
     inside4800plus?: boolean;
     lanAuto?: boolean;
@@ -236,8 +238,8 @@ export const CASE_MODELS: [RegExp, CaseModel][] = [
         }
     ],
     // DXP6800 Ultra and DXP8800 Ultra: the front after UGREEN's renders (power button and LAN / DISK LEDs in a strip, no bay
-    // LED bars), the back after the vendor's rear shot (ports as on the DXP6800 Pro / DXP8800 Plus). No photo of the board
-    // exists, so the inside is the sister model's, slot positions assumed.
+    // LED bars), the back after the vendor's rear shot (ports as on the DXP6800 Pro / DXP8800 Plus). The DXP6800 Ultra has no photo of the
+    // board, so its inside is the sister model's, slot positions assumed; the DXP8800 Ultra's follows an owner's photo and the manual.
     [
         /^DXP6800 Ultra/,
         {
@@ -269,7 +271,8 @@ export const CASE_MODELS: [RegExp, CaseModel][] = [
             rear: [],
             pcie: true,
             inside8800: true,
-            hint: 'case.inside_hint_like_8800plus'
+            ultra8800: true,
+            hint: 'case.inside_hint_8800ultra'
         }
     ],
     // DXP8800 Plus: eight bays; the back after a photo (rear8800Html); the inside after UGREEN's manual. No fan control.
@@ -419,36 +422,54 @@ export const socket = (kind: SocketKind, label: string, extra = ''): string => `
     </div>`;
 
 // led: the bar under the knob is the bay LED; the caller paints it from the LED controller (data-led).
-export function bayHtml(bay: Bay, led = false): string {
+// infoHook: for the LED page: the text above the knob carries data-bay-info (the page writes the bay condition into it)
+// and role and size are left out.
+export function bayHtml(bay: Bay, led = false, infoHook = false): string {
     const no = String(bay.bay).padStart(2, '0');
     const bar = (state: string): string => `<span class="bar${state ? ` ${state}` : ''}"${led ? ` data-led="disk${bay.bay}"` : ''}></span>`;
+    const hook = infoHook ? ` data-bay-info="disk${bay.bay}"` : '';
     if (!bay.present) {
         return `
             <div class="unc-nbay empty">
                 <span class="no">${no}</span>
-                <span class="info empty">${escapeHtml(t('case.empty'))}</span>
+                <span class="info empty"${hook}>${escapeHtml(t('case.empty'))}</span>
                 <span class="knob"></span>
                 ${bar('')}
             </div>`;
     }
     const kind = bay.hdd ? 'disk' : 'nvme';
     const state = bay.standby ? 'standby' : tempClass(bay.temp, kind) || 'ok';
-    const info = bay.standby ? t('case.standby') : degCompact(bay.temp);
+    const text = bay.standby ? t('case.standby') : degCompact(bay.temp);
     return `
         <div class="unc-nbay" title="${escapeHtml([bay.role, bay.id || bay.model].filter(Boolean).join(' · '))}">
             <span class="no">${no}</span>
-            <span class="info ${state}">${escapeHtml(info)}</span>
-            <span class="role">${escapeHtml(bay.role || bay.device)}</span>
-            <span class="size">${escapeHtml([fmtSize(bay.size_bytes), t(bay.hdd ? 'case.hdd' : 'case.ssd')].join(' · '))}</span>
+            <span class="info ${state}"${hook}>${escapeHtml(text)}</span>
+            ${
+                infoHook
+                    ? ''
+                    : `<span class="role">${escapeHtml(bay.role || bay.device)}</span>
+            <span class="size">${escapeHtml([fmtSize(bay.size_bytes), t(bay.hdd ? 'case.hdd' : 'case.ssd')].join(' · '))}</span>`
+            }
             <span class="knob"></span>
             ${bar(state)}
         </div>`;
 }
 
-export function frontHtml(hw: Hardware): string {
+// leds: the LED names the controller has. The LED page passes it: the LEDs of the front then carry data-led for the
+// page to paint, the bay text carries data-bay-info, netdev2 gets a second LAN LED and the link speed is an empty
+// [data-link-speed] the page fills in.
+export interface FrontOptions {
+    leds?: string[];
+}
+
+export function frontHtml(hw: Hardware, options: FrontOptions = {}): string {
+    const leds = options.leds;
+    const hook = (name: string): string => (leds ? ` data-led="${name}"` : '');
+    const speedHook = leds ? '<span class="speeds" data-link-speed hidden></span>' : '';
+    const lan2 = leds?.includes('netdev2') ?? false;
     const net = hw.net;
     const lan = net.some(n => n.link);
-    const speeds = net.map(n => `<span>${n.link ? speedText(n.speed_mbit) : '✕'}</span>`).join('');
+    const speeds = leds ? '' : net.map(n => `<span>${n.link ? speedText(n.speed_mbit) : '✕'}</span>`).join('');
 
     const model = caseModel(hw);
     const ports = `<span class="unc-front-ports">${model.front.map(([kind, label]) => socket(kind, label)).join('')}</span>`;
@@ -482,17 +503,18 @@ export function frontHtml(hw: Hardware): string {
     const strip = model.strip
         ? `
             <div class="unc-nas-front">
-                ${model.powerDot ? '' : '<span class="unc-pbtn"><span class="unc-pled power"></span></span>'}
-                <span class="unc-leds">${model.powerDot ? dot(powerIcon, 'power') : ''}${model.noLan ? '' : led('LAN', lan, 'netdev')}${(hw.bays || []).map(b => led(`DISK${b.bay}`, b.present, `disk${b.bay}`)).join('')}</span>
+                ${model.powerDot ? '' : `<span class="unc-pbtn"><span class="unc-pled power"${hook('power')}></span></span>`}
+                <span class="unc-leds">${model.powerDot ? dot(powerIcon, 'power') : ''}${model.noLan ? '' : led('LAN', lan, 'netdev') + speedHook}${lan2 ? led('LAN 2', lan, 'netdev2') : ''}${(hw.bays || []).map(b => led(`DISK${b.bay}`, b.present, `disk${b.bay}`)).join('')}</span>
                 <span class="spacer"></span>
                 ${ports}
             </div>
             <div class="unc-nas-model">${escapeHtml(hw.model)}</div>`
         : `
             <div class="unc-nas-front">
-                <span class="unc-pled power"></span><span class="lbl">${escapeHtml(t('case.power'))}</span>
-                <span class="unc-pled lan ${lan ? 'on' : ''}"></span><span class="lbl">LAN</span>
-                <span class="speeds">${speeds}</span>
+                <span class="unc-pled power"${hook('power')}></span><span class="lbl">${escapeHtml(t('case.power'))}</span>
+                <span class="unc-pled lan ${lan ? 'on' : ''}"${hook('netdev')}></span><span class="lbl">LAN</span>
+                ${lan2 ? `<span class="unc-pled lan ${lan ? 'on' : ''}"${hook('netdev2')}></span><span class="lbl">LAN 2</span>` : ''}
+                <span class="speeds"${leds ? ' data-link-speed hidden' : ''}>${speeds}</span>
                 <span class="spacer"></span>
                 ${ports}
                 <b class="brand">UGREEN</b>
@@ -500,7 +522,7 @@ export function frontHtml(hw: Hardware): string {
 
     return `
         <div class="unc-nas${model.strip ? ' strip' : ''}" style="--bays:${(hw.bays || []).length || 6}">
-            <div class="unc-nas-bays ${model.screen ? 'with-screen' : ''}">${(hw.bays || []).map(b => bayHtml(b)).join('')}${model.screen ? '<div class="unc-nscreen" aria-hidden="true"><i></i><b></b></div>' : ''}</div>${strip}
+            <div class="unc-nas-bays ${model.screen ? 'with-screen' : ''}">${(hw.bays || []).map(b => bayHtml(b, Boolean(leds) && !model.strip, Boolean(leds))).join('')}${model.screen ? '<div class="unc-nscreen" aria-hidden="true"><i></i><b></b></div>' : ''}</div>${strip}
         </div>`;
 }
 

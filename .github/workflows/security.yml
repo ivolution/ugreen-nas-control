@@ -79,6 +79,8 @@ jobs:
           if [ -z "$(gh pr list --head "$branch" --base next --state open --json number --jq '.[].number')" ]; then
             gh pr create --base next --head "$branch" --title "chore: update flake.lock" --body "Weekly \`nix flake update\`."
           fi
+          # A merge by GITHUB_TOKEN starts no push workflows on next, so the website /next/ deploy waits for the next push.
+          gh pr merge "$branch" --auto --squash
           if [ "$HAVE_TOKEN" != true ]; then
             # workflow_dispatch is the one GITHUB_TOKEN event that starts CI; ci-ok has no bypass on next.
             GH_TOKEN="$PUSH_TOKEN" gh workflow run checks.yml --ref "$branch"
