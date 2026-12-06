@@ -563,6 +563,7 @@ func watchdogLine(in FeatureInputs) string {
 		Time     int64  `json:"time"`
 		State    string `json:"state"`
 		Counter  *int   `json:"counter"`
+		Raw      string `json:"raw"`
 	})(nil)
 	if in.FanSt != nil {
 		w = in.FanSt.Watchdog
@@ -574,7 +575,7 @@ func watchdogLine(in FeatureInputs) string {
 	if w.Counter != nil {
 		marker = fmt.Sprint(*w.Counter)
 	}
-	return fmt.Sprintf("%s, armed %t, timeout %d s, feed interval %d s, last feed %s, counter %s", orDash(w.State), w.Armed, w.Timeout, w.Interval, ageText(w.LastPet, w.Time), marker)
+	return fmt.Sprintf("%s, armed %t, timeout %d s, feed interval %d s, last feed %s, counter %s, registers %s", orDash(w.State), w.Armed, w.Timeout, w.Interval, ageText(w.LastPet, w.Time), marker, orDash(w.Raw))
 }
 
 func powerOnAC(in FeatureInputs) string {

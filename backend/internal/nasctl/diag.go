@@ -396,6 +396,7 @@ type fanStatus struct {
 		Time     int64  `json:"time"`
 		State    string `json:"state"`
 		Counter  *int   `json:"counter"`
+		Raw      string `json:"raw"`
 	} `json:"watchdog"`
 	Conflicts []struct {
 		Kind     string `json:"kind"`
@@ -475,7 +476,7 @@ func fanSection(d FanDiag) Section {
 		l = append(l, "daemon state: none (daemon not running or no state yet)")
 	}
 	if w := st.Watchdog; w != nil {
-		l = append(l, fmt.Sprintf("watchdog: %s  armed %t  timeout %ds  interval %ds  last feed %s", orDash(w.State), w.Armed, w.Timeout, w.Interval, ageText(w.LastPet, w.Time)))
+		l = append(l, fmt.Sprintf("watchdog: %s  armed %t  timeout %ds  interval %ds  last feed %s  registers %s", orDash(w.State), w.Armed, w.Timeout, w.Interval, ageText(w.LastPet, w.Time), orDash(w.Raw)))
 	}
 	var cf []string
 	for _, c := range st.Conflicts {

@@ -630,7 +630,7 @@ func featureFixture(t *testing.T, model string) FeatureInputs {
 	two := 40
 	var st fanStatus
 	if err := json.Unmarshal([]byte(`{"fan_control": true, "chip": "it8613", "daemon": {"mode": "auto", "quiet_active": true, "job": "mover", "conflict": []},
-	 "watchdog": {"armed": true, "timeout": 60, "interval": 20, "last_pet": 990, "time": 1000, "state": "armed", "counter": 7},
+	 "watchdog": {"armed": true, "timeout": 60, "interval": 20, "last_pet": 990, "time": 1000, "state": "armed", "counter": 7, "raw": "0x71=00 0x72=d0 0x73=07 0x74=00"},
 	 "conflicts": [{"kind":"module","id":"it87","severity":"warn"}]}`), &st); err != nil {
 		t.Fatal(err)
 	}
