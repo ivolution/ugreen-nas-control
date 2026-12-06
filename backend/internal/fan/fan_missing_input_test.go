@@ -185,6 +185,31 @@ func TestReportMissingInputsOncePerChange(t *testing.T) {
 	}
 }
 
+// An emergency tick does not evaluate the inputs, so it carries the last missing set instead of reporting an empty one.
+func TestEmergencyTickKeepsMissingState(t *testing.T) {
+	c := cfgFrom(t, v2Base+"case_input=\"gpu\"\ncase_on_missing=\"curve_low\"\n")
+	disk := 30
+	warm, cpu := 50, 95
+	cool := Sensors{CPU: &warm, Disks: []Disk{{Name: "disk1", Temp: &disk}}}
+	hot := Sensors{CPU: &cpu, Disks: cool.Disks}
+	k := newController()
+	var logs []string
+	logf := func(f string, _ ...any) { logs = append(logs, f) }
+	last := ""
+	var missing []string
+	for i, s := range []Sensors{cool, hot, cool} {
+		p := k.step(context.Background(), tickIn{Cfg: c, Sens: s, In: fixedInputs{}, Now: mon3pm, Dt: dt2, IDs: ids4})
+		if (p.Failsafe != "") != (i == 1) {
+			t.Fatalf("tick %d: failsafe %q", i, p.Failsafe)
+		}
+		missing, last = trackMissingInputs(p, missing, last, logf)
+	}
+	notifications.wg.Wait()
+	if len(logs) != 1 || strings.Contains(logs[0], "readable again") {
+		t.Fatalf("logs %v", logs)
+	}
+}
+
 // Nothing the daemons write on a timer or per tick may land on the flash (/boot): history, state, BIOS values,
 // watchdog status, calibration/probe progress and hardware caches default to /var/run (the LED daemon too: ledctl/env.go).
 // /boot is written only by commands (save settings, calibrate result, fan map, power_ac, LED enable/import, one-time
