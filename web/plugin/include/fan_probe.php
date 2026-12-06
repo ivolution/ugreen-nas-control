@@ -14,6 +14,20 @@ function fan_tool_error(string $output): string
     return $text !== '' ? $text : 'The fan tool failed';
 }
 
+// A confirmed or removed fan map only reaches the fan daemon when it starts, so the daemon restarts the way a mode change
+// does (the power watcher and the MQTT publisher restart with it). With the map gone the start is refused and the fans
+// stay with the BIOS: that is no error. A daemon that cannot start with a confirmed map is a 500; the map stays saved.
+function fan_daemon_apply(bool $mapKept, array $data): never
+{
+    $result = run(CTL, ['restart']);
+
+    if ($mapKept && $result['code'] !== 0) {
+        respond(['ok' => false, 'error' => fan_tool_error($result['message'])], 500);
+    }
+
+    respond($data);
+}
+
 // The tool's JSON answer, or a failure response (409: the tool refused, 500: it did not answer).
 function fan_tool_json(array $args): array
 {
@@ -75,7 +89,7 @@ function fan_probe_confirm(array $input): never
         respond(['ok' => false, 'error' => 'Invalid map'], 400);
     }
 
-    respond(fan_tool_json(array_merge(['probe-fans', 'confirm'], $choice)));
+    fan_daemon_apply(true, fan_tool_json(array_merge(['probe-fans', 'confirm'], $choice)));
 }
 
 // POST fan_probe_forget: delete the fan map; fan control is off again on this model until a new result is confirmed.
@@ -87,7 +101,7 @@ function fan_probe_forget(): never
         respond(['ok' => false, 'error' => fan_tool_error($result['message'])], 409);
     }
 
-    respond(['ok' => true]);
+    fan_daemon_apply(false, ['ok' => true]);
 }
 
 // The DXP2800 GT has a Chipsea CS201x, not an IT8613E (`cs201x`: backend/internal/fan/cs201x.go). The tool prints JSON on
@@ -137,11 +151,11 @@ function cs201x_confirm(array $input): never
         respond(['ok' => false, 'error' => 'Invalid fans'], 400);
     }
 
-    respond(cs201x_json(array_merge(['cs201x', 'confirm'], $ids)));
+    fan_daemon_apply(true, cs201x_json(array_merge(['cs201x', 'confirm'], $ids)));
 }
 
 // POST cs201x_forget: delete the confirmed fans; fan control is off again.
 function cs201x_forget(): never
 {
-    respond(cs201x_json(['cs201x', 'forget']));
+    fan_daemon_apply(false, cs201x_json(['cs201x', 'forget']));
 }
