@@ -2,6 +2,12 @@
 
 User-visible changes per release, newest first. Written by `bun plugin/tools/changes.ts release` from the files in .changes/; the plugin's change list is generated from this file.
 
+## 5.9.1
+
+- Fans: an emergency no longer logs "fan inputs readable again" and then "unreadable" again (with an Unraid notification) for an input that stayed unreadable; thanks to [Bollex43](https://github.com/Bollex43) (#364).
+- Fans: confirming the fan probe (or the DXP2800 GT fans) starts the fan daemon at once, so the chosen mode applies without switching to BIOS and back; forgetting the map hands the fans back (thanks to [DawidZwd](https://github.com/DawidZwd), #391).
+- Watchdog: status and diag show the raw IT8613E watchdog registers, so reports like the DXP2800 reset with the BIOS watchdog on (thanks to [PauloJSPereira](https://github.com/PauloJSPereira)) can be analysed.
+
 ## 5.9.0
 
 - Front panel: the DXP2800 GT no longer shows a reset button, it has none; thanks to [nlvw](https://github.com/nlvw) for reporting it.
