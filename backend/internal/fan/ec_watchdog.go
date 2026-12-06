@@ -40,6 +40,7 @@ type WatchdogStatus struct {
 	Time     int64  `json:"time"`              // when this was sampled
 	State    string `json:"state"`             // a Wdt* state, computed when read (WdtYielded, WdtNotCounting and WdtNotEffective are kept as written)
 	Counter  *int   `json:"counter,omitempty"` // timeout registers read back before the feed; only while armed
+	Raw      string `json:"raw,omitempty"`     // IT8613E: the four registers as read, read only ("0x71=00 0x72=c0 0x73=0a 0x74=00")
 }
 
 // Watchdog states for the page: it renders the word and does no clock maths.
@@ -233,7 +234,7 @@ func (p *Petter) tickITE(c *Chip, now time.Time) (st WatchdogStatus, ok bool, er
 	}
 	timeout := p.timeout()
 	p.status.Timeout, p.status.Interval = timeout, int(wdtInterval(timeout)/time.Second)
-	p.status.Armed, p.status.Counter = false, nil
+	p.status.Armed, p.status.Counter, p.status.Raw = false, nil, ""
 
 	if p.Yield {
 		// The module owns the timer: this process no longer fed it, and a marker of an earlier stop is moot.
@@ -254,6 +255,7 @@ func (p *Petter) tickITE(c *Chip, now time.Time) (st WatchdogStatus, ok bool, er
 	if err != nil {
 		return p.status, true, err
 	}
+	p.status.Raw = cur.raw()
 	if cur.val == 0 {
 		p.counting, p.sample, p.petted = false, iteSample{}, false
 		if m := readWdtMarker(); m != nil && !p.marked {

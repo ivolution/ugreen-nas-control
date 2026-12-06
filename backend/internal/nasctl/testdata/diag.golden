@@ -126,7 +126,7 @@ fan.history: daemon buffer answers true, 3 points in the last hour (10 s steps, 
 fan.map: map confirmed false, proposal waiting false, probe none, fan control possible false, map error -
 fan.profiles: importable settings of other tools: fanctrlplus (running false)
 fan.scripts: script inputs: set, 2 files, interpreters: bash, php (names hidden)
-watchdog: armed, armed true, timeout 60 s, feed interval 20 s, last feed 10s before the sample, counter 7
+watchdog: armed, armed true, timeout 60 s, feed interval 20 s, last feed 10s before the sample, counter 7, registers 0x71=00 0x72=d0 0x73=07 0x74=00
 power_on_ac: mode on, readable true, settable true, source ite-sio
 panel.buttons: readable: DXP4800 Plus (vendor source) power: up, reset: up
 panel.beeper: present, backend PC speaker (never sounded by diag), partly confirmed by users, #266
@@ -185,7 +185,7 @@ daemon state: mode auto  failsafe -  job -  quiet false
 source temps: cpu 45 C  case 38 C (from nvme, driver case)
 targets: case 30%, cpu 40%
 stalled: -  inputs missing: -  yielding to: -  unapplied: -
-watchdog: armed  armed true  timeout 60s  interval 20s  last feed 10s before the sample
+watchdog: armed  armed true  timeout 60s  interval 20s  last feed 10s before the sample  registers -
 conflicts: module:it87 (warn)
 calibration: never run
 ```

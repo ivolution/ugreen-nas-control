@@ -555,3 +555,44 @@ func TestITEWatchdogStopDisarmsWhenMarkerFails(t *testing.T) {
 		t.Fatalf("timer left at %d", r.f.val())
 	}
 }
+
+// The raw registers are reported on every read, whatever the state, and never change what is written.
+func TestITEWatchdogReportsRawRegisters(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		val   uint16
+		cfg   byte
+		ctrl  byte
+		count bool
+		state string
+		raw   string
+	}{
+		{"off", 0, 0x50, 0x00, false, WdtOff, "0x71=00 0x72=50 0x73=00 0x74=00"},
+		{"stale", 10, 0x50, 0x01, false, WdtNotCounting, "0x71=01 0x72=50 0x73=0a 0x74=00"},
+		{"stale no routing", 0x138, 0x80, 0x00, false, WdtNotCounting, "0x71=00 0x72=80 0x73=38 0x74=01"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r := newWdtRig(t, tc.val, tc.cfg, tc.count)
+			r.f.regs[[2]byte{sioLDNGPIO, iteRegWdtCtrl}] = tc.ctrl
+			st := r.tick(t, 0)
+			if st.State != tc.state || st.Raw != tc.raw {
+				t.Fatalf("status %+v, want state %s raw %q", st, tc.state, tc.raw)
+			}
+			if len(r.f.wlog) != 0 {
+				t.Fatalf("writes %v", r.f.wlog)
+			}
+			if got := ReadWatchdogStatus(); got == nil || got.Raw != tc.raw {
+				t.Fatalf("persisted %+v", got)
+			}
+		})
+	}
+}
+
+func TestITEWatchdogNoRawWhileYielding(t *testing.T) {
+	r := newWdtRig(t, 10, 0x50, false)
+	r.tick(t, 0)
+	r.p.Yield = true
+	if st := r.tick(t, time.Second); st.State != WdtYielded || st.Raw != "" {
+		t.Fatalf("status %+v", st)
+	}
+}
