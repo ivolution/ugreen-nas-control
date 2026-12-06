@@ -28,7 +28,8 @@ export const TESTERS: { login: string; did: string }[] = [
     {
         login: 'LiboGuo',
         did: 'DXP6800 Plus: first model report with full diag, fan probe run, LED, fan, case view and sensors confirmation and front-panel button and beeper tests (#386)'
-    }
+    },
+    { login: 'DawidZwd', did: 'DXP4800 Pro: model report with the M.2 root ports and the fan-mode report (#391)' }
 ];
 
 /** Testers on the Unraid forum without a known GitHub account: named, not linked. */

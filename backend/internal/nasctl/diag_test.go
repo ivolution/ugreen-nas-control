@@ -773,7 +773,7 @@ func TestM2SlotsMatch(t *testing.T) {
 	}
 }
 
-// The DXP4800 Plus lists the internal system slot (00:1c.4) next to its two M.2 slots; the Pro reports plain "m2" drives.
+// The DXP4800 Plus and Pro list the internal system slot (00:1c.4) next to their two M.2 slots; the plain DXP4800 reports plain "m2" drives.
 func TestM2SlotsMatchPlusInternalSlot(t *testing.T) {
 	three := []string{"m2-1", "m2-2", "system"}
 	for _, c := range []struct {
@@ -784,9 +784,9 @@ func TestM2SlotsMatchPlusInternalSlot(t *testing.T) {
 		{"Plus with the internal SSD", []string{"m2-1", "m2-2", "system"}, true},
 		{"Plus without the internal SSD", []string{"m2-1", "m2-2"}, true},
 		{"Plus with one user SSD", []string{"m2-2", "system"}, true},
-		{"Pro, plain m2 drives", []string{"m2", "m2"}, true},
-		{"Pro, three plain m2 drives", []string{"m2", "m2", "m2"}, true},
-		{"Pro, four plain m2 drives", []string{"m2", "m2", "m2", "m2"}, false},
+		{"plain DXP4800, plain m2 drives", []string{"m2", "m2"}, true},
+		{"plain DXP4800, three plain m2 drives", []string{"m2", "m2", "m2"}, true},
+		{"plain DXP4800, four plain m2 drives", []string{"m2", "m2", "m2", "m2"}, false},
 		{"two SSDs in the system slot", []string{"system", "system"}, false},
 		{"PCIe card on a model without that slot", []string{"m2-1", "pcie"}, false},
 	} {
