@@ -30,7 +30,8 @@ export const TESTERS: { login: string; did: string }[] = [
         did: 'DXP6800 Plus: first model report with full diag, fan probe run, LED, fan, case view and sensors confirmation and front-panel button and beeper tests (#386)'
     },
     { login: 'DawidZwd', did: 'DXP4800 Pro: model report with the M.2 root ports and the fan-mode report (#391)' },
-    { login: 'Bollex43', did: 'DXP8800 Plus: report of the warning on spun-down disk inputs (#388) and the log analysis of the emergency input flap (#364)' }
+    { login: 'Bollex43', did: 'DXP8800 Plus: report of the warning on spun-down disk inputs (#388) and the log analysis of the emergency input flap (#364)' },
+    { login: 'PauloJSPereira', did: 'DXP2800: model report and the watchdog reset report (#390, #392)' }
 ];
 
 /** Testers on the Unraid forum without a known GitHub account: named, not linked. */
