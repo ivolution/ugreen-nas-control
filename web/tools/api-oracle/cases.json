@@ -243,6 +243,9 @@
           "args": ["stop"]
         },
         {
+          "args": ["restart"]
+        },
+        {
           "args": ["mqtt-status"],
           "code": 3,
           "out": "stopped\n"
@@ -695,6 +698,12 @@
           "out": { "ok": false, "map": null, "error": "fan1 reads no rpm: nothing connected, or the fan is stopped" }
         }
       ]
+    },
+    {
+      "id": "nas.cs201x_confirm.daemon-fails-500",
+      "api": "nas",
+      "body": { "action": "cs201x_confirm", "fans": "fan1" },
+      "ctl": [{ "args": ["restart"], "code": 1, "err": "ERROR: Fan daemon did not start: no ports\n" }]
     },
     { "id": "nas.cs201x_forget.ok", "api": "nas", "body": { "action": "cs201x_forget" } },
     {
@@ -2270,12 +2279,24 @@
       "body": { "action": "fan_probe_confirm", "map[pwm2]": "cpu" },
       "fan": [{ "args": ["probe-fans", "confirm"], "code": 1, "err": "ERROR: no probe result\n" }]
     },
+    {
+      "id": "nas.fan_probe_confirm.daemon-fails-500",
+      "api": "nas",
+      "body": { "action": "fan_probe_confirm", "map[pwm2]": "cpu" },
+      "ctl": [{ "args": ["restart"], "code": 1, "err": "ERROR: Fan daemon did not start: no ports\n" }]
+    },
     { "id": "nas.fan_probe_forget.ok", "api": "nas", "body": { "action": "fan_probe_forget" } },
     {
       "id": "nas.fan_probe_forget.fails-409",
       "api": "nas",
       "body": { "action": "fan_probe_forget" },
       "fan": [{ "args": ["probe-fans", "forget"], "code": 1, "err": "ERROR: no map\n" }]
+    },
+    {
+      "id": "nas.fan_probe_forget.restart-refused-is-ok",
+      "api": "nas",
+      "body": { "action": "fan_probe_forget" },
+      "ctl": [{ "args": ["restart"], "code": 1, "err": "ERROR: no confirmed fan map\n" }]
     },
     { "id": "nas.fan_backlight.set-55", "api": "nas", "body": { "action": "fan_backlight", "pct": "55" } },
     { "id": "nas.fan_backlight.set-0", "api": "nas", "body": { "action": "fan_backlight", "pct": "0" } },
