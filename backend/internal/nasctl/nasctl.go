@@ -4,6 +4,8 @@ package nasctl
 
 import (
 	"bytes"
+	"cmp"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -16,6 +18,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ugreen-nas-control/ugreen-nas-control/internal/fan"
 	"github.com/ugreen-nas-control/ugreen-nas-control/internal/fan/conflict"
 	"github.com/ugreen-nas-control/ugreen-nas-control/internal/fsx"
 	"github.com/ugreen-nas-control/ugreen-nas-control/internal/panel"
@@ -27,6 +30,8 @@ const usageText = `Usage:
                                              where it only watches) and, if switched on, the MQTT publisher
   ugreen-nas-ctl mqtt-start|mqtt-stop|mqtt-status
                                              the MQTT publisher alone (mqtt_enabled="1" in fan.cfg)
+  ugreen-nas-ctl power-start|power-stop|power-status
+                                             the power button watcher alone (panel_power_shutdown="1" in fan.cfg, docs/panel.md)
   ugreen-nas-ctl led-status                  LED part as JSON: enabled, supported, conflict
   ugreen-nas-ctl led-enable|led-disable      switch the LED part on or off
   ugreen-nas-ctl led-import                  take over the settings of UGREEN LED Control
@@ -111,6 +116,19 @@ func (c *Ctl) Main(args []string) int {
 	case "status":
 		if c.running(c.Env.PidFile) {
 			c.out("running (pid %s)\n", c.pidText(c.Env.PidFile))
+			return 0
+		}
+		c.out("stopped\n")
+		return 3
+	case "power-start":
+		return c.powerStart()
+	case "power-stop":
+		c.powerStop()
+		c.out("Power button watcher stopped.\n")
+		return 0
+	case "power-status":
+		if c.running(c.Env.PowerPidFile) {
+			c.out("running (pid %s)\n", c.pidText(c.Env.PowerPidFile))
 			return 0
 		}
 		c.out("stopped\n")
@@ -240,14 +258,39 @@ func probeError(probe string) string {
 	return probe
 }
 
-// start: the publisher's failure must not stop the fans from starting, nor the other way round.
+// start: the failure of the publisher or the power button watcher must not stop the fans from starting, nor the other way round.
 func (c *Ctl) start() int {
+	c.powerACRestore()
 	rc := c.fanStart()
 	c.pubStart()
+	c.powerStart()
 	return rc
 }
 
+// powerACRestore writes the saved "power on after AC loss" choice back: the BIOS sets its own default again at every boot. The fan tool
+// opens nothing when no choice was ever saved, and writes only when the board differs. A failure is reported, never an install failure.
+func (c *Ctl) powerACRestore() {
+	var out bytes.Buffer
+	ok := run(c.Env.FanTool, &out, io.Discard, "power-on-ac", "restore")
+	var r struct {
+		Restored bool   `json:"restored"`
+		Set      string `json:"set"`
+		Error    string `json:"error"`
+	}
+	_ = json.Unmarshal(out.Bytes(), &r)
+	switch {
+	case !ok:
+		c.errf("Power on after AC loss: the saved choice could not be restored: %s\n", cmp.Or(r.Error, "the fan tool gave no answer"))
+	case r.Restored:
+		c.out("Power on after AC loss: restored %q.\n", r.Set)
+	}
+}
+
 func (c *Ctl) fanStart() int {
+	if !fan.ModelSupported(c.ledModel()) {
+		c.out("Fan control is not supported on this model.\n")
+		return 0
+	}
 	if c.fanOff() {
 		c.out("Fan control is switched off in the settings.\n")
 		return 0
@@ -288,6 +331,7 @@ func (c *Ctl) fanStart() int {
 }
 
 func (c *Ctl) stop() {
+	c.powerStop()
 	c.pubStop()
 	c.fanStop()
 }
@@ -371,7 +415,10 @@ func (c *Ctl) pubStart() int {
 	return 0
 }
 
-func (c *Ctl) pubStop() { c.terminate(c.Env.PubPidFile, 30) }
+func (c *Ctl) pubStop() {
+	c.terminate(c.Env.PubPidFile, 30)
+	_ = os.Remove(c.Env.PubStatus)
+}
 
 // ledModel is the first line of the DMI product name.
 func (c *Ctl) ledModel() string {
@@ -538,7 +585,7 @@ func (c *Ctl) ledBoot() int {
 		if !run(ctl, c.Out, c.Err, "dxp480t") {
 			c.out("WARNING: The power LED did not accept the steady-white init.\n")
 		}
-	} else if run(c.Env.LEDI2C, nil, nil, "probe") {
+	} else if _, ok, _ := c.ledProbe(); ok {
 		run(ctl, c.Out, c.Err, "apply")
 
 		cfg, _ := os.ReadFile(c.Env.LEDCfg)
@@ -580,17 +627,36 @@ func (c *Ctl) ledEnable() int {
 		c.errf("ERROR: The LEDs cannot be switched on: %v\n", err)
 		return 1
 	}
+	if err := c.initializeLEDCfg(); err != nil {
+		c.errf("ERROR: The LED settings could not be initialized: %v\n", err)
+		return 1
+	}
 	if err := fsx.WriteFile(c.Env.LEDFlag, nil, 0o644); err != nil {
 		c.errf("ERROR: The LEDs cannot be switched on: %v\n", err)
 		return 1
 	}
+	return c.ledBoot()
+}
 
-	// First use with an installed UGREEN LED Control: start with its settings instead of the defaults.
-	if _, err := os.Stat(c.Env.LEDCfg); err != nil && nonEmpty(c.Env.LEDImportSrc) {
-		copyFile(c.Env.LEDImportSrc, c.Env.LEDCfg)
+func (c *Ctl) initializeLEDCfg() error {
+	data, err := os.ReadFile(c.Env.LEDCfg)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	if os.IsNotExist(err) && nonEmpty(c.Env.LEDImportSrc) {
+		data, err = os.ReadFile(c.Env.LEDImportSrc)
+		if err != nil {
+			return err
+		}
+		if err := fsx.WriteFile(c.Env.LEDCfg, data, 0o644); err != nil {
+			return err
+		}
 		c.out("Took over the settings of UGREEN LED Control.\n")
 	}
-	return c.ledBoot()
+	if len(strings.TrimSpace(string(data))) != 0 {
+		return nil
+	}
+	return fsx.WriteFile(c.Env.LEDCfg, []byte("mode=\"status\"\npower_color=\"255 255 255\"\npower_brightness=\"255\"\npower_effect=\"none\"\n"), 0o644)
 }
 
 // ledImport takes over the settings of UGREEN LED Control (colours, effects, status mode, night mode, ...). What
@@ -631,4 +697,67 @@ func (c *Ctl) eventStopping() {
 		return
 	}
 	_, _ = detach(c.Env.LEDCtl, "", "shutdown")
+}
+
+// powerEnabled: panel_power_shutdown="1" in fan.cfg (the last such line wins).
+func (c *Ctl) powerEnabled() bool {
+	data, err := os.ReadFile(c.Env.FanCfg)
+	if err != nil {
+		return false
+	}
+	last := ""
+	for _, line := range strings.Split(string(data), "\n") {
+		if v, ok := strings.CutPrefix(line, panel.CfgPowerShutdown+`="`); ok {
+			last = strings.TrimSuffix(v, `"`)
+		}
+	}
+	return last == "1"
+}
+
+// powerStart runs `ugreen-nas panel power-action` apart from the fan daemon, so it also runs where the fans are not
+// controlled. Without the setting it does nothing; on a model whose buttons nobody confirmed it ends at once with the reason.
+func (c *Ctl) powerStart() int {
+	if !c.powerEnabled() || c.running(c.Env.PowerPidFile) {
+		return 0
+	}
+	pid, err := detach(c.Env.Panel, c.Env.PowerLog, "panel", "power-action")
+	if err != nil {
+		c.errf("ERROR: Power button watcher did not start: %v\n", err)
+		return 1
+	}
+	_ = fsx.WriteFile(c.Env.PowerPidFile, []byte(strconv.Itoa(pid)+"\n"), 0o644)
+
+	c.Sleep(500 * time.Millisecond)
+	if !c.running(c.Env.PowerPidFile) {
+		_ = os.Remove(c.Env.PowerPidFile)
+		last := ""
+		if data, err := os.ReadFile(c.Env.PowerLog); err == nil {
+			lines := strings.Split(strings.TrimRight(string(data), "\n"), "\n")
+			last = strings.TrimPrefix(lines[len(lines)-1], "ERROR: ")
+		}
+		c.errf("ERROR: Power button watcher did not start: %s\n", last)
+		return 1
+	}
+
+	c.out("Power button watcher started.\n")
+	return 0
+}
+
+func (c *Ctl) powerStop() { c.terminate(c.Env.PowerPidFile, 30) }
+
+// ledProbe asks the LED tool to probe, up to three times 300 ms apart: one failed probe (the controller did not answer
+// while the daemon or an effect was writing) is not "no controller". It returns the stdout of the last try and, on
+// failure, the tool's own reason.
+func (c *Ctl) ledProbe() (out string, ok bool, reason string) {
+	for i := range 3 {
+		if i > 0 {
+			c.Sleep(300 * time.Millisecond)
+		}
+		var err error
+		if out, err = runTimeout(toolTimeout, c.Env.LEDI2C, "probe"); err == nil {
+			return out, true, ""
+		}
+		reason = strings.TrimSpace(strings.TrimPrefix(err.Error(), "ERROR: "))
+	}
+	return out, false, reason
 }

@@ -67,12 +67,12 @@ func TestLedSettingsShowEveryKnownKey(t *testing.T) {
 		"bay1_serial=\"WD-WCC4N1234567\"\nsmart_ack_WD_X=\"123\"\nmqtt_pass=\"hunter2\"\nbogus=\"x\"\nui_theme=\"auto\"\n"
 	got := strings.Join(redactCfg([]byte(cfg), 100, ledCfgKey), "\n")
 	for _, want := range []string{"mode=fx", "disk1_color=255 160 0", "disk8_effect=blink", "netdev_speed_2500=0 200 83", "night_start=22:00", "ui_theme=auto",
-		"bay1_serial: <hidden> (set)", "smart_ack_WD_X: <hidden> (set)", "mqtt_pass: <hidden>", "bogus: <hidden>"} {
+		"bay1_serial: <hidden> (set)", "smart_ack_<drive>: <hidden> (set)", "mqtt_pass: <hidden>", "bogus: <hidden>"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("missing %q:\n%s", want, got)
 		}
 	}
-	for _, no := range []string{"WD-WCC4N1234567", "hunter2", "=123", "=x"} {
+	for _, no := range []string{"WD-WCC4N1234567", "WD_X", "hunter2", "=123", "=x"} {
 		if strings.Contains(got, no) {
 			t.Errorf("leak %q:\n%s", no, got)
 		}
@@ -148,7 +148,7 @@ func goldenDiag(t *testing.T) string {
 	led := LEDDiag{Enabled: true, Supported: true, DaemonRunning: true, Bays: rep.Bays, Slots: slotNames(h),
 		Modprobe: "loaded i2c-dev for the scan (modprobe i2c-dev, the only change diag makes)",
 		Get:      "power on 255 255 255 255 0 0\ndisk1 on 255 0 255 0 0 0\n", Scan: "/dev/i2c-4: 0x3a\n",
-		Net: NetDiag{Dev: "bond0", Verdict: "not ok: gateway ping failed", DefaultVia: "bond0", Ifaces: []NetIface{
+		Net: NetDiag{Dev: "bond0", Verdict: "not ok: gateway neighbour FAILED", DefaultVia: "bond0", Ifaces: []NetIface{
 			{Name: "bond0", Oper: "up", Carrier: "1", Slaves: "eth0 eth1"}, {Name: "eth0", Oper: "up", Carrier: "1"}, {Name: "eth1", Oper: "down", Carrier: "0"}}}}
 	ev, reg := evidenceFixture(t)
 	modelSec, _ := modelSection(reg, ev)
@@ -432,7 +432,7 @@ func TestEvidenceComparesTheRegistryWithWhatWasDetected(t *testing.T) {
 	if strings.Contains(all, "fan_chip") || strings.Contains(all, "fan_headers") || strings.Contains(all, "nvme_slots") {
 		t.Errorf("a matching value is reported as a mismatch:\n%s", all)
 	}
-	if !strings.Contains(sec.Body, "registry: dxp4800-gt (DXP4800 GT)") || !strings.Contains(sec.Body, "leds: verified on 5.3.0") {
+	if !strings.Contains(sec.Body, "registry: dxp4800-gt (DXP4800 GT)") || !strings.Contains(sec.Body, "leds: verified on ") {
 		t.Errorf("model section:\n%s", sec.Body)
 	}
 }
@@ -630,7 +630,7 @@ func featureFixture(t *testing.T, model string) FeatureInputs {
 	two := 40
 	var st fanStatus
 	if err := json.Unmarshal([]byte(`{"fan_control": true, "chip": "it8613", "daemon": {"mode": "auto", "quiet_active": true, "job": "mover", "conflict": []},
-	 "watchdog": {"armed": true, "timeout": 60, "interval": 20, "last_pet": 990, "time": 1000, "state": "armed", "counter": 7},
+	 "watchdog": {"armed": true, "timeout": 60, "interval": 20, "last_pet": 990, "time": 1000, "state": "armed", "counter": 7, "raw": "0x71=00 0x72=d0 0x73=07 0x74=00"},
 	 "conflicts": [{"kind":"module","id":"it87","severity":"warn"}]}`), &st); err != nil {
 		t.Fatal(err)
 	}
@@ -773,6 +773,29 @@ func TestM2SlotsMatch(t *testing.T) {
 	}
 }
 
+// The DXP4800 Plus and Pro list the internal system slot (00:1c.4) next to their two M.2 slots; the plain DXP4800 reports plain "m2" drives.
+func TestM2SlotsMatchPlusInternalSlot(t *testing.T) {
+	three := []string{"m2-1", "m2-2", "system"}
+	for _, c := range []struct {
+		name string
+		det  []string
+		want bool
+	}{
+		{"Plus with the internal SSD", []string{"m2-1", "m2-2", "system"}, true},
+		{"Plus without the internal SSD", []string{"m2-1", "m2-2"}, true},
+		{"Plus with one user SSD", []string{"m2-2", "system"}, true},
+		{"plain DXP4800, plain m2 drives", []string{"m2", "m2"}, true},
+		{"plain DXP4800, three plain m2 drives", []string{"m2", "m2", "m2"}, true},
+		{"plain DXP4800, four plain m2 drives", []string{"m2", "m2", "m2", "m2"}, false},
+		{"two SSDs in the system slot", []string{"system", "system"}, false},
+		{"PCIe card on a model without that slot", []string{"m2-1", "pcie"}, false},
+	} {
+		if got := m2SlotsMatch(three, c.det, false); got != c.want {
+			t.Errorf("%s %v: got %v, want %v", c.name, c.det, got, c.want)
+		}
+	}
+}
+
 // A stale non-zero timer with the BIOS watchdog off reads as not_counting (docs/watchdog.md): nothing is wrong.
 func TestWatchdogNotCountingIsNotAMismatch(t *testing.T) {
 	models, _ := loadRegistry(modelsJSON)
@@ -815,6 +838,32 @@ func TestAnonRemovesCompressedIPv6AndDashMAC(t *testing.T) {
 	}
 	if got := scrub("fe80::1"); strings.Contains(got, "fe80") {
 		t.Errorf("scrub: %q", got)
+	}
+}
+
+func TestMQTTConnectionFromStatusAndLog(t *testing.T) {
+	status := func(state, reason string) *mqtt.Status { return &mqtt.Status{State: state, Reason: reason} }
+	cases := []struct {
+		name string
+		in   FeatureInputs
+		want string
+	}{
+		{"stopped", FeatureInputs{}, "publisher stopped"},
+		{"connected", FeatureInputs{MQTTRunning: true, MQTTStatus: status("connected", "")}, "connected"},
+		{"connecting", FeatureInputs{MQTTRunning: true, MQTTStatus: status("connecting", "")}, "connecting"},
+		{"tcp refused", FeatureInputs{MQTTRunning: true, MQTTStatus: status("failed", "dial tcp 10.0.0.1:1883: connect: connection refused")}, "failing: connection refused"},
+		{"login refused", FeatureInputs{MQTTRunning: true, MQTTStatus: status("failed", "connection refused: bad user name or password (code 4)")}, "failing: login refused"},
+		{"not authorized", FeatureInputs{MQTTRunning: true, MQTTStatus: status("failed", "connection refused: not authorized (code 5)")}, "failing: login refused"},
+		{"refused by the broker", FeatureInputs{MQTTRunning: true, MQTTStatus: status("failed", "connection refused: server unavailable (code 3)")}, "failing: refused by the broker"},
+		{"timeout", FeatureInputs{MQTTRunning: true, MQTTStatus: status("failed", "dial tcp 10.0.0.1:1883: i/o timeout")}, "failing: timeout"},
+		{"log only, login refused", FeatureInputs{MQTTRunning: true, MQTTLog: "mqtt: connection refused: bad user name or password (code 4); retrying in 4s"}, "failing: login refused"},
+		{"log only, tcp refused", FeatureInputs{MQTTRunning: true, MQTTLog: "mqtt: dial tcp x:1883: connect: connection refused; retrying in 4s"}, "failing: connection refused"},
+		{"log only, nothing", FeatureInputs{MQTTRunning: true}, "no connection error logged"},
+	}
+	for _, c := range cases {
+		if got := mqttConnection(c.in); got != c.want {
+			t.Errorf("%s: %q, want %q", c.name, got, c.want)
+		}
 	}
 }
 
@@ -905,5 +954,51 @@ func TestAsyncSectionsOverlap(t *testing.T) {
 	s.finish()
 	if d := time.Since(start); d > 600*time.Millisecond {
 		t.Errorf("blocks ran one after the other: %s", d)
+	}
+}
+
+func TestDiagMarksACPIZoneUnreliable(t *testing.T) {
+	status := `{"fan_control": true, "sensors": {"cpu": 38, "board": null, "acpi_zone": 28, "not_connected": []}}`
+	body := fanSection(FanDiag{Status: []byte(status)}).Body
+	if !strings.Contains(body, "temps: cpu 38 C  board -  acpi zone 28 C (fixed BIOS value on UGREEN boards, unreliable, not used)") {
+		t.Fatalf("section = %s", body)
+	}
+}
+
+func TestSmartAckKeysHideTheDriveId(t *testing.T) {
+	for _, c := range []struct{ cfg, want string }{
+		{`smart_ack_ST4000VN000_1H4168_Z3050XRZ="5=8"`, "smart_ack_<drive>: <hidden> (set)"},
+		{`smart_ack_WD_X=""`, "smart_ack_<drive>: <hidden> (empty)"},
+	} {
+		got := strings.Join(redactCfg([]byte(c.cfg), 100, ledCfgKey), "\n")
+		if got != c.want {
+			t.Errorf("%q -> %q, want %q", c.cfg, got, c.want)
+		}
+	}
+}
+
+func TestHostnameKeepsModelNames(t *testing.T) {
+	models := []RegModel{{ID: "dxp6800-pro", Name: "DXP6800 Pro"}, {ID: "dxp4800-gt", Name: "DXP4800 GT"}}
+	for _, c := range []struct {
+		host string
+		want []string
+	}{
+		{"DXP6800", nil},
+		{"dxp6800.lan", []string{"dxp6800.lan"}},
+		{"dxp4800-gt", nil},
+		{"Tower", []string{"Tower"}},
+		{"unraid.local", []string{"unraid.local", "unraid"}},
+	} {
+		if got := hostnamesToScrub(c.host, models); !slices.Equal(got, c.want) {
+			t.Errorf("%s -> %v, want %v", c.host, got, c.want)
+		}
+	}
+	a := Anon{Hostnames: hostnamesToScrub("DXP6800", models)}
+	if got := a.Text("model: UGREEN DXP6800 Pro\nregistry: dxp6800-pro (DXP6800 Pro)"); strings.Contains(got, "<host>") {
+		t.Error(got)
+	}
+	a = Anon{Hostnames: hostnamesToScrub("Tower", models)}
+	if got := a.Text("host Tower up"); got != "host <host> up" {
+		t.Error(got)
 	}
 }

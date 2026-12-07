@@ -29,8 +29,8 @@ func TestButtonsFor(t *testing.T) {
 		{"DX4700", 0xFD6D0690, 0xFD6D0890},
 		{"DX4600 Pro", 0xFD6D0690, 0xFD6D0890},
 		{"DXP4800 GT", 0xFED81524, 0xFED81520},
-		{"DXP2800 GT", 0xFED81510, 0xFED8150C},
-		{"DXP2800 GTX", 0, 0}, // exact match only
+		{"DXP2800 GT", 0xFED81510, 0}, // no reset button (#366)
+		{"DXP2800 GTX", 0, 0},         // exact match only
 		{"DXP6800 Ultra", 0, 0},
 		{"DXP8800 Ultra", 0, 0},
 		{"DXP4800+", 0, 0},
@@ -48,8 +48,15 @@ func TestButtonsFor(t *testing.T) {
 			t.Errorf("%q: no entry", c.model)
 			continue
 		}
-		if s.Power.word() != c.power || s.Reset.word() != c.reset {
-			t.Errorf("%q: power 0x%X reset 0x%X", c.model, s.Power.word(), s.Reset.word())
+		if c.reset == 0 {
+			if s.Reset != nil {
+				t.Errorf("%q: unexpected reset pad 0x%X", c.model, s.Reset.word())
+			}
+		} else if s.Reset == nil || s.Reset.word() != c.reset {
+			t.Errorf("%q: reset pad %v, want 0x%X", c.model, s.Reset, c.reset)
+		}
+		if s.Power.word() != c.power {
+			t.Errorf("%q: power 0x%X", c.model, s.Power.word())
 		}
 	}
 }

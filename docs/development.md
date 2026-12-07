@@ -9,7 +9,9 @@ just setup && just check
 
 `just setup` enables the pre-commit hook (staged-only format and syntax checks). The branch and PR flow is in [CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 
-With nix installed, plain `just <recipe>` works from any shell: each recipe line runs in the flake's dev shell (go, bun, php 8.4, shellcheck, shfmt, golangci-lint, actionlint, zizmor, xmllint, about 0.5 s per line; skipped when `IN_NIX_SHELL` is set). Without nix, install the same tools yourself (versions: `flake.nix`). CI runs every check as `nix develop .#<shell> -c just <recipe>` with a lean per-job shell from `flake.nix` (`go`, `fmt`, `web`, `e2e`, `site`, `plugin`, `release`, `lint`: only the tools that job's recipes run, plus just and git; `go` is split into parallel jobs lint, test, race and parity; the build is a step of the `plugin` job; `check` runs only the recipes no other job runs). On PRs into `next`, a `changes` job (git file list via the API) skips the go jobs unless `backend/` or go.mod|sum changed, `web` unless `web/` or `docs/site/`, `shell` unless a shell file, `workflows` unless `.github/`; `check`, `plugin` and `guard` always run. Changes to `.github/workflows/`, `flake.*` or `justfile`, pushes, merge groups, release PRs and PRs into `main` run everything. `ci-ok` accepts a skipped job only when `changes` succeeded, so a green `just check` locally is a green CI. A recipe that gains a tool needs it added to the matching shell in `flake.nix`.
+With nix installed, plain `just <recipe>` works from any shell: each recipe line runs in the flake's dev shell (go, bun, php 8.4, shellcheck, shfmt, golangci-lint, actionlint, zizmor, xmllint, about 0.5 s per line; skipped when `IN_NIX_SHELL` is set). Without nix, install the same tools yourself (versions: `flake.nix`). CI runs every check as `nix develop .#<shell> -c just <recipe>` with a lean per-job shell from `flake.nix` (`go`, `fmt`, `web`, `e2e`, `site`, `plugin`, `release`, `lint`: only the tools that job's recipes run, plus just and git; `go` is split into parallel jobs lint, test, race and parity; the build is a step of the `plugin` job; `check` runs only the recipes no other job runs). On PRs into `next`, a `changes` job (git file list via the API) skips the go jobs unless `backend/` or go.mod|sum changed, `web` unless `web/` or `docs/site/`, `shell` unless a shell file, `workflows` unless `.github/`; `check`, `plugin` and `guard` always run. Changes to `.github/workflows/`, `flake.*` or `justfile`, pushes, merge groups, release PRs and PRs into `main` run everything. `ci-ok` accepts a skipped job only when `changes` succeeded, so a green `just check` locally is a green CI. A recipe that gains a tool needs it added to the matching shell in `flake.nix`. Jobs whose shell has bun run the local action `.github/actions/prefetch-nix-src` right after the nix installer: it builds the flake's bun source (a GitHub release asset no binary cache has, sometimes HTTP 5xx) taking the zip from the Actions cache when present (not in jobs with write tokens), else from GitHub with retries for about 25 minutes; nix checks the fixed hash either way. Repo-only workflows (Website, Release, Security scan, Kernel canary, Labels) guard every job with `if: ${{ github.repository == 'ugreen-nas-control/ugreen-nas-control' }}` so they skip in forks; Checks has no guard and runs in forks. `scripts/workflows-policy.ts` (`just workflows-lint`, CI job `workflows`) enforces it (the guard is the whole `if:` or the leftmost operand of a top-level `&&`; `|| true`, `!=` and negation fail) plus: no `actions/checkout` or inline PR/issue text in `run:` under `pull_request_target`/`workflow_run`, top-level `permissions: {}`; unpinned `uses:` is zizmor's `unpinned-uses`.
+
+The Security scan workflow (Mondays) runs `nix flake update` and opens the `chore/flake-update` PR into `next`; it enables auto-merge, so the PR squash-merges once `ci-ok` passes.
 
 ## Recipes
 
@@ -79,6 +81,12 @@ Generated files (`.gitattributes`) are not formatted by hand: their generators c
 | Frontend unit tests, i18n parity, the sources build        | `web/src/**/*.test.ts`, `web/tools/check-i18n.ts`                                                                                  | no             |
 | Fan chip, LED controller, real Unraid                      | by hand                                                                                                                            | yes            |
 
+The LED controller integration tests run `ledctl` through the real chip command layer against a stateful GT MCU model: blink resets brightness, off clears it, and acknowledged writes can remain unapplied. They check exact Identify round trips across modes and brightness levels, including the captured expiry token and failed-restoration retry. The UI harness and shell parity fixtures do not model those MCU effects; passing them alone does not establish hardware behaviour. Identify parity still checks output, final state and command counts, while allowing the changed restoration order.
+
+Tests of advertised limits, effective targets and calibration must include the driver's clamping behaviour. A fake that simply echoes the requested duty cannot expose a disagreement between those layers.
+
+Test fixtures redirect hardware/status paths into their temporary root. The parity harness uses the real process table only to validate child-process ownership. Sandbox scripts retain the production empty environment; tests that need external utilities resolve their absolute paths before starting the script.
+
 ## Add a model
 
 1. Copy a similar file in `web/models/` to `web/models/<id>.ts` (lowercase, dashes). The schema and field docs are in `web/models/schema.ts`.
@@ -96,6 +104,10 @@ Status words: [hardware.md](hardware.md#how-verification-works). Users report mo
 - After an incident, add the gotcha to the doc of the matching topic.
 
 ## Testing on a real NAS
+
+- Run tests that change fan or LED settings sequentially. Save the starting configuration, restore it after each test and verify both saved settings and live state before starting another test.
+- Record the exact model, plugin build and installed binary checksum. Identify the tested artifact when applying results to a release, and keep diagnostics containing device identifiers private.
+- Report software checks, controller readback and physical observation separately. Remote readback does not confirm visible colours or bay/socket labels, and a result on one model does not verify another.
 
 `just plg-serve [X.Y.Z] [host]` (on the dev machine) builds the Go binary and the web files, packs the archive, renders a test plg and serves `.build/plg-test` with `Bun.serve` on `0.0.0.0:8790` (`--port`, `--host IP` on `bun plugin/tools/plg.ts serve`). It prints the command to run in the NAS terminal (as root):
 

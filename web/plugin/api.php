@@ -15,11 +15,15 @@ require_once __DIR__ . '/include/fan_probe.php';
 require_once __DIR__ . '/include/fan_backlight.php';
 require_once __DIR__ . '/include/panel.php';
 require_once __DIR__ . '/include/power_ac.php';
+require_once __DIR__ . '/include/mqtt.php';
 
 const PLUGIN_DIR = '/usr/local/emhttp/plugins/ugreen-nas-control';
 const FAN_TOOL = PLUGIN_DIR . '/backend/ugreen-nas-fan';
 const CTL = PLUGIN_DIR . '/backend/ugreen-nas-ctl';
 const NAS_BIN = PLUGIN_DIR . '/backend/ugreen-nas';
+
+// The tools run with this environment only: php-fpm has no PATH, and dmidecode, ethtool, pgrep need one.
+const TOOL_ENV = ['PATH' => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'];
 
 // Saved settings, read by the fan daemon every 2 seconds.
 const CONFIG_FILE = '/boot/config/plugins/ugreen-nas-control/fan.cfg';
@@ -36,7 +40,7 @@ function respond(array $data, int $code = 200): never
 
 function run(string $tool, array $args): array
 {
-    $process = @proc_open(array_merge([$tool], $args), [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, '/', []);
+    $process = @proc_open(array_merge([$tool], $args), [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, '/', TOOL_ENV);
 
     if (!is_resource($process)) {
         return ['code' => 127, 'output' => '', 'errors' => 'Cannot start ' . $tool, 'message' => 'Cannot start ' . $tool];
@@ -242,8 +246,14 @@ if ($method === 'GET') {
     if ($action === 'panel_buttons') {
         panel_buttons();
     }
+    if ($action === 'panel_power') {
+        panel_power_get();
+    }
     if ($action === 'power_ac_get') {
         power_ac_get();
+    }
+    if ($action === 'mqtt_get') {
+        mqtt_get();
     }
     if ($action === 'diag_status') {
         diag_status();
@@ -297,6 +307,8 @@ if ($method === 'GET') {
         'ignore_drives' => array_values(array_filter(array_map('trim', explode(',', $config['ignore_drives'] ?? '')), 'strlen')),
         'ui_lang' => $config['ui_lang'] ?? 'auto',
         'ui_theme' => $config['ui_theme'] ?? 'dark',
+        'ui_unit' => ($config['ui_unit'] ?? 'c') === 'f' ? 'f' : 'c',
+        'ui_unit_both' => ($config['ui_unit_both'] ?? '0') === '1',
     ];
     if (isset($data['fan_config'])) {
         $data['settings']['fan_config'] = $data['fan_config'];
@@ -500,8 +512,17 @@ if ($action === 'cs201x_forget') {
 if ($action === 'panel_beep') {
     panel_beep($input);
 }
+if ($action === 'panel_power') {
+    panel_power_set($input);
+}
 if ($action === 'power_ac_set') {
     power_ac_set($input);
+}
+if ($action === 'mqtt_set') {
+    mqtt_set($input);
+}
+if ($action === 'mqtt_test') {
+    mqtt_test($input);
 }
 
 if ($action === 'fan_v2') {
@@ -573,6 +594,48 @@ if ($action === 'theme') {
     }
 
     if (!save_settings(['ui_theme' => $theme])) {
+        respond([
+            'ok' => false,
+            'error' => CONFIG_FILE . ' is not writable',
+        ], 500);
+    }
+
+    respond(['ok' => true]);
+}
+
+// The unit temperatures are shown in: only the page converts, everything stored and sent stays in °C.
+if ($action === 'unit') {
+    $unit = (string) ($input['value'] ?? '');
+
+    if (!in_array($unit, ['c', 'f'], true)) {
+        respond([
+            'ok' => false,
+            'error' => 'Invalid unit',
+        ], 400);
+    }
+
+    if (!save_settings(['ui_unit' => $unit])) {
+        respond([
+            'ok' => false,
+            'error' => CONFIG_FILE . ' is not writable',
+        ], 500);
+    }
+
+    respond(['ok' => true]);
+}
+
+// Show the other unit beside it too.
+if ($action === 'unit_both') {
+    $both = (string) ($input['value'] ?? '');
+
+    if (!in_array($both, ['0', '1'], true)) {
+        respond([
+            'ok' => false,
+            'error' => 'Invalid value',
+        ], 400);
+    }
+
+    if (!save_settings(['ui_unit_both' => $both])) {
         respond([
             'ok' => false,
             'error' => CONFIG_FILE . ' is not writable',

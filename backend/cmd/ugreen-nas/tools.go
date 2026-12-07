@@ -29,6 +29,14 @@ func runFan(args []string) int {
 		}
 		return 0
 	}
+	if len(args) > 0 && args[0] == "mqtt-test" {
+		// Settings as JSON on stdin; the answer is JSON on stdout (the settings page: "Test connection").
+		if err := mqtt.RunTest(os.Stdin, os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, "ERROR:", err)
+			return 1
+		}
+		return 0
+	}
 	os.Args = append([]string{"ugreen-nas-fan"}, args...)
 	fan.Main()
 	return 0
@@ -76,7 +84,7 @@ func runLEDCtl(name string, args []string) int {
 func runPanel(args []string) int {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
 	defer stop()
-	return panel.Main(ctx, panel.Env{Status: nasctl.PanelStatus}, args, os.Stdout, os.Stderr)
+	return panel.Main(ctx, panel.Env{Status: nasctl.PanelStatus, Confirmed: nasctl.PanelConfirmed}, args, os.Stdout, os.Stderr)
 }
 
 func runNasCtl(args []string) int {

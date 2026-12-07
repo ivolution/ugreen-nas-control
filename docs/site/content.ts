@@ -22,8 +22,7 @@ export const HELP = {
     url: `${GITHUB}/discussions/134`
 };
 export const DISCUSSIONS = `${GITHUB}/discussions`;
-/** Flip to true once the Community Applications entry is live: the Apps tab becomes the first install route. */
-export const CA_LIVE = false;
+export const CA_URL = 'https://ca.unraid.net/apps/ugreen-nas-control-1fqxcum0nl9pxe';
 
 /** Meta description and keywords: the one place besides the hero where the official line name appears for search. */
 export const META_DESC = `The Unraid control plugin for UGREEN NAS (DX, DXP, iDX): fan curves, LEDs, case view, sensors, a dashboard tile, the hardware watchdog petted only when it is running, power on after AC loss and a read-only front-panel view. ${NO_KERNEL_MODULE}. The page runs the real plugin interface on sample data.`;
@@ -76,7 +75,7 @@ export const TECH = {
     },
     leds: {
         items: [
-            'Per bay: disk activity, errors, SMART warnings, standby and parity states. The network LED follows link speed, traffic or gateway. Identify a bay from the page.',
+            'Per bay: disk activity, errors, SMART warnings, standby (including drives outside the array) and parity states. The network LED follows link speed, traffic or gateway. Identify a bay from the page.',
             'Night mode dims every LED. Settings from UGREEN LED Control import in one click.',
             `${NO_KERNEL_MODULE}: the ich777 LED driver and the single-model LED projects need one built per Unraid release.`,
             'Off until you switch them on. If a rival LED tool owns the same chip, the plugin steps aside and says so.'
@@ -86,7 +85,7 @@ export const TECH = {
     dashboard: {
         items: [
             'Sensors for CPU, board, iGPU, NVMe and disks, each marked with the fan it steers.',
-            'An optional MQTT publisher feeds displays and Home Assistant. Read only, off until you set a broker in fan.cfg.',
+            'An optional MQTT publisher feeds displays and Home Assistant. Read only, off until you set a broker on the Settings page.',
             `The interface comes in ${LANGUAGES}.`,
             'About switches between stable and next (test builds) through the Unraid install dialog; settings stay.'
         ],
@@ -157,7 +156,10 @@ export const EXTRAS = {
     title: 'Front panel, power and new models.',
     sub: "Smaller controls from UGREEN's driver sources. None is confirmed on hardware yet.",
     points: [
-        ['Front-panel buttons', 'Read only. Shows power and reset presses and triggers nothing.'],
+        [
+            'Front-panel buttons',
+            'Shows power and reset presses. Where users confirmed the buttons, an opt-in switch shuts Unraid down cleanly when the power button is held.'
+        ],
         ['Beeper test', 'Sounds the beeper where UGREEN names a beeper path.'],
         ['Power on after AC loss', 'On, stay off or last state. Written only when you choose.'],
         ['New models', 'DXP6800 and Plus, DXP6800S, DXP8800 and Pro, DXP2800S. Expected to work; nobody has run them.'],

@@ -29,7 +29,29 @@ import type {
     StatusResponse
 } from '../../core/contract';
 import { caseModel, frontHtml, socket, SOCKET, type SocketKind, withM2Bays } from './components/front';
-import { berlin, biosDate, chipName, deg, fmtRam, fmtSize, friendly, LIMITS, shortCpu, speedText, tempClass, type TempKind } from '../../core/format';
+import { caseNetworkPorts } from './case-network';
+import {
+    dateTime,
+    biosDate,
+    celsiusDeltaWith,
+    celsiusWith,
+    chipName,
+    degCompact,
+    degDeltaCompact,
+    tempBoth,
+    deg,
+    degDelta,
+    setTempUnit,
+    tempUnit,
+    fmtRam,
+    fmtSize,
+    friendly,
+    LIMITS,
+    shortCpu,
+    speedText,
+    tempClass,
+    type TempKind
+} from '../../core/format';
 import { curveAt, curveText, effectivePoints, parseCurve, rpmAt as rpmAtRows, rpmTicks as rpmTicksOf, validCurve, type CurvePoint } from '../../core/curve';
 import { hit, setRangeFill } from '../../core/dom';
 import { fanIcon } from '../../core/fanspin';
@@ -582,7 +604,7 @@ function main(root: HTMLElement): void {
         return [
             item(t('temps.cpu'), s.cpu, 'cpu', 'chip'),
             item(t('temps.gpu'), s.gpu, 'cpu', 'pcie'),
-            item(t('temps.board'), s.board, 'other', 'board', chip == null ? '' : `${t('cc.chip')} ${chip} °C`)
+            item(t('temps.board'), s.board, 'other', 'board', chip == null ? '' : `${t('cc.chip')} ${deg(chip)}`)
         ].join('');
     }
 
@@ -772,8 +794,8 @@ function main(root: HTMLElement): void {
         const mine = modelName();
         const device = deviceInfo(mine);
         const model = device?.name ?? mine;
-        const ICO = { confirmed: 'check', users: 'check', untested: 'alert', none: 'info' } as const;
-        const TONE = { confirmed: 'ok', users: 'ok', untested: 'warn', none: 'plain' } as const;
+        const ICO = { confirmed: 'check', users: 'check', partial: 'info', untested: 'alert', none: 'info' } as const;
+        const TONE = { confirmed: 'ok', users: 'ok', partial: 'warn', untested: 'warn', none: 'plain' } as const;
         const go = (label: string, tone: string, ico: Ico) => `<div class="unc-actions">${btn({ label, ico, tone, attrs: 'data-device-cta' })}</div>`;
         const all = `<a class="unc-linkbtn" href="${siteUrl('#models', window.UGREEN_NAS_VERSION)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('device.all_models'))}</a>`;
 
@@ -917,7 +939,7 @@ function main(root: HTMLElement): void {
         // Everything in case-fan terms: the CPU temperature is only the reason for the speed.
         line.textContent =
             cpu > curve && cpu >= minPct()
-                ? t('curves.mix_now_cpu', { pct, rpm: rpmNote('case', pct), temp: loaded().sensors.cpu })
+                ? t('curves.mix_now_cpu', { pct, rpm: rpmNote('case', pct), temp: deg(loaded().sensors.cpu) })
                 : t('curves.mix_now', { pct, rpm: rpmNote('case', pct), cpu, cpurpm: rpmNote('case', cpu) });
     }
 
@@ -958,7 +980,7 @@ function main(root: HTMLElement): void {
         else if (idle)
             why = state.data?.calibration?.progress?.state === 'running' ? t('curves.why_calibrating') : daemon?.mode === 'bios' ? t('curves.why_bios') : '';
         else if (slowing) why = t('curves.why_slowing');
-        else if (byCpu) why = t('curves.why_cpu', { temp: cpuNow, cpu: cpuCurve, curve, rpm: rpmNote('case', cpuCurve) });
+        else if (byCpu) why = t('curves.why_cpu', { temp: deg(cpuNow), cpu: cpuCurve, curve, rpm: rpmNote('case', cpuCurve) });
         else if (curve < minPct()) why = t('curves.why_min', { curve });
 
         return { now, byCpu, wanted, target: state.curvesDirty ? wanted : (driven ?? wanted), idle, slowing, why };
@@ -1047,7 +1069,7 @@ function main(root: HTMLElement): void {
             }
             const above = demand < 88;
             cpuLine = `<line class="cpuline" x1="${L}" x2="${W - R}" y1="${y(demand)}" y2="${y(demand)}"/>
-                <text class="cpu-text" x="${W - R - 4}" y="${y(demand) + (above ? -5 : 13)}" text-anchor="end">${escapeHtml(t('curves.cpu_asks', { temp: loaded().sensors.cpu, pct: demand, rpm: rpmNote('case', demand) }))}</text>`;
+                <text class="cpu-text" x="${W - R - 4}" y="${y(demand) + (above ? -5 : 13)}" text-anchor="end">${escapeHtml(t('curves.cpu_asks', { temp: celsiusWith(loaded().sensors.cpu), pct: demand, rpm: rpmNote('case', demand) }))}</text>`;
         }
         const band = `<rect class="minband" x="${L}" y="${y(minimum)}" width="${W - L - R}" height="${H - B - y(minimum)}"/>`;
         const limit = `<line class="minline" x1="${L}" x2="${W - R}" y1="${y(minimum)}" y2="${y(minimum)}"/>`;
@@ -1266,7 +1288,7 @@ function main(root: HTMLElement): void {
         if (measured.length) {
             return note(
                 `
-                <p><strong>${escapeHtml(t('calib.done', { time: berlin(calib.table?.time ?? 0) }))}</strong></p>
+                <p><strong>${escapeHtml(t('calib.done', { time: dateTime(calib.table?.time ?? 0) }))}</strong></p>
                 <ul class="unc-min-fans">${measured.map(fan => `<li>${escapeHtml(t('calib.fan_range', { fan: fan.label, lo: rpmRange(fan.rows)[0], hi: rpmRange(fan.rows)[1], pct: spinsFrom(fan.rows) ?? 100 }))}</li>`).join('')}</ul>
                 <p class="unc-muted">${escapeHtml(t('calib.gain_short'))}</p>
                 <div>${linkBtn(t('calib.again'), measureAttrs(true))}</div>`,
@@ -1281,7 +1303,7 @@ function main(root: HTMLElement): void {
                 <li>${escapeHtml(t('calib.gain_rpm'))}</li>
                 <li>${escapeHtml(t('calib.gain_floor'))}</li>
             </ul>
-            <p class="unc-muted">${escapeHtml(t('calib.what'))}</p>
+            <p class="unc-muted">${escapeHtml(t('calib.what', { temp: deg(80) }))}</p>
             <div>${button(t('calib.button'), true)}</div>`,
             { box: true, tag: 'div' }
         );
@@ -1290,7 +1312,7 @@ function main(root: HTMLElement): void {
     function measureSummary(): string {
         const ranges = measuredFans().map(fan => `${fan.label} ${rpmRange(fan.rows)[0]}–${rpmRange(fan.rows)[1]} ${t('fan.rpm')}`);
 
-        return [t('calib.done', { time: berlin(calibOf().table?.time ?? 0) }), ...ranges].join(' · ');
+        return [t('calib.done', { time: dateTime(calibOf().table?.time ?? 0) }), ...ranges].join(' · ');
     }
 
     function minFansHtml(): string {
@@ -1341,7 +1363,7 @@ function main(root: HTMLElement): void {
                     : failed
                       ? t('calib.failed_title')
                       : measured.length
-                        ? t('calib.done', { time: berlin(calibOf().table?.time ?? 0) })
+                        ? t('calib.done', { time: dateTime(calibOf().table?.time ?? 0) })
                         : t('flow.unmeasured')
             },
             min: {
@@ -1546,7 +1568,7 @@ function main(root: HTMLElement): void {
         paintRpm('cpu');
         paintRpm('case');
         q('#unc-case-title').textContent = caseGroupName();
-        q('#unc-case-src').textContent = t('curves.case_source', { offset: caseSource().offset });
+        q('#unc-case-src').textContent = t('curves.case_source', { offset: degDelta(caseSource().offset) });
         renderNow();
         renderMeasure();
     }
@@ -1554,18 +1576,18 @@ function main(root: HTMLElement): void {
     interface SafetyField {
         id: string;
         key: 'cpu_crit' | 'disk_crit' | 'nvme_offset';
-        unit: string;
     }
     const SAFETY: SafetyField[] = [
-        { id: 'cpu-crit', key: 'cpu_crit', unit: '°C' },
-        { id: 'disk-crit', key: 'disk_crit', unit: '°C' },
-        { id: 'nvme-offset', key: 'nvme_offset', unit: '°C' }
+        { id: 'cpu-crit', key: 'cpu_crit' },
+        { id: 'disk-crit', key: 'disk_crit' },
+        { id: 'nvme-offset', key: 'nvme_offset' }
     ];
 
     function showSafetyValue(field: SafetyField): void {
         const input = q<HTMLInputElement>(`#unc-${field.id}`);
         setRangeFill(input);
-        q(`#unc-${field.id}-value`).textContent = `${input.value} ${field.unit}`;
+        const value = Number(input.value);
+        q(`#unc-${field.id}-value`).textContent = field.key === 'nvme_offset' ? celsiusDeltaWith(value) : celsiusWith(value);
     }
 
     function renderIgnoreList() {
@@ -1639,7 +1661,7 @@ function main(root: HTMLElement): void {
             nvme == null
                 ? emptyText(t('safety.eq_none'))
                 : `
-            ${term(label, deg(nvme))}${op('−')}${term(t('safety.nvme_offset'), deg(offset))}${op('=')}${term(t('safety.eq_case'), deg(eff), 'is-result')}
+            ${term(label, degCompact(nvme))}${op('−')}${term(t('safety.nvme_offset'), degDeltaCompact(offset))}${op('=')}${term(t('safety.eq_case'), degCompact(eff), 'is-result')}
             ${drives ? pill({ tone: 'accent', ico: 'fan', text: t('sensors.drives_case') }) : pill({ text: t('safety.eq_disk') })}`;
     }
 
@@ -1656,14 +1678,14 @@ function main(root: HTMLElement): void {
             ['nvme', nvme, diskCrit + offset, 'safety.now_no_nvme']
         ];
 
-        q('#unc-nvme-crit-value').textContent = `${diskCrit + offset} °C`;
-        q('#unc-nvme-derived').textContent = t('safety.derived', { disk: diskCrit, offset });
+        q('#unc-nvme-crit-value').textContent = degCompact(diskCrit + offset);
+        q('#unc-nvme-derived').textContent = t('safety.derived', { disk: deg(diskCrit), offset: degDelta(offset) });
         rows.forEach(([id, now, limit, none]) => {
             const reached = now != null && now >= limit;
             const near = now != null && limit - now <= 10;
             const live = q(`#unc-live-${id}`);
 
-            live.textContent = now == null ? t(none) : t(reached ? 'safety.reached' : 'safety.headroom', { temp: deg(now), gap: limit - now });
+            live.textContent = now == null ? t(none) : t(reached ? 'safety.reached' : 'safety.headroom', { temp: deg(now), gap: degDelta(limit - now) });
             // An unreadable CPU puts the fans at 100 % too.
             live.classList.toggle('is-warn', reached || (id === 'cpu' && now == null));
             q(`#unc-meter-${id}`).innerHTML = meter(now == null ? 0 : Math.min(100, Math.round((now / limit) * 100)), reached ? 'bad' : near ? 'warn' : '');
@@ -2007,9 +2029,11 @@ function main(root: HTMLElement): void {
     // After a photo of the DXP4800 Plus.
     function rear4800Html(hw: Hardware, lanLabels: string[] = ['LAN 10G', 'LAN 2.5G']): string {
         if (caseModel(hw).lanAuto) lanLabels = hw.net.length > 1 ? ['LAN 2.5G', 'LAN 2.5G'] : ['LAN 2.5G'];
-        // LAN 1 is the 10G port, LAN 2 the 2.5G one; the kernel's eth0 / eth1 can be either way round, so the
-        // port that supports more is LAN 1 (when ethtool didn't tell, they stay in the kernel's order).
-        const ordered = hw.net.slice().sort((a, b) => (b.max_mbit || 0) - (a.max_mbit || 0));
+        // Match sockets even when the OS exposes only the slower NIC (#323).
+        const ordered = caseNetworkPorts(
+            hw.net,
+            lanLabels.map(label => (label === 'LAN 10G' ? 10000 : 2500))
+        );
         const lan = (n: number, x: number, y: number, label: string): string => lanHtml(ordered[n], x, y, label);
         const port = portHtml;
         const screw = screwHtml;
@@ -2152,9 +2176,15 @@ function main(root: HTMLElement): void {
     const KENSINGTON_SVG =
         '<svg viewBox="0 0 10 24"><rect x="1" y="1" width="8" height="22" rx="4" class="shell"/><circle cx="5" cy="9" r="1.7" class="tongue"/><rect x="3.2" y="11.2" width="3.6" height="4.4" rx=".7" class="tongue"/></svg>';
 
-    // After a photo of the DXP8800 Plus.
+    // The inlet of the DXP8800 Ultra stands upright (manual p3): the socket icon turned by 90°.
+    const AC_UPRIGHT_SVG = SOCKET.ac
+        .replace('viewBox="0 0 56 34"', 'viewBox="0 0 34 56"')
+        .replace(/^(<svg[^>]*>)(.*)<\/svg>$/, '$1<g transform="translate(34 0) rotate(90)">$2</g></svg>');
+
+    // After a photo of the DXP8800 Plus; the Ultra differs in the inlet.
     function rear8800Html(hw: Hardware): string {
         const k = rearKit(hw);
+        const ultra = caseModel(hw).ultra8800;
 
         return `
             <div class="unc-rear6800 unc-rear8800">
@@ -2171,7 +2201,7 @@ function main(root: HTMLElement): void {
                 <div class="r-abs r-usb2" style="left:26%;top:80%">${SOCKET.usb2}<b>USB2.0</b>${SOCKET.usb2}<b>USB2.0</b></div>
                 ${k.lan(0, 33.1, 80, 'LAN 1')}${k.lan(1, 40.4, 80, 'LAN 2')}
                 ${k.port(46.2, 80, 'reset', 'RESET')}
-                <div class="r-abs r-ac" style="left:68.5%;top:80%">${SOCKET.ac}<b>POWER</b></div>
+                <div class="r-abs r-ac${ultra ? ' r-ac-up' : ''}" style="left:68.5%;top:80%">${ultra ? AC_UPRIGHT_SVG : SOCKET.ac}<b>POWER</b></div>
                 <div class="r-abs r-psufan" style="left:82%;top:80%">${PSU_FAN_SVG}</div>
                 <div class="r-abs r-kens" style="left:96%;top:80%">${KENSINGTON_SVG}</div>
             </div>`;
@@ -2325,11 +2355,11 @@ function main(root: HTMLElement): void {
             <text x="${tx}" y="${H * 0.68}" fill="#4a5460" font-size="${(H * 0.15).toFixed(1)}">${escapeHtml(size)}</text>`;
     }
 
-    function ramModule(L: number, H: number, mod: Dimm): string {
+    function ramModule(L: number, H: number, mod: Dimm, connectorTop = false): string {
         const speed = mod.configured_mt || mod.speed_mt;
 
         return `<rect width="${L}" height="${H}" rx="3" fill="#1f6a43" stroke="#2f9a63" stroke-width="1.200"/>
-            ${goldFingers(1, H * 0.86, L - 2, H * 0.12, 64, 26)}
+            ${goldFingers(1, H * (connectorTop ? 0.02 : 0.86), L - 2, H * 0.12, 64, 26)}
             <circle cx="0" cy="${H * 0.42}" r="${H * 0.1}" fill="#0b0d0f"/><circle cx="${L}" cy="${H * 0.42}" r="${H * 0.1}" fill="#0b0d0f"/>
             ${[0, 1, 2, 3].map(i => `<rect x="${L * 0.06 + i * L * 0.225}" y="${H * 0.12}" width="${L * 0.17}" height="${H * 0.46}" rx="1.500" fill="#14171a" stroke="#2b3036" stroke-width=".8"/>`).join('')}
             <rect x="${L * 0.2}" y="${H * 0.3}" width="${L * 0.6}" height="${H * 0.3}" rx="2" fill="#f1f3f5"/>
@@ -2343,7 +2373,7 @@ function main(root: HTMLElement): void {
     const tempBadge6800 = (x: number, y: number, temp: number | null): string =>
         temp == null
             ? ''
-            : `<rect x="${x}" y="${y}" width="46" height="16" rx="8" fill="${tempColour(temp)}"/><text x="${x + 23}" y="${y + 11.5}" fill="#0b0e12" font-size="10.5" font-weight="800" text-anchor="middle">${temp} °C</text>`;
+            : `<rect x="${x}" y="${y}" width="46" height="16" rx="8" fill="${tempColour(temp)}"/><text x="${x + 23}" y="${y + 11.5}" fill="#0b0e12" font-size="10.5" font-weight="800" text-anchor="middle">${degCompact(temp)}</text>`;
     const boardText = (x: number, y: number, text: string): string =>
         `<text x="${x}" y="${y}" style="fill:var(--bd-text)" font-size="11.5">${escapeHtml(text)}</text>`;
 
@@ -2545,16 +2575,21 @@ function main(root: HTMLElement): void {
 
     // DXP8800 Plus / DXP8800 / Pro: the bottom service panel, drawn after UGREEN's manual (p9-12): two SO-DIMM sockets
     // side by side, one M.2 slot below them (lengthwise), one M.2 slot upright to their right. The PCIe slot sits
-    // inside the frame, below. Which M.2 slot is 1 and which RAM socket is 1 is assumed.
+    // inside the frame, below. Which M.2 slot is 1 and which RAM socket is 1 is assumed. The Ultra (owner's photo, manual p9): RAM 1 is the
+    // socket beside the M.2 slots with its module turned by 180°, and M.2-1 has its connector at the right.
     function inside8800Html(hw: Hardware): string {
+        const ultra = caseModel(hw).ultra8800;
         const ssd = (slot: string): Nvme | undefined => hw.nvme.find(d => d.slot === slot);
         const [m2a, m2b] = m2Drives(hw);
         const memory = hw.memory;
         const card = ssd('pcie') ?? m2Surplus(hw)[0];
-        const ram = (x: number, mod: Dimm | undefined): string => {
+        const ram = (x: number, mod: Dimm | undefined, turned = false): string => {
             const socket = `<rect x="${x}" y="16" width="84" height="200" rx="5" style="fill:var(--bd-sock);stroke:var(--bd-sockedge)" stroke-width="2"/><rect x="${x + 39}" y="196" width="6" height="14" rx="2" style="fill:var(--bd-sock2)"/><rect x="${x - 8}" y="40" width="8" height="26" rx="2" fill="#aeb6bf"/><rect x="${x + 84}" y="40" width="8" height="26" rx="2" fill="#aeb6bf"/>`;
 
-            return socket + (mod && mod.size_mb ? place(x + 3, 19, 194, true, ramModule(194, 78, mod)) : '');
+            if (!mod || !mod.size_mb) return socket;
+            const module = ramModule(194, 78, mod);
+
+            return socket + (turned ? `<g transform="translate(${x + 81} 19) rotate(90)">${module}</g>` : place(x + 3, 19, 194, true, module));
         };
         const ramLabel = (y: number, mod: Dimm | undefined, n: number): string => {
             const filled = Boolean(mod?.size_mb);
@@ -2592,8 +2627,8 @@ function main(root: HTMLElement): void {
                 <rect x="60" y="40" width="464" height="326" rx="10" style="fill:var(--bd-plate);stroke:var(--bd-edge)" stroke-width="2"/>
                 <g transform="translate(76 52)">
                     <rect width="432" height="302" rx="4" style="fill:var(--bd-g1)"/>
-                    <g transform="translate(14 0)">${ram(0, memory[0])}${ram(106, memory[1])}</g>
-                    <g transform="translate(14 226)">${m2a ? nvmeModule(262, 62, m2a) : m2Empty(262, 62)}</g>
+                    <g transform="translate(14 0)">${ultra ? ram(0, memory[1]) + ram(106, memory[0], true) : ram(0, memory[0]) + ram(106, memory[1])}</g>
+                    <g transform="translate(14 226)">${m2a ? nvmeModule(262, 62, m2a, ultra) : m2Empty(262, 62)}</g>
                     <g transform="translate(346 14)">${place(0, 0, 276, true, m2b ? nvmeModule(276, 62, m2b) : m2Empty(276, 62))}</g>
                     <circle cx="410" cy="290" r="7" fill="#b87333"/><circle cx="322" cy="22" r="6" fill="#b87333"/>
                 </g>
@@ -2670,31 +2705,38 @@ function main(root: HTMLElement): void {
             </svg>`;
     }
 
-    // DXP4800, Plus and Pro: the service panel on the underside after UGREEN's manual and a photo of the open panel:
-    // two SO-DIMM sockets stacked (RAM 1 on top) and two M.2 slots side by side (M.2-1 at the left), connectors at the bottom.
+    // Plus: issue 297's owner photo shows overlapping SO-DIMM sockets at the right, M2-KEYM1 beside them and
+    // M2-KEYM3 farther left. DIMM1 overlaps DIMM2, so each label sits on the outer edge of its own socket (DIMM2
+    // above, DIMM1 below) instead of both below. The Pro retains the manual's layout until its board is compared.
     function inside4800Html(hw: Hardware): string {
+        const plus = Boolean(caseModel(hw).inside4800plus);
+        const m2Left = plus || Boolean(caseModel(hw).m2Left);
+        const ramX = m2Left ? 330 : 0;
         const [m2One, m2Two] = m2Drives(hw);
         const memory = hw.memory;
+        const ramLabel = (y: number, mod: Dimm | undefined, n: number): string => {
+            const sub = mod?.size_mb ? `${fmtRam(mod.size_mb)} ${mod.type || ''}`.trim() : t('case.empty');
+
+            return `${boardText(30, y, t('case.ram_slot', { n }))}<text x="30" y="${y + 14}" style="fill:var(--bd-text2)" font-size="11">${escapeHtml(sub)}</text>`;
+        };
         const ram = (y: number, mod: Dimm | undefined, n: number): string => {
             const filled = Boolean(mod?.size_mb);
-            const socket = `<rect x="30" y="${y}" width="350" height="112" rx="5" style="fill:var(--bd-sock);stroke:var(--bd-sockedge)" stroke-width="2"/><rect x="30" y="${y + 100}" width="350" height="12" rx="3" style="fill:var(--bd-sock2)"/><rect x="22" y="${y + 40}" width="8" height="30" rx="2" fill="#aeb6bf"/><rect x="380" y="${y + 40}" width="8" height="30" rx="2" fill="#aeb6bf"/>`;
-            const body = mod && filled ? `<g transform="translate(35 ${y + 4})">${ramModule(340, 96, mod)}</g>` : '';
-            const sub = mod && filled ? `${fmtRam(mod.size_mb)} ${mod.type || ''}`.trim() : t('case.empty');
-
-            return `${socket}${body}${boardText(30, y + 132, t('case.ram_slot', { n }))}<text x="30" y="${y + 146}" style="fill:var(--bd-text2)" font-size="11">${escapeHtml(sub)}</text>`;
+            const socket = `<rect x="30" y="${y}" width="350" height="112" rx="5" style="fill:var(--bd-sock);stroke:var(--bd-sockedge)" stroke-width="2"/><rect x="30" y="${y + (plus ? 0 : 100)}" width="350" height="12" rx="3" style="fill:var(--bd-sock2)"/><rect x="22" y="${y + 40}" width="8" height="30" rx="2" fill="#aeb6bf"/><rect x="380" y="${y + 40}" width="8" height="30" rx="2" fill="#aeb6bf"/>`;
+            const body = mod && filled ? `<g transform="translate(35 ${y + 4})">${ramModule(340, 96, mod, plus)}</g>` : '';
+            return `${socket}${body}${plus ? '' : ramLabel(y + 132, mod, n)}`;
         };
         const m2 = (x: number, drive: Nvme | undefined, n: number): string => {
             const label = t('in.m2', { n: caseModel(hw).m2Nos?.[n - 1] ?? n });
             const top = 130;
             const len = 330;
-            const frame = `<circle cx="${x + 37}" cy="${top - 16}" r="7" fill="#b87333"/><rect x="${x - 2}" y="${top + len}" width="78" height="10" rx="2" fill="#aeb6bf"/>`;
+            const frame = `<circle cx="${x + 37}" cy="${plus ? top + len + 16 : top - 16}" r="7" fill="#b87333"/><rect x="${x - 2}" y="${plus ? top - 10 : top + len}" width="78" height="10" rx="2" fill="#aeb6bf"/>`;
             if (!drive) {
                 return `${frame}${place(x, top, len, true, `<rect width="${len}" height="74" rx="3" fill="none" style="stroke:var(--bd-sockedge)" stroke-width="2" stroke-dasharray="6 5"/>`)}${boardText(x, top + len + 38, t('in.slot_empty', { label }))}`;
             }
             const role = drive.boot ? t('nvme.boot') : ssdRoleText(drive.role);
             const roleText = role.length > 20 ? `${role.slice(0, 19)}…` : role;
 
-            return `${frame}${place(x, top, len, true, nvmeModule(len, 74, drive))}${tempBadge6800(x, top + len + 24, drive.temp)}${boardText(x, top + len + 54, label)}${roleText ? boardText(x, top + len + 68, roleText) : ''}`;
+            return `${frame}${place(x, top, len, true, nvmeModule(len, 74, drive, plus))}${tempBadge6800(x, top + len + 24, drive.temp)}${boardText(x, top + len + 54, label)}${roleText ? boardText(x, top + len + 68, roleText) : ''}`;
         };
 
         return `
@@ -2707,11 +2749,10 @@ function main(root: HTMLElement): void {
                 <rect x="120" y="40" width="760" height="560" rx="4" fill="url(#unc-ribs)"/>
                 <g transform="translate(120 40)">
                     <circle cx="420" cy="22" r="8" fill="#b87333"/><circle cx="22" cy="536" r="8" fill="#b87333"/><circle cx="738" cy="22" r="8" fill="#b87333"/><circle cx="738" cy="536" r="8" fill="#b87333"/>
-                    ${ram(40, memory[0], 1)}
-                    ${caseModel(hw).ramSlots === 1 ? '' : ram(230, memory[1], 2)}
-                    ${m2(440, m2One, 1)}
-                    ${m2(580, m2Two, 2)}
-                    <g transform="rotate(-90 700 300)"><text x="700" y="318" style="fill:var(--bd-ink)" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="5">UGREEN</text></g>
+                    <g transform="translate(${ramX} 0)">${plus ? `${ram(90, memory[1], 2)}${ram(125, memory[0], 1)}${ramLabel(259, memory[0], 1)}${ramLabel(56, memory[1], 2)}` : `${ram(40, memory[0], 1)}${caseModel(hw).ramSlots === 1 ? '' : ram(230, memory[1], 2)}`}</g>
+                    ${m2(plus ? 180 : m2Left ? 40 : 440, m2One, 1)}
+                    ${m2(plus ? 40 : m2Left ? 180 : 580, m2Two, 2)}
+                    ${m2Left ? `<text x="540" y="${plus ? 510 : 440}" style="fill:var(--bd-ink)" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="5">UGREEN</text>` : `<g transform="rotate(-90 700 300)"><text x="700" y="318" style="fill:var(--bd-ink)" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="5">UGREEN</text></g>`}
                 </g>
             </svg>`;
     }
@@ -2976,7 +3017,7 @@ function main(root: HTMLElement): void {
             .map(n => {
                 const hot = extras.filter(e => e.name === n.id).filter(hasTemp);
                 const warn = hot.find(e => e.temp >= warm);
-                const hint = [n.model, ...hot.map(e => `${e.label || t('temps.sensor')} ${e.temp} °C`), warn ? t('temps.hint_nvme_extra') : '']
+                const hint = [n.model, ...hot.map(e => `${e.label || t('temps.sensor')} ${deg(e.temp)}`), warn ? t('temps.hint_nvme_extra') : '']
                     .filter(Boolean)
                     .join('\n');
 
@@ -3044,7 +3085,9 @@ function main(root: HTMLElement): void {
                       .map((n, i) => {
                           const chips = nics.filter(c => c.iface === n.name).filter(hasTemp);
                           const temp = chips.length ? Math.max(...chips.map(c => c.temp)) : null;
-                          const hint = [`${t('temps.nic_chip')} · ${n.name}`, chips.map(c => `${c.label} ${c.temp} °C`).join(' / ')].filter(Boolean).join('\n');
+                          const hint = [`${t('temps.nic_chip')} · ${n.name}`, chips.map(c => `${c.label} ${deg(c.temp)}`).join(' / ')]
+                              .filter(Boolean)
+                              .join('\n');
 
                           return `<div>${statChip({ ico: icon('net'), label: ports.length > 1 ? t('case.lan', { n: i + 1 }) : t('case.lan_one'), sub: n.name, text: n.link ? speedText(n.speed_mbit) : t('cc.no_link'), level: n.link ? '' : 'na', hint, cls: 'is-row' })}${n.link && temp != null ? tempOf(temp, 'other') : '<span></span>'}</div>`;
                       })
@@ -3186,7 +3229,7 @@ function main(root: HTMLElement): void {
         const intel = /intel/i.test(info.cpu || '');
         const caseSrc = caseSource();
         const ignored = new Set(settings.ignore_drives || []);
-        const limit = (value: number): string => pill({ text: t('sensors.limit', { temp: value }) });
+        const limit = (value: number): string => pill({ text: t('sensors.limit', { temp: deg(value) }) });
         const driver = (name: string, from: string): string =>
             steering && caseSrc.from === from && caseSrc.drive === name ? pill({ tone: 'accent', ico: 'fan', text: t('sensors.drives_case') }) : '';
         const skipped = (name: string): string => (steering && ignored.has(name) ? pill({ text: t('sensors.ignored') }) : '');
@@ -3223,6 +3266,15 @@ function main(root: HTMLElement): void {
         board.push(
             sensorRow({ ico: icon('board'), name: t('temps.board'), src: data.chip ? chipName(data.chip) : 'acpitz', vals: [tempVal(s.board, 'other')] })
         );
+        if (s.acpi_zone != null)
+            board.push(
+                sensorRow({
+                    ico: icon('board'),
+                    name: t('temps.acpi'),
+                    src: `acpitz: ${t('temps.acpi_hint', { temp: deg(28) })}`,
+                    vals: [{ label: '', text: deg(plausible(s.acpi_zone)), level: 'na' }]
+                })
+            );
         (data.chip_temps || []).forEach((temp, i) => {
             if (plausible(temp) != null)
                 board.push(
@@ -3350,6 +3402,11 @@ function main(root: HTMLElement): void {
             data = null;
         }
         if (seq !== loadSeq) return;
+        if (data) {
+            setTempUnit(data.settings?.ui_unit, data.settings?.ui_unit_both);
+            q<HTMLSelectElement>('#unc-unit').value = tempUnit();
+            q<HTMLInputElement>('#unc-unit-both').checked = tempBoth();
+        }
         state.data = data;
         updateNetAct(data?.net_io);
         render();
@@ -3643,6 +3700,26 @@ function main(root: HTMLElement): void {
             try {
                 await api.post('theme', { value: theme.value });
                 saved();
+            } catch (error) {
+                toast(errorMessage(error), 'error');
+            }
+        });
+
+        const unit = q<HTMLSelectElement>('#unc-unit');
+        unit.addEventListener('change', async () => {
+            try {
+                await api.post('unit', { value: unit.value === 'f' ? 'f' : 'c' });
+                reloadSaved();
+            } catch (error) {
+                toast(errorMessage(error), 'error');
+            }
+        });
+
+        const unitBoth = q<HTMLInputElement>('#unc-unit-both');
+        unitBoth.addEventListener('change', async () => {
+            try {
+                await api.post('unit_both', { value: unitBoth.checked ? '1' : '0' });
+                reloadSaved();
             } catch (error) {
                 toast(errorMessage(error), 'error');
             }

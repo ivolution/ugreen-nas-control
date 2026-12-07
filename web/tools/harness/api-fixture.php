@@ -19,6 +19,7 @@ function out(array $data, int $code = 200): never
 }
 
 require_once __DIR__ . '/include/fan_v2.php';
+require_once __DIR__ . '/include/mqtt.php';
 
 const FAN_V1_INT = ['min_pct', 'cpu_crit', 'disk_crit', 'nvme_offset'];
 const FAN_V1_BOOL = ['case_follows_cpu', 'stall_notify'];
@@ -125,6 +126,12 @@ function power_ac_answer(array $state): array
         'source' => $ac['source'],
         'last_set' => $state['power_ac_last'] ?? null,
     ];
+}
+
+// No publisher runs in the harness: switched on counts as connected.
+function mqtt_fixture_status(bool $on): array
+{
+    return ['running' => $on, 'connection' => $on ? 'connected' : 'off', 'reason' => ''];
 }
 
 function fan_no_backlight(array $fan): void
@@ -254,6 +261,12 @@ function fan_get(string $action, array $fan, array $status, array $state): void
             // no break
         case 'power_ac_get':
             out(['ok' => true] + power_ac_answer($state));
+            // no break
+        case 'mqtt_get':
+            out(['ok' => true] + mqtt_view($state['mqtt'] ?? []) + mqtt_fixture_status(($state['mqtt']['mqtt_enabled'] ?? '') === '1'));
+            // no break
+        case 'panel_power':
+            out(['ok' => true] + ($state['panel_power'] ?? ['enabled' => false, 'hold' => 1.5]));
             // no break
         case 'panel_buttons':
             $panel = $GLOBALS['fx']['panel'];
@@ -485,6 +498,51 @@ function fan_post(string $action, array $fan, array $status, array $state, calla
             $state['power_ac_last'] = ['mode' => $mode, 'time' => fx_time()];
             out(['ok' => true, 'set' => $mode] + power_ac_answer($state) + ['verified' => $ac['readable']]);
             // no break
+        case 'mqtt_set':
+            $bad = null;
+            $collected = mqtt_collect($_POST, $bad);
+            if ($collected === null) {
+                fan_fail('Invalid value for ' . $bad);
+            }
+            $config = array_merge(array_diff_key($state['mqtt'] ?? [], array_flip($collected[1])), $collected[0]);
+            $save(['mqtt' => $config]);
+            out(['ok' => true] + mqtt_view($config) + mqtt_fixture_status(($config['mqtt_enabled'] ?? '') === '1'));
+            // no break
+        case 'mqtt_test':
+            $host = (string) ($_POST['host'] ?? '');
+            foreach (['host', 'port', 'user'] as $field) {
+                $value = $_POST[$field] ?? '';
+                [$key, $valid] = mqtt_rules()[$field];
+                if (!is_string($value) || ($value !== '' && !$valid($value))) {
+                    fan_fail('Invalid value for ' . $key);
+                }
+            }
+            if ($host === '') {
+                fan_fail('Invalid value for mqtt_host');
+            }
+            // Hosts ending in .invalid cannot be resolved, as in RFC 6761; every other one takes the connection.
+            if (str_ends_with($host, '.invalid')) {
+                out(['ok' => true, 'connected' => false, 'reason' => 'dial tcp: lookup ' . $host . ': no such host']);
+            }
+            out(['ok' => true, 'connected' => true]);
+            // no break
+        case 'panel_power':
+            $enabled = $_POST['enabled'] ?? null;
+            $hold = $_POST['hold'] ?? null;
+            if (!is_string($enabled) || !in_array($enabled, ['0', '1'], true) || (isset($_POST['hold']) && (!is_string($hold) || preg_match('/^(3(\\.0)?|[12](\\.[0-9])?)$/D', $hold) !== 1))) {
+                fan_fail('Invalid value');
+            }
+            if ($enabled === '1' && !$GLOBALS['fx']['panel']['confirmed']) {
+                fan_fail('Power button watcher did not start: the buttons of the ' . $fan['meta']['dmi'] . ' are not confirmed by users yet', 409);
+            }
+            $power = $state['panel_power'] ?? ['enabled' => false, 'hold' => 1.5];
+            $power['enabled'] = $enabled === '1';
+            if ($hold !== null) {
+                $power['hold'] = (float) $hold;
+            }
+            $save(['panel_power' => $power]);
+            out(['ok' => true] + $power);
+            // no break
         case 'panel_beep':
             $raw = $_POST['ms'] ?? '200';
             if (!is_string($raw) || preg_match('/^([2-9][0-9]|[1-9][0-9]{2}|1[0-9]{3}|2000)$/D', $raw) !== 1) {
@@ -514,7 +572,7 @@ function confirmed_status(array $fx, array $state): array
 function build_status(array $fx, array $state): array
 {
     $status = confirmed_status($fx, $state);
-    foreach (['mode', 'min_pct', 'case_follows_cpu', 'cpu_curve', 'case_curve', 'cpu_crit', 'disk_crit', 'nvme_offset', 'stall_notify', 'ignore_drives', 'fan_control', 'ui_lang', 'ui_theme'] as $key) {
+    foreach (['mode', 'min_pct', 'case_follows_cpu', 'cpu_curve', 'case_curve', 'cpu_crit', 'disk_crit', 'nvme_offset', 'stall_notify', 'ignore_drives', 'fan_control', 'ui_lang', 'ui_theme', 'ui_unit', 'ui_unit_both'] as $key) {
         if (array_key_exists($key, $state)) {
             $status['settings'][$key] = $state[$key];
         }
@@ -589,9 +647,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 @unlink($flag);
             }
             break;
+        case 'unit_both':
+            $both = ($_POST['value'] ?? '') === '1';
+            $ini = is_file($cfg) ? (parse_ini_file($cfg) ?: []) : [];
+            $ini['ui_unit_both'] = $both ? '1' : '0';
+            file_put_contents($cfg, implode("\n", array_map(fn($k, $v) => "$k=\"$v\"", array_keys($ini), $ini)) . "\n");
+            $save(['ui_unit_both' => $both]);
+            break;
         case 'lang':
         case 'theme':
-            $key = $action === 'lang' ? 'ui_lang' : 'ui_theme';
+        case 'unit':
+            $key = ['lang' => 'ui_lang', 'theme' => 'ui_theme', 'unit' => 'ui_unit'][$action];
             $value = (string) ($_POST['value'] ?? $_POST[$key] ?? '');
             $ini = is_file($cfg) ? (parse_ini_file($cfg) ?: []) : [];
             $ini[$key] = $value;
@@ -652,7 +718,7 @@ $scenario = (string) getenv('UNC_SCENARIO');
 if ($scenario !== '' && isset($scenarios[$scenario])) {
     $status = array_replace_recursive($status, $scenarios[$scenario]);
 }
-foreach (['mode', 'min_pct', 'case_follows_cpu', 'cpu_curve', 'case_curve', 'cpu_crit', 'disk_crit', 'nvme_offset', 'stall_notify', 'ignore_drives', 'fan_control', 'ui_lang', 'ui_theme'] as $key) {
+foreach (['mode', 'min_pct', 'case_follows_cpu', 'cpu_curve', 'case_curve', 'cpu_crit', 'disk_crit', 'nvme_offset', 'stall_notify', 'ignore_drives', 'fan_control', 'ui_lang', 'ui_theme', 'ui_unit', 'ui_unit_both'] as $key) {
     if (array_key_exists($key, $state)) {
         $status['settings'][$key] = $state[$key];
     }

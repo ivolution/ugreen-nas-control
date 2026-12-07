@@ -3,6 +3,7 @@ import { historyNl } from './parts/history.nl';
 import { scheduleNl } from './parts/schedule.nl';
 import { panelNl } from './parts/panel.nl';
 import { powerNl } from './parts/power.nl';
+import { mqttNl } from './parts/mqtt.nl';
 import { toolsNl } from './parts/tools.nl';
 import type { Key } from './en';
 
@@ -94,6 +95,8 @@ export const nl: Record<Key, string> = {
     'temps.gpu': 'Videochip (iGPU)',
     'temps.sensor': 'Sensor',
     'temps.board': 'Moederbord',
+    'temps.acpi': 'ACPI-zone',
+    'temps.acpi_hint': 'Vaste BIOS-waarde (ongeveer {temp}), geen meting. Niet gebruikt voor ventilatoren.',
 
     'system.title': 'Systeem',
     'system.model': 'Model',
@@ -117,7 +120,7 @@ export const nl: Record<Key, string> = {
     'curves.cpu': 'CPU-ventilator',
     'curves.cpu_source': 'volgt de CPU-temperatuur',
     'curves.case': 'Behuizingsventilatoren',
-    'curves.case_source': 'heetste schijf, of NVMe min {offset} °C',
+    'curves.case_source': 'heetste schijf, of NVMe min {offset}',
     'curves.loaded': 'Curves teruggezet naar {mode}. Wordt pas na opslaan toegepast.',
     'curves.saved': 'Opgeslagen en toegepast. Modus: eigen curve.',
     'curves.invalid': 'Temperaturen moeten van boven naar beneden stijgen, toerentallen 0–100 %.',
@@ -135,16 +138,16 @@ export const nl: Record<Key, string> = {
     'flow.unsaved': 'niet opgeslagen',
     'curves.min_fan': '{fan}: draait vanaf {from} %, {rpm} rpm bij {pct} %',
     'curves.min_fan_stall': '{fan}: draait pas vanaf {from} %, staat stil bij {pct} %',
-    'curves.cpu_asks': 'CPU {temp} °C: minimaal {pct} %{rpm}',
+    'curves.cpu_asks': 'CPU {temp}: minimaal {pct} %{rpm}',
     'curves.mix_now': 'Behuizingsventilatoren nu {pct} %{rpm} (schijven); de CPU vraagt minimaal {cpu} %{cpurpm}.',
-    'curves.mix_now_cpu': 'Behuizingsventilatoren nu {pct} %{rpm} omdat de CPU op {temp} °C zit.',
+    'curves.mix_now_cpu': 'Behuizingsventilatoren nu {pct} %{rpm} omdat de CPU op {temp} zit.',
     'curves.mix_cpu_on': 'De behuizingsventilatoren helpen mee',
     'curves.mix_cpu_on_hint': 'Bij de huidige CPU-temperatuur draaien ze minstens zo snel als deze curve voorschrijft.',
     'curves.mix_cpu_off': 'Alleen de CPU-ventilator volgt deze curve',
     'curves.mix_cpu_off_hint': 'De behuizingsventilatoren volgen alleen de schijven.',
     'curves.by_cpu': '(CPU)',
     'curves.why_min': 'curve zegt {curve} %, vastgehouden op je laagste toerental',
-    'curves.why_cpu': 'CPU {temp} °C: behuizingsventilatoren {cpu} %{rpm} in plaats van {curve} % (schijven)',
+    'curves.why_cpu': 'CPU {temp}: behuizingsventilatoren {cpu} %{rpm} in plaats van {curve} % (schijven)',
     'curves.why_emergency': 'noodstand: alle ventilatoren 100 %',
     'curves.why_slowing': 'geleidelijk vertragen',
     'curves.why_calibrating': 'bezig met meten, de curve wordt niet gevolgd',
@@ -159,7 +162,7 @@ export const nl: Record<Key, string> = {
     'calib.gain_rpm': 'Echte rpm naast elk curvepunt en op de grafiekas',
     'calib.gain_floor': 'Het laagste toerental waarop elke ventilator nog draait, als hulp bij het instellen van het laagste ventilatortoerental',
     'calib.what':
-        'De ventilatoren doorlopen na elkaar 10 tot 100 %, soms heel langzaam en soms op volle snelheid: verwacht geluid. De curves worden intussen niet gevolgd. Komt de CPU boven 80 °C of wordt een schijf te heet, dan stopt het meten en gaan alle ventilatoren naar 100 %.',
+        'De ventilatoren doorlopen na elkaar 10 tot 100 %, soms heel langzaam en soms op volle snelheid: verwacht geluid. De curves worden intussen niet gevolgd. Komt de CPU boven {temp} of wordt een schijf te heet, dan stopt het meten en gaan alle ventilatoren naar 100 %.',
     'calib.button': 'Ventilatortoerentallen meten',
     'calib.hint_preset': 'Nog niet gemeten. Meten voegt echte rpm toe aan de curves; de moeite waard voordat je eigen curves maakt.',
     'calib.confirm': 'De ventilatoren draaien ongeveer {min} minuten soms heel langzaam en soms op volle snelheid. Meten starten?',
@@ -262,8 +265,12 @@ export const nl: Record<Key, string> = {
         'Het serviceluik aan de onderkant, voorkant links. De nummering van RAM 1 / RAM 2 en M.2-1 / M.2-2 is aangenomen; wijkt jouw apparaat af, open dan een issue.',
     'case.inside_hint_8800':
         'Het serviceluik aan de onderkant volgens de UGREEN-handleiding: twee RAM-sockets, M.2 eronder en ernaast; de PCIe-sleuf zit in het frame. De nummering van RAM 1 / RAM 2 en M.2-1 / M.2-2 is aangenomen; wijkt jouw apparaat af, open dan een issue.',
-    'case.inside_hint_like_8800plus':
-        'De binnenkant is getekend naar de DXP8800 Plus: het moederbord van dit model is niet bekend. De nummering van RAM en M.2 is aangenomen; open een issue als jouw kast afwijkt.',
+    'case.inside_hint_8800ultra':
+        'De binnenkant naar de foto van een eigenaar en de UGREEN-handleiding: twee RAM-sockets, M.2-1 eronder en M.2-2 ernaast; RAM 1 is de socket naast de M.2-sleuven. Wijkt jouw apparaat af, open dan een issue.',
+    'case.inside_hint_4800base':
+        'Het serviceluik aan de onderkant naar de handleiding van UGREEN en een foto van het open luik: twee M.2-slots links, rechts daarvan één SO-DIMM-sokkel (af fabriek zit er een module in). Welke SSD in welk M.2-slot zit, is aangenomen; wijkt jouw apparaat af, open dan een issue.',
+    'case.inside_hint_4800plus':
+        'Het onderste servicepaneel, getekend naar een foto van een DXP4800 Plus-eigenaar: overlappende RAM-voeten rechts; M.2-1 (M2-KEYM1) naast het RAM en M.2-3 (M2-KEYM3) verder links. DIMM1 is de voorste voet dichter bij het deksel en ligt over de andere heen getekend; DIMM2 zit erachter dichter bij de printplaat. De SSD-toewijzing is bevestigd; welke geheugenvermelding in de software bij welke voet hoort, is nog onbevestigd. De interne M2-KEYM2-sleuf is niet getekend.',
     'case.inside_hint_4800':
         'Het serviceluik aan de onderkant. De slots heten zoals op het moederbord gedrukt: M.2-1 is M2-KEYM1 (naast het RAM) en M.2-3 is M2-KEYM3; M2-KEYM2 zit in de behuizing, voor de systeemmodule van de fabriek. De nummering van RAM 1 / RAM 2 is aangenomen; wijkt jouw apparaat af, open dan een issue.',
     'in.slot_empty': '{label} · leeg',
@@ -295,9 +302,9 @@ export const nl: Record<Key, string> = {
     'safety.row_cpu': 'CPU',
     'safety.row_disk': 'Harde schijven',
     'safety.row_nvme': 'NVMe',
-    'safety.headroom': 'nu {temp} · {gap} °C speling',
+    'safety.headroom': 'nu {temp} · {gap} speling',
     'safety.reached': 'nu {temp} · grens bereikt, alle ventilatoren op 100 %',
-    'safety.derived': 'schijfgrens {disk} °C + offset {offset} °C',
+    'safety.derived': 'schijfgrens {disk} + offset {offset}',
     'safety.nvme_why': 'NVMe-schijven worden heter dan harde schijven, dus ze tellen zoveel graden koeler.',
     'safety.eq_none': 'Er telt nu geen NVMe-schijf mee.',
     'safety.eq_case': 'behuizingscurve',
@@ -333,6 +340,7 @@ export const nl: Record<Key, string> = {
     'device.cap_panel': 'Voorpaneel',
     'device.st_confirmed': 'Bevestigd',
     'device.st_users': 'Bevestigd door gebruikers',
+    'device.st_partial': 'Gedeeltelijk bevestigd',
     'device.st_untested': 'Niet getest',
     'device.st_none': 'Niet ondersteund',
     'device.untested': 'Nog niet bevestigd op jouw {model}: {list}. Twee minuten van je tijd helpen elke eigenaar van dit model.',
@@ -410,6 +418,13 @@ export const nl: Record<Key, string> = {
     'theme.light': 'Licht',
     'theme.auto': 'Zoals Unraid',
     'theme.hint': '“Zoals Unraid” volgt het kleurenschema van je Unraid-interface (licht of donker).',
+    'unit.label': 'Temperatuureenheid',
+    'unit.c': 'Celsius (°C)',
+    'unit.f': 'Fahrenheit (°F)',
+    'unit.hint':
+        'Alleen de weergave verandert. Ventilatorcurves en limieten voer je nog steeds in °C in; wat wordt opgeslagen en via MQTT verstuurd blijft ook °C.',
+    'unit.both': 'Beide eenheden tonen',
+    'unit.both_hint': 'Voegt de andere eenheid tussen haakjes toe, bijvoorbeeld 53 °C (127 °F). Tekeningen en de dashboardtegel tonen maar één eenheid.',
     'ledfacts.mapping': 'Bay-indeling',
     'ledfacts.mapping_tested': 'geverifieerd voor dit model',
     'ledfacts.mapping_reported': 'gemeld door andere gebruikers',
@@ -454,7 +469,7 @@ export const nl: Record<Key, string> = {
     'sensors.chip_sensor': 'Sensor {n} van de ventilatorcontroller',
     'sensors.drives_cpu': 'stuurt CPU-ventilator aan',
     'sensors.drives_case': 'stuurt behuizingsventilator aan',
-    'sensors.limit': 'grens {temp} °C',
+    'sensors.limit': 'grens {temp}',
     'sensors.ignored': 'genegeerd voor ventilatoren',
     'sensors.cores': 'kernen (heetste)',
     'sensors.power': 'Vermogen',
@@ -550,5 +565,6 @@ export const nl: Record<Key, string> = {
     'case.inside_hint_dh':
         "Het binnenste naar de productrenders van UGREEN: de twee M.2-slots aan de zijkant van de schijvenkooi, de twee RAM-sockets op het moederbord eronder. De nummering van beide paren is aangenomen; open een issue als jouw kast afwijkt. De tweede RAM-socket komt uit de specificaties van UGREEN; de foto's tonen één SO-DIMM.",
     ...panelNl,
-    ...powerNl
+    ...powerNl,
+    ...mqttNl
 };

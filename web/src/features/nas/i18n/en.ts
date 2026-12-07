@@ -3,6 +3,7 @@ import { historyEn } from './parts/history.en';
 import { scheduleEn } from './parts/schedule.en';
 import { panelEn } from './parts/panel.en';
 import { powerEn } from './parts/power.en';
+import { mqttEn } from './parts/mqtt.en';
 import { toolsEn } from './parts/tools.en';
 
 export const en = {
@@ -92,6 +93,8 @@ export const en = {
     'temps.gpu': 'Graphics (iGPU)',
     'temps.sensor': 'Sensor',
     'temps.board': 'Mainboard',
+    'temps.acpi': 'ACPI zone',
+    'temps.acpi_hint': 'Fixed BIOS value (about {temp}), not a measurement. Not used for fans.',
 
     'system.title': 'System',
     'system.model': 'Model',
@@ -115,7 +118,7 @@ export const en = {
     'curves.cpu': 'CPU fan',
     'curves.cpu_source': 'follows the CPU temperature',
     'curves.case': 'Case fans',
-    'curves.case_source': 'hottest disk, or NVMe minus {offset} °C',
+    'curves.case_source': 'hottest disk, or NVMe minus {offset}',
     'curves.loaded': 'Curves reset to {mode}. Not applied until you save.',
     'curves.saved': 'Saved and applied. Mode: Custom curve.',
     'curves.invalid': 'Temperatures must rise from top to bottom, speeds 0–100 %.',
@@ -132,16 +135,16 @@ export const en = {
     'flow.unsaved': 'unsaved',
     'curves.min_fan': '{fan}: turns from {from} %, {rpm} rpm at {pct} %',
     'curves.min_fan_stall': '{fan}: only turns from {from} %, stands still at {pct} %',
-    'curves.cpu_asks': 'CPU {temp} °C: at least {pct} %{rpm}',
+    'curves.cpu_asks': 'CPU {temp}: at least {pct} %{rpm}',
     'curves.mix_now': 'Case fans now {pct} %{rpm} (drives); the CPU needs at least {cpu} %{cpurpm}.',
-    'curves.mix_now_cpu': 'Case fans now {pct} %{rpm} because the CPU is at {temp} °C.',
+    'curves.mix_now_cpu': 'Case fans now {pct} %{rpm} because the CPU is at {temp}.',
     'curves.mix_cpu_on': 'The case fans help out',
     'curves.mix_cpu_on_hint': 'At the current CPU temperature they run at least as fast as this curve sets.',
     'curves.mix_cpu_off': 'Only the CPU fan follows this curve',
     'curves.mix_cpu_off_hint': 'The case fans follow the drives alone.',
     'curves.by_cpu': '(CPU)',
     'curves.why_min': 'curve says {curve} %, held at your lowest speed',
-    'curves.why_cpu': 'CPU {temp} °C: case fans {cpu} %{rpm} instead of {curve} % (drives)',
+    'curves.why_cpu': 'CPU {temp}: case fans {cpu} %{rpm} instead of {curve} % (drives)',
     'curves.why_emergency': 'emergency: all fans 100 %',
     'curves.why_slowing': 'slowing down gradually',
     'curves.why_calibrating': 'measuring, the curve is not followed',
@@ -156,7 +159,7 @@ export const en = {
     'calib.gain_rpm': 'Real rpm next to every curve point and on the chart axis',
     'calib.gain_floor': 'The lowest speed at which each fan still turns, to help set the lowest fan speed',
     'calib.what':
-        'The fans step through 10 to 100 % one after the other, very slow at times and at full speed at times: expect noise. The curves pause meanwhile. If the CPU passes 80 °C or a drive gets too hot, the measurement stops and all fans go to 100 %.',
+        'The fans step through 10 to 100 % one after the other, very slow at times and at full speed at times: expect noise. The curves pause meanwhile. If the CPU passes {temp} or a drive gets too hot, the measurement stops and all fans go to 100 %.',
     'calib.button': 'Measure fan speeds',
     'calib.hint_preset': 'Not measured yet. Measuring adds real rpm to the curves; worth doing before you build custom curves.',
     'calib.confirm': 'The fans will run very slowly at times and at full speed at times for about {min} minutes. Start measuring?',
@@ -258,8 +261,12 @@ export const en = {
         'The underside service panel, front at the left. RAM 1 / RAM 2 and M.2-1 / M.2-2 are numbered by assumption; open an issue if your box differs.',
     'case.inside_hint_8800':
         "The bottom service panel after UGREEN's manual: two RAM sockets, M.2 below and beside them; the PCIe slot sits inside the frame. RAM 1 / RAM 2 and M.2-1 / M.2-2 are numbered by assumption; open an issue if your box differs.",
-    'case.inside_hint_like_8800plus':
-        'The inside is drawn after the DXP8800 Plus: the board of this model is not known. RAM and M.2 numbering is assumed; open an issue if your box differs.',
+    'case.inside_hint_8800ultra':
+        "The inside after an owner's photo and UGREEN's manual: two RAM sockets, M.2-1 below and M.2-2 beside them; RAM 1 is the socket next to the M.2 slots. Open an issue if your box differs.",
+    'case.inside_hint_4800base':
+        "The underside service panel after UGREEN's manual and a photo of the open panel: two M.2 slots at the left, one SO-DIMM socket to their right (a module is fitted at the factory). Which SSD sits in which M.2 slot is assumed; open an issue if your box differs.",
+    'case.inside_hint_4800plus':
+        'The underside service panel, drawn from a DXP4800 Plus owner’s photo: overlapping RAM sockets at the right; M.2-1 (M2-KEYM1) beside the RAM and M.2-3 (M2-KEYM3) farther left. DIMM1 is the front socket nearer the service cover, drawn over the other; DIMM2 sits behind it nearer the board. The SSD mapping is owner-confirmed; matching software memory entries to the physical sockets is still unconfirmed. The internal M2-KEYM2 slot is not shown.',
     'case.inside_hint_4800':
         'The underside service panel. The slots are named as printed on the board: M.2-1 is M2-KEYM1 (next to the RAM) and M.2-3 is M2-KEYM3; M2-KEYM2 is inside the case, for the factory system module. RAM 1 / RAM 2 are numbered by assumption; open an issue if your box differs.',
     'in.slot_empty': '{label} · empty',
@@ -291,9 +298,9 @@ export const en = {
     'safety.row_cpu': 'CPU',
     'safety.row_disk': 'Hard disks',
     'safety.row_nvme': 'NVMe',
-    'safety.headroom': 'now {temp} · {gap} °C headroom',
+    'safety.headroom': 'now {temp} · {gap} headroom',
     'safety.reached': 'now {temp} · limit reached, all fans at 100 %',
-    'safety.derived': 'disk limit {disk} °C + offset {offset} °C',
+    'safety.derived': 'disk limit {disk} + offset {offset}',
     'safety.nvme_why': 'NVMe drives run hotter than hard disks, so they count this many degrees cooler.',
     'safety.eq_none': 'No NVMe drive counts right now.',
     'safety.eq_case': 'case curve',
@@ -328,6 +335,7 @@ export const en = {
     'device.cap_panel': 'Front panel',
     'device.st_confirmed': 'Confirmed',
     'device.st_users': 'Confirmed by users',
+    'device.st_partial': 'Partly confirmed',
     'device.st_untested': 'Untested',
     'device.st_none': 'Not supported',
     'device.untested': 'Not yet confirmed on your {model}: {list}. Two minutes of your time helps every owner of this model.',
@@ -405,6 +413,12 @@ export const en = {
     'theme.light': 'Light',
     'theme.auto': 'Same as Unraid',
     'theme.hint': '“Same as Unraid” follows the colour scheme of your Unraid interface (light or dark).',
+    'unit.label': 'Temperature unit',
+    'unit.c': 'Celsius (°C)',
+    'unit.f': 'Fahrenheit (°F)',
+    'unit.hint': 'Only the display changes. Fan curves and limits are still entered in °C; what is stored and sent over MQTT stays in °C.',
+    'unit.both': 'Show both units',
+    'unit.both_hint': 'Adds the other unit in brackets, for example 53 °C (127 °F). Drawings and the dashboard tile show one unit only.',
     'ledfacts.mapping': 'Bay assignment',
     'ledfacts.mapping_tested': 'verified for this model',
     'ledfacts.mapping_reported': 'reported by other users',
@@ -449,7 +463,7 @@ export const en = {
     'sensors.chip_sensor': 'Fan controller sensor {n}',
     'sensors.drives_cpu': 'drives CPU fan',
     'sensors.drives_case': 'drives case fan',
-    'sensors.limit': 'limit {temp} °C',
+    'sensors.limit': 'limit {temp}',
     'sensors.ignored': 'ignored for fans',
     'sensors.cores': 'cores (hottest)',
     'sensors.power': 'Power',
@@ -544,7 +558,8 @@ export const en = {
     'case.inside_hint_dh':
         "The inside after UGREEN's product renders: the two M.2 slots on the side of the drive cage, the two RAM sockets on the mainboard below. The numbering of both pairs is assumed; open an issue if your box differs. The second RAM socket is taken from UGREEN's spec text, the photos show one SO-DIMM.",
     ...panelEn,
-    ...powerEn
+    ...powerEn,
+    ...mqttEn
 } as const;
 
 export type Key = keyof typeof en;

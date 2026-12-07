@@ -3,6 +3,7 @@ import { historyEs } from './parts/history.es';
 import { scheduleEs } from './parts/schedule.es';
 import { panelEs } from './parts/panel.es';
 import { powerEs } from './parts/power.es';
+import { mqttEs } from './parts/mqtt.es';
 import { toolsEs } from './parts/tools.es';
 import type { Key } from './en';
 
@@ -89,6 +90,8 @@ export const es: Record<Key, string> = {
     'temps.gpu': 'Gráficos (iGPU)',
     'temps.sensor': 'Sensor',
     'temps.board': 'Placa base',
+    'temps.acpi': 'Zona ACPI',
+    'temps.acpi_hint': 'Valor fijo de la BIOS (unos {temp}), no una medición. No se usa para los ventiladores.',
     'system.title': 'Sistema',
     'system.model': 'Modelo',
     'system.bios': 'BIOS',
@@ -110,7 +113,7 @@ export const es: Record<Key, string> = {
     'curves.cpu': 'Ventilador de CPU',
     'curves.cpu_source': 'sigue la temperatura de la CPU',
     'curves.case': 'Ventiladores de la caja',
-    'curves.case_source': 'disco duro más caliente, o NVMe menos {offset} °C',
+    'curves.case_source': 'disco duro más caliente, o NVMe menos {offset}',
     'curves.loaded': 'Curvas restablecidas a «{mode}». No se aplican hasta que guardes.',
     'curves.saved': 'Guardado y aplicado. Modo: Curva propia.',
     'curves.invalid': 'Las temperaturas tienen que subir de arriba abajo y las velocidades entre 0 y 100 %.',
@@ -128,16 +131,16 @@ export const es: Record<Key, string> = {
     'flow.unsaved': 'sin guardar',
     'curves.min_fan': '{fan}: gira desde {from} %, {rpm} rpm a {pct} %',
     'curves.min_fan_stall': '{fan}: solo gira desde {from} %, a {pct} % se para',
-    'curves.cpu_asks': 'CPU {temp} °C: al menos {pct} %{rpm}',
+    'curves.cpu_asks': 'CPU {temp}: al menos {pct} %{rpm}',
     'curves.mix_now': 'Ventiladores de la caja ahora {pct} %{rpm} (discos); la CPU necesita al menos {cpu} %{cpurpm}.',
-    'curves.mix_now_cpu': 'Ventiladores de la caja ahora {pct} %{rpm} porque la CPU está a {temp} °C.',
+    'curves.mix_now_cpu': 'Ventiladores de la caja ahora {pct} %{rpm} porque la CPU está a {temp}.',
     'curves.mix_cpu_on': 'Los ventiladores de la caja ayudan',
     'curves.mix_cpu_on_hint': 'Con la temperatura actual de la CPU van al menos tan rápido como fija esta curva.',
     'curves.mix_cpu_off': 'Solo el ventilador de la CPU sigue esta curva',
     'curves.mix_cpu_off_hint': 'Los ventiladores de la caja siguen solo a los discos duros.',
     'curves.by_cpu': '(CPU)',
     'curves.why_min': 'la curva dice {curve} %, se mantiene tu velocidad mínima',
-    'curves.why_cpu': 'CPU {temp} °C: ventiladores de la caja {cpu} %{rpm} en lugar de {curve} % (discos)',
+    'curves.why_cpu': 'CPU {temp}: ventiladores de la caja {cpu} %{rpm} en lugar de {curve} % (discos)',
     'curves.why_emergency': 'emergencia: todos los ventiladores al 100 %',
     'curves.why_slowing': 'bajando poco a poco',
     'curves.why_calibrating': 'medición en curso, sin seguir la curva',
@@ -152,7 +155,7 @@ export const es: Record<Key, string> = {
     'calib.gain_rpm': 'Las rpm reales junto a cada punto de la curva y en el eje del gráfico',
     'calib.gain_floor': 'La velocidad más baja a la que cada ventilador aún gira, como guía para la velocidad mínima',
     'calib.what':
-        'Los ventiladores recorren del 10 al 100 % uno tras otro, a ratos muy despacio y a ratos a tope: habrá ruido. Las curvas se pausan mientras tanto. Si la CPU pasa de 80 °C o una unidad se calienta demasiado, la medición se detiene y todos los ventiladores van al 100 %.',
+        'Los ventiladores recorren del 10 al 100 % uno tras otro, a ratos muy despacio y a ratos a tope: habrá ruido. Las curvas se pausan mientras tanto. Si la CPU pasa de {temp} o una unidad se calienta demasiado, la medición se detiene y todos los ventiladores van al 100 %.',
     'calib.button': 'Medir velocidades',
     'calib.hint_preset': 'Aún sin medir. Al medir, las curvas muestran rpm reales; conviene hacerlo antes de crear curvas propias.',
     'calib.confirm': 'Los ventiladores girarán a ratos muy despacio y a ratos a tope durante alrededor de {min} minutos. ¿Iniciar la medición?',
@@ -253,8 +256,12 @@ export const es: Record<Key, string> = {
         'El panel de servicio de la parte inferior, con el frontal a la izquierda. La numeración de RAM 1 / RAM 2 y M.2-1 / M.2-2 es supuesta; si tu equipo difiere, abre un issue.',
     'case.inside_hint_8800':
         'El panel de servicio de la parte inferior según el manual de UGREEN: dos ranuras de RAM, M.2 debajo y al lado; la ranura PCIe está dentro del bastidor. La numeración de RAM 1 / RAM 2 y M.2-1 / M.2-2 es supuesta; si tu equipo difiere, abre un issue.',
-    'case.inside_hint_like_8800plus':
-        'El interior está dibujado según el DXP8800 Plus: la placa de este modelo no se conoce. La numeración de RAM y M.2 es supuesta; abre un issue si tu caja es distinta.',
+    'case.inside_hint_8800ultra':
+        'El interior según la foto de un propietario y el manual de UGREEN: dos ranuras de RAM, M.2-1 debajo y M.2-2 al lado; RAM 1 es la ranura junto a las M.2. Si tu equipo difiere, abre un issue.',
+    'case.inside_hint_4800base':
+        'El panel de servicio de la parte inferior según el manual de UGREEN y una foto del panel abierto: dos slots M.2 a la izquierda y un zócalo SO-DIMM a su derecha (de fábrica lleva un módulo). Qué SSD está en qué slot M.2 es supuesto; si tu equipo difiere, abre un issue.',
+    'case.inside_hint_4800plus':
+        'La tapa inferior, dibujada según la foto de un propietario del DXP4800 Plus: zócalos RAM superpuestos a la derecha; M.2-1 (M2-KEYM1) junto a la RAM y M.2-3 (M2-KEYM3) más a la izquierda. DIMM1 es el zócalo delantero, más cerca de la tapa y dibujado sobre el otro; DIMM2 está detrás, más cerca de la placa. La asignación de SSD está confirmada; la correspondencia entre las entradas de memoria del software y los zócalos sigue sin confirmar. No se muestra el conector interno M2-KEYM2.',
     'case.inside_hint_4800':
         'El panel de servicio de la parte inferior. Los slots se llaman como en la placa: M.2-1 es M2-KEYM1 (junto a la RAM) y M.2-3 es M2-KEYM3; M2-KEYM2 está dentro de la carcasa, para el módulo de sistema de fábrica. La numeración de RAM 1 / RAM 2 es supuesta; si tu equipo difiere, abre un issue.',
     'in.slot_empty': '{label} · vacía',
@@ -285,9 +292,9 @@ export const es: Record<Key, string> = {
     'safety.row_cpu': 'CPU',
     'safety.row_disk': 'Discos duros',
     'safety.row_nvme': 'NVMe',
-    'safety.headroom': 'ahora {temp} · {gap} °C de margen',
+    'safety.headroom': 'ahora {temp} · {gap} de margen',
     'safety.reached': 'ahora {temp} · límite alcanzado, todos al 100 %',
-    'safety.derived': 'límite de discos {disk} °C + desplazamiento {offset} °C',
+    'safety.derived': 'límite de discos {disk} + desplazamiento {offset}',
     'safety.nvme_why': 'Las unidades NVMe se calientan más que los discos duros, por eso cuentan tantos grados más frías.',
     'safety.eq_none': 'Ninguna unidad NVMe cuenta ahora.',
     'safety.eq_case': 'curva de la caja',
@@ -322,6 +329,7 @@ export const es: Record<Key, string> = {
     'device.cap_panel': 'Panel frontal',
     'device.st_confirmed': 'Confirmado',
     'device.st_users': 'Confirmado por usuarios',
+    'device.st_partial': 'Confirmado en parte',
     'device.st_untested': 'Sin probar',
     'device.st_none': 'No compatible',
     'device.untested': 'Aún sin confirmar en tu {model}: {list}. Dos minutos de tu tiempo ayudan a todos los propietarios de este modelo.',
@@ -399,6 +407,13 @@ export const es: Record<Key, string> = {
     'theme.light': 'Claro',
     'theme.auto': 'Igual que Unraid',
     'theme.hint': '«Igual que Unraid» sigue el esquema de colores de la interfaz de Unraid (claro u oscuro).',
+    'unit.label': 'Unidad de temperatura',
+    'unit.c': 'Celsius (°C)',
+    'unit.f': 'Fahrenheit (°F)',
+    'unit.hint':
+        'Solo cambia lo que se muestra. Las curvas de ventilador y los límites se siguen introduciendo en °C; lo guardado y lo que se envía por MQTT también está en °C.',
+    'unit.both': 'Mostrar ambas unidades',
+    'unit.both_hint': 'Añade la otra unidad entre paréntesis, por ejemplo 53 °C (127 °F). Los dibujos y el mosaico del panel muestran una sola unidad.',
     'ledfacts.mapping': 'Asignación de bahías',
     'ledfacts.mapping_tested': 'verificada para este modelo',
     'ledfacts.mapping_reported': 'informada por otros usuarios',
@@ -442,7 +457,7 @@ export const es: Record<Key, string> = {
     'sensors.chip_sensor': 'Sensor {n} del controlador de ventiladores',
     'sensors.drives_cpu': 'controla el ventilador de CPU',
     'sensors.drives_case': 'controla el ventilador de la caja',
-    'sensors.limit': 'límite {temp} °C',
+    'sensors.limit': 'límite {temp}',
     'sensors.ignored': 'ignorado para ventiladores',
     'sensors.cores': 'núcleos (el más caliente)',
     'sensors.power': 'Potencia',
@@ -538,5 +553,6 @@ export const es: Record<Key, string> = {
     'case.inside_hint_dh':
         'El interior según los renders de producto de UGREEN: las dos ranuras M.2 en el lateral de la jaula de discos, los dos zócalos de RAM en la placa base de abajo. La numeración de ambos pares es supuesta; abre un issue si tu equipo es distinto. La segunda ranura de RAM sale del texto de especificaciones de UGREEN; las fotos muestran un SO-DIMM.',
     ...panelEs,
-    ...powerEs
+    ...powerEs,
+    ...mqttEs
 };

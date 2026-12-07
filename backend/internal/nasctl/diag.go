@@ -145,13 +145,18 @@ func reportSummary(r Report) string {
 		mem = append(mem, fmt.Sprintf("%d MB %s %d MT/s", m.SizeMB, m.Type, m.SpeedMT))
 	}
 	l = append(l, "memory: "+orDash(strings.Join(mem, "; ")))
-	if r.Fan.Found {
+	reg := productReg(r.Machine.Product)
+	if reg.NoFan() {
+		l = append(l, "fan chip: no fan control on this model")
+	} else if r.Fan.Found {
 		l = append(l, fmt.Sprintf("fan chip: %s revision %v base %s ports %s", r.Fan.Chip, orDash(fmt.Sprint(orNil(r.Fan.Revision))), orDash(r.Fan.Base), orDash(r.Fan.Ports)))
 	} else {
 		l = append(l, "fan chip: not found: "+orDash(r.Fan.Error))
 	}
 	led := fmt.Sprintf("led: supported %t, blocker %s, probe %s", r.LED.Supported, orDash(r.LED.Blocker), r.LED.Probe)
-	if r.LED.Bus != "" || r.LED.Address != "" {
+	if reg.PowerLEDOnly() {
+		led += ", power LED only"
+	} else if r.LED.Bus != "" || r.LED.Address != "" {
 		led += fmt.Sprintf(", bus %s address %s, %d leds", r.LED.Bus, r.LED.Address, r.LED.LEDCount)
 	}
 	if r.LED.Error != "" {
@@ -361,6 +366,7 @@ type fanStatus struct {
 	Sensors struct {
 		CPU          *int `json:"cpu"`
 		Board        *int `json:"board"`
+		ACPI         *int `json:"acpi_zone"`
 		NotConnected []struct {
 			Source string `json:"source"`
 			Name   string `json:"name"`
@@ -390,6 +396,7 @@ type fanStatus struct {
 		Time     int64  `json:"time"`
 		State    string `json:"state"`
 		Counter  *int   `json:"counter"`
+		Raw      string `json:"raw"`
 	} `json:"watchdog"`
 	Conflicts []struct {
 		Kind     string `json:"kind"`
@@ -442,7 +449,11 @@ func fanSection(d FanDiag) Section {
 		}
 		l = append(l, line)
 	}
-	l = append(l, fmt.Sprintf("temps: cpu %s  board %s", tempText(st.Sensors.CPU), tempText(st.Sensors.Board)))
+	line := fmt.Sprintf("temps: cpu %s  board %s", tempText(st.Sensors.CPU), tempText(st.Sensors.Board))
+	if st.Sensors.ACPI != nil {
+		line += fmt.Sprintf("  acpi zone %s (fixed BIOS value on UGREEN boards, unreliable, not used)", tempText(st.Sensors.ACPI))
+	}
+	l = append(l, line)
 	for _, n := range st.Sensors.NotConnected {
 		l = append(l, fmt.Sprintf("temp %s %s: not connected (raw %d C)", n.Source, n.Name, n.Raw))
 	}
@@ -465,7 +476,7 @@ func fanSection(d FanDiag) Section {
 		l = append(l, "daemon state: none (daemon not running or no state yet)")
 	}
 	if w := st.Watchdog; w != nil {
-		l = append(l, fmt.Sprintf("watchdog: %s  armed %t  timeout %ds  interval %ds  last feed %s", orDash(w.State), w.Armed, w.Timeout, w.Interval, ageText(w.LastPet, w.Time)))
+		l = append(l, fmt.Sprintf("watchdog: %s  armed %t  timeout %ds  interval %ds  last feed %s  registers %s", orDash(w.State), w.Armed, w.Timeout, w.Interval, ageText(w.LastPet, w.Time), orDash(w.Raw)))
 	}
 	var cf []string
 	for _, c := range st.Conflicts {
@@ -687,11 +698,37 @@ func hostnames() []string {
 	if err != nil || h == "" {
 		return nil
 	}
+	models, _ := loadRegistry(modelsJSON)
+	return hostnamesToScrub(h, models)
+}
+
+// hostnamesToScrub lists the host name and its short form, minus a name that is a word of a registry model name
+// or id: a box called "DXP6800" must not turn "UGREEN DXP6800 Pro" into "UGREEN <host> Pro".
+func hostnamesToScrub(h string, models []RegModel) []string {
+	var out []string
 	short, _, _ := strings.Cut(h, ".")
-	if short != h {
-		return []string{h, short}
+	for _, n := range []string{h, short} {
+		if !isModelWord(n, models) && !slices.Contains(out, n) {
+			out = append(out, n)
+		}
 	}
-	return []string{h}
+	return out
+}
+
+func isModelWord(n string, models []RegModel) bool {
+	for _, m := range models {
+		for _, s := range []string{m.Name, m.ID} {
+			if strings.EqualFold(s, n) {
+				return true
+			}
+			for _, w := range strings.FieldsFunc(s, func(r rune) bool { return r == ' ' || r == '-' }) {
+				if strings.EqualFold(w, n) {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
 
 var scanTimeout = 30 * time.Second
@@ -928,8 +965,8 @@ func (c *Ctl) diag(asJSON bool) int {
 		}()
 		if in.Blocker != "model" {
 			in.LEDRan = true
-			out, err := runTimeout(toolTimeout, c.Env.LEDI2C, "probe")
-			in.LEDOK, in.LEDProbe = err == nil, []byte(out)
+			out, ok, reason := c.ledProbe()
+			in.LEDOK, in.LEDProbe, in.LEDError = ok, []byte(out), reason
 		}
 		wg.Wait()
 		if fanPanic != nil {
@@ -1036,6 +1073,7 @@ func (c *Ctl) diag(asJSON bool) int {
 	}
 	var out string
 	if msg := guard(func() {
+		facts.Reg = reg
 		checks = append(diagChecks(facts), checks...)
 		out = RenderDiag(anon, now, kernelVersion(c.Env.Proc), rep, checks, list)
 	}); msg != "" {
@@ -1107,6 +1145,9 @@ func (c *Ctl) featureInputs(model string, f Facts) FeatureInputs {
 		in.LEDSt = parseKV(f.LED.Status)
 	}
 	in.MQTTLog = tail(c.Env.PubLog, 4096)
+	if s, ok := mqtt.ReadStatus(c.Env.PubStatus); ok {
+		in.MQTTStatus = &s
+	}
 	in.Scripts = scriptInterpreters(c.Env.SensorsDir)
 	return in
 }

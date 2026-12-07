@@ -1,12 +1,37 @@
 /** People credited in the README (rendered by gen-docs.ts). Add the reporter's GitHub login when a model report is recorded (docs/hardware.md). */
 export const TESTERS: { login: string; did: string }[] = [
+    { login: 'bram-van', did: 'DXP4800 Plus LED/fan confirmation and missing-NIC case-view report (#323)' },
+    { login: 'Killerkomando', did: 'iDX6011 Pro model report, night-mode blinking and rear-port feedback (#324)' },
+    {
+        login: 'manilx',
+        did: 'DXP6800 Pro confirmation on 5.6.0 (#302), fan-curve feedback (#304), history time-zone report (#305), power-on-after-AC-loss reboot test (#346)'
+    },
+    { login: 'snipah', did: 'CPU spike measurements, diagnostic serial-scrubbing report and LAN investigation (#306)' },
+    { login: 'Waxonwaxoffmyson', did: 'DXP4800 Plus diagnostic and model report (#317)' },
+    { login: 'sbbbsbbb', did: 'Non-Pro DX4600: upstream CLI LED control test on DSM (miskcoo PR 132)' },
+    { login: 'deiviest', did: 'Plain iDX6011: LED control, Identify, standby status and EC coexistence report (#318)' },
     { login: '321chills', did: 'DXP2800 GT: wiring research and fan control test' },
     { login: 'miskcoo', did: 'LED protocol and bay mapping (ugreen_leds_controller driver)' },
-    { login: 'datarepos76', did: 'DXP480T Plus' },
+    { login: 'datarepos76', did: 'DXP480T Plus: power LED reports (#145), DXP480T Plus report with diag (#271)' },
     { login: 'Chiconydu69', did: 'DXP8800 Plus: fan wiring, header 4 confirmation, NVMe root ports, front-panel button tests, beeper test' },
-    { login: 'ivolution', did: 'Spanish translation, DXP4800 Plus tests' },
+    { login: 'ivolution', did: 'Spanish translation, DXP4800 Plus tests, RAM layout and NVMe slot mapping/photos (#297), UI bug reports' },
     { login: 'DanielRuppen', did: 'DXP2800 SUB2: ACPI and PCI data, lpss-probe runs, LED path confirmation' },
-    { login: 'jsaltzman', did: 'DXP6800 Pro bug reports, the cause of the failing update check' }
+    { login: 'jsaltzman', did: 'DXP6800 Pro bug reports, the cause of the failing update check' },
+    { login: 'halloleo', did: 'DXP8800 Ultra: diagnostics, LED colour and Identify bay-order confirmation, probe and update error reports (#293, #340)' },
+    { login: 'jmsaham', did: 'Fahrenheit display request (#338)' },
+    { login: 'NotRetarded', did: 'Unassigned Devices standby LED idea and confirmation (#146), DXP6800 Pro fan report (#348)' },
+    { login: 'rogvalinger-ops', did: 'DXP4800 testing, dual-LAN and single-RAM-slot corrections with photos (#299)' },
+    { login: 'nlvw', did: 'DXP2800 GT: LED confirmation, model report and the missing reset button (#366)' },
+    { login: 'zeusmaggy-web', did: 'DXP4800 Plus: internal M.2 slot identification (#365)' },
+    { login: 'Atsukio', did: 'DXP4800 Plus: model report with the internal M.2 slot (#375)' },
+    { login: 'pullingj', did: 'DXP8800 Ultra: diagnostics, M.2 slot numbering from the manual and case-view reports (#376)' },
+    {
+        login: 'LiboGuo',
+        did: 'DXP6800 Plus: first model report with full diag, fan probe run, LED, fan, case view and sensors confirmation and front-panel button and beeper tests (#386)'
+    },
+    { login: 'DawidZwd', did: 'DXP4800 Pro: model report with the M.2 root ports and the fan-mode report (#391)' },
+    { login: 'Bollex43', did: 'DXP8800 Plus: report of the warning on spun-down disk inputs (#388) and the log analysis of the emergency input flap (#364)' },
+    { login: 'PauloJSPereira', did: 'DXP2800: model report and the watchdog reset report (#390, #392)' }
 ];
 
 /** Testers on the Unraid forum without a known GitHub account: named, not linked. */

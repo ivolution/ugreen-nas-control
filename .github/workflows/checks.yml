@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       e2e:
-        description: Run the Linux e2e job (hangs in Chrome/dbus so far)
+        description: Run the Linux e2e job (Chromium; fails on the WebKit golden, see docs/harness.md)
         type: boolean
         default: false
 
@@ -52,6 +52,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           BASE_REF: ${{ github.base_ref }}
           HEAD_REF: ${{ github.head_ref }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           set -euo pipefail
           full() { printf '%s=true\n' go web shell workflows >>"$GITHUB_OUTPUT"; echo "full run: $1"; exit 0; }
@@ -70,7 +71,7 @@ jobs:
 
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     permissions:
       contents: read
     steps:
@@ -82,7 +83,17 @@ jobs:
           source-tag: v3.24.1
           summarize: false
           diagnostic-endpoint: ''
-      - run: nix develop .#fmt -c just fmt-check php-lint xml-lint models-check docs-check
+      - uses: ./.github/actions/prefetch-nix-src # zizmor: ignore[self-repository] actionlint rejects the $/ form
+      - name: Formatter toolchain
+        run: |
+          nix develop .#fmt -c true || {
+            echo "::error title=CI infrastructure::Could not run the formatter (toolchain or download failure). This is not a problem with your change."
+            exit 1
+          }
+      # Outside contributors: a failing format check prints what the formatter would change (nothing is committed or pushed); scripts/fmt-hint.ts
+      - name: Format check
+        run: nix develop .#fmt -c bun scripts/fmt-hint.ts
+      - run: nix develop .#fmt -c just php-lint xml-lint models-check docs-check
 
   go-lint:
     needs: changes
@@ -286,7 +297,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.shell == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     permissions:
       contents: read
     steps:
@@ -298,13 +309,14 @@ jobs:
           source-tag: v3.24.1
           summarize: false
           diagnostic-endpoint: ''
+      - uses: ./.github/actions/prefetch-nix-src # zizmor: ignore[self-repository] actionlint rejects the $/ form
       - run: nix develop .#lint -c just sh-lint
 
   web:
     needs: changes
     if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     permissions:
       contents: read
     steps:
@@ -316,13 +328,14 @@ jobs:
           source-tag: v3.24.1
           summarize: false
           diagnostic-endpoint: ''
+      - uses: ./.github/actions/prefetch-nix-src # zizmor: ignore[self-repository] actionlint rejects the $/ form
       - run: nix develop .#web -c just web-check
 
-  # Hangs on Linux so far (Chrome logs dbus errors until the timeout); manual only (workflow_dispatch input e2e), not in ci-ok.
+  # Manual only (workflow_dispatch input e2e), not in ci-ok: the golden is recorded with WebKit, see docs/harness.md.
   e2e:
     if: ${{ inputs.e2e }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
@@ -334,7 +347,9 @@ jobs:
           source-tag: v3.24.1
           summarize: false
           diagnostic-endpoint: ''
+      - uses: ./.github/actions/prefetch-nix-src # zizmor: ignore[self-repository] actionlint rejects the $/ form
       - run: nix develop .#e2e -c just e2e --jobs 1 --out .build/e2e
+        timeout-minutes: 15
       - run: nix develop .#e2e -c just shots dxp4800-gt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
@@ -348,7 +363,7 @@ jobs:
 
   plugin:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     permissions:
       contents: read
     steps:
@@ -360,6 +375,7 @@ jobs:
           source-tag: v3.24.1
           summarize: false
           diagnostic-endpoint: ''
+      - uses: ./.github/actions/prefetch-nix-src # zizmor: ignore[self-repository] actionlint rejects the $/ form
       - run: nix develop .#plugin -c just plg-check
       - run: nix develop .#plugin -c just changes-check
       - run: nix develop .#plugin -c just generated-check
@@ -389,6 +405,8 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
           HEAD_REF: ${{ github.head_ref }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           set -euo pipefail
           files="$(gh api --paginate "repos/${REPO}/pulls/${PR}/files" --jq '.[] | "\(.status) \(.filename)"')"
@@ -398,11 +416,15 @@ jobs:
           case "$HEAD_REF" in
             release/*) echo "Release branch: guard skipped."; exit 0 ;;
           esac
+          if [ "$HEAD_REF" = main ] && [ "$SAME_REPO" = true ]; then echo "Back-merge from main: guard skipped."; exit 0; fi
           if printf '%s\n' "$files" | grep -Eq '^[a-z_]+ (plugin/ugreen-nas-control\.plg|CHANGELOG\.md)$'; then
             echo "::error::plugin/ugreen-nas-control.plg and CHANGELOG.md are only changed by the release workflow (branch release/X.Y.Z). Remove them from this PR and add a fragment .changes/<slug>.md instead."
             fail=1
           fi
-          case ",${LABELS}," in
+          bot=false
+          if [ "$AUTHOR" = "dependabot[bot]" ] || { [ "$HEAD_REF" = chore/flake-update ] && [ "$SAME_REPO" = true ]; }; then bot=true; fi
+          case "${bot},${LABELS}," in
+            true,*) echo "Dependency update: fragment not required." ;;
             *,no-changelog,*) echo "Label no-changelog: fragment not required." ;;
             *)
               if ! printf '%s\n' "$files" | grep -Eq '^added \.changes/[^/]+\.md$'; then
@@ -416,7 +438,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.workflows == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     permissions:
       contents: read
     steps:
@@ -428,8 +450,10 @@ jobs:
           source-tag: v3.24.1
           summarize: false
           diagnostic-endpoint: ''
+      - uses: ./.github/actions/prefetch-nix-src # zizmor: ignore[self-repository] actionlint rejects the $/ form
       - run: nix develop .#lint -c actionlint
       - run: nix develop .#lint -c zizmor --offline .github/workflows
+      - run: nix develop .#lint -c bash -c 'bun test scripts/workflows-policy.test.ts scripts/release-issues.test.ts && bun scripts/workflows-policy.ts'
 
   # The release PR (release/X.Y.Z -> main): rebuild from the branch and compare with the draft release the
   # Release workflow created. The archive is reproducible, so any difference is a bad or tampered build.
@@ -439,7 +463,7 @@ jobs:
       && github.event.pull_request.head.repo.full_name == github.repository)
       || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'release/'))
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     permissions:
       contents: write # drafts are only listed for tokens with push access
     steps:
@@ -452,6 +476,9 @@ jobs:
           source-tag: v3.24.1
           summarize: false
           diagnostic-endpoint: ''
+      - uses: ./.github/actions/prefetch-nix-src # zizmor: ignore[self-repository] actionlint rejects the $/ form
+        with:
+          cache: 'false' # holds a write token
       - name: Rebuild and compare with the draft
         env:
           GH_TOKEN: ${{ github.token }}

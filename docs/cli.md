@@ -13,15 +13,15 @@ Run them as root on the NAS.
 
 ## ugreen-nas-fan
 
-Talks to the fan chip, runs the curves every 2 s, reads sensors. Subcommands: `info`, `hardware`, `conflicts`, `cs201x`, `probe`, `probe-fans` (`run`, `status`, `confirm`, `forget`, `restore`, `tachs`, `regs`), `backlight`, `power-on-ac`, `status`, `history`, `set`, `calibrate`, `restore`, `daemon`, and `publish` (the MQTT publisher, [mqtt.md](mqtt.md)). Background: [fan.md](fan.md), [conflicts.md](conflicts.md), [watchdog.md](watchdog.md).
+Talks to the fan chip, runs the curves every 2 s, reads sensors. Subcommands: `info`, `hardware`, `conflicts`, `cs201x`, `probe`, `probe-fans` (`run`, `status`, `confirm`, `forget`, `restore`, `tachs`, `regs`), `backlight`, `power-on-ac`, `status`, `history`, `set`, `calibrate`, `restore`, `daemon`, `publish` (the MQTT publisher) and `mqtt-test` (one test connection, settings as JSON on stdin; [mqtt.md](mqtt.md)). Background: [fan.md](fan.md), [conflicts.md](conflicts.md), [watchdog.md](watchdog.md).
 
 ```
 /usr/local/emhttp/plugins/ugreen-nas-control/backend/ugreen-nas-fan status
 ```
 
-`status` prints sensors, chip state, presets and the daemon's state file (`/var/run/ugreen-nas-control.json`). `watchdog` is the petter's last state: `state` is `off`, `armed`, `action_needed`, `yielded` (IT8613E: the `it87_wdt` module is loaded, nothing is accessed) or `not_counting` (IT8613E: the value is non-zero but stands still, nothing is written); `counter` is the timer value read back (IT8613E: the 16-bit value register). See [watchdog.md](watchdog.md).
+`status` prints sensors, chip state, presets and the daemon's state file (`/var/run/ugreen-nas-control.json`). `watchdog` is the petter's last state: `state` is `off`, `armed`, `action_needed`, `yielded` (IT8613E: the `it87_wdt` module is loaded, nothing is accessed) or `not_counting` (IT8613E: the value is non-zero but stands still, nothing is written); `counter` is the timer value read back (IT8613E: the 16-bit value register); on the IT8613E `raw` adds the registers `0x71`-`0x74` as read (hex). See [watchdog.md](watchdog.md).
 
-`power-on-ac` reads, `power-on-ac set on|off|last` writes what the NAS does when AC power returns (JSON); from a value it cannot decode (IT8613E, older BIOS) it needs `--force`. Only this command ever touches it: not `status`, the daemon, `restore` or the probe. A write refuses while a fan rival runs. Models, registers and caveats: [power-on-ac.md](power-on-ac.md).
+`power-on-ac` reads, `power-on-ac set on|off|last` writes what the NAS does when AC power returns (JSON); from a value it cannot decode (IT8613E, older BIOS) it needs `--force`. `power-on-ac restore` writes the saved choice back after a boot and `ugreen-nas-ctl start` calls it. Only this command ever touches it: not `status`, the daemon, `restore` or the probe. A write refuses while a fan rival runs. Models, registers and caveats: [power-on-ac.md](power-on-ac.md).
 
 `cs201x` (DXP2800 GT only):
 
@@ -50,6 +50,7 @@ Front-panel buttons and beeper, from UGREEN's driver facts. `buttons` prints how
 
 - `buttons [--watch]`: power and reset button state; `--watch` prints press and release events. Read only.
 - `beep [--freq Hz] [--ms N]`: one tone, 20 to 2000 ms; the speaker is always switched off afterwards.
+- `power-action [--dry-run]`: the watcher of the opt-in shutdown on a held power button; `--dry-run` only prints `would shut down now` ([panel.md](panel.md#shut-down-on-a-held-power-button)).
 
 ## Support requests
 
@@ -71,7 +72,7 @@ Never collected: serial numbers, UUIDs, asset tags, MAC and IP addresses, the ho
 
 The _Features_ block has one line per feature, `<id>: state and effective values`; a feature the model does not have reads `n/a for this model`. The ids: `led.control`, `led.daemon`, `led.live`, `led.status_mode`, `led.disk_activity`, `led.smart`, `led.disk_errors`, `led.standby`, `led.netdev`, `led.night`, `led.alerts`, `led.sync`, `led.shutdown`, `led.effects`, `led.identify`, `led.import`, `fan.control`, `fan.daemon`, `fan.mode`, `fan.curves`, `fan.inputs`, `fan.excluded_drives`, `fan.limits`, `fan.failsafe`, `fan.quiet`, `fan.jobs`, `fan.shaping`, `fan.calibration`, `fan.history`, `fan.map`, `fan.profiles`, `fan.scripts`, `watchdog`, `power_on_ac`, `panel.buttons`, `panel.beeper`, `lcd.backlight`, `mqtt`, `conflicts`, `ui.dashboard`, `ui.language_theme`. A new feature gets its line in `featureTable` (`backend/internal/nasctl/diag_features.go`), its id in `documentedFeatures` (`diag_test.go`, which fails until both exist) and its id here.
 
-The _Model_ section compares what was detected with the model registry (`web/models/`): per area the registry state and what is still open, and expected against detected for bays, M.2 slots, LAN ports, fan chip and headers, LED controller and watchdog; a difference shows in _Checks_ as `MISMATCH`. The last block is the same result as JSON (`"schema": "diag/1"`) and can be attached as evidence for a model; the visual checks (Identify blinks the right bay, the case view matches) still come from the _Confirm my device_ form.
+The _Model_ section compares what was detected with the model registry (`web/models/`): per area the registry state and what is still open, and expected against detected for bays, M.2 slots, LAN ports, fan chip and headers, LED controller and watchdog; a difference shows in _Checks_ as `MISMATCH`. The last block is the same result as JSON (`"schema": "diag/1"`) and can be attached as evidence for a model; the visual checks (Identify blinks the right bay, the case view matches) still come from the Feedback page.
 
 `diag` runs its independent reads side by side (at most 6 at once, the output order is fixed): the fan and LED probes together, then the LED, fan, PCI, dmesg and file sections. The I2C tools of the LED section stay one after the other, so no bus sees two transactions at once, and the fan and LED tools keep taking the hardware lock for each access. `UNC_DIAG_TIMING=1 ugreen-nas-ctl diag` prints the run time of every section and tool call to stderr (profiling; off by default).
 
@@ -79,14 +80,14 @@ In the text mode `diag` prints two progress lines to stderr (`diag: collecting, 
 
 The I2C scan (`ugreen-led-i2c scan all`) lists every `/dev/i2c-N`, SMBus (I801) first, then DesignWare, then the rest, and prints one line per bus as soon as it is done. Graphics buses are not scanned: adapters named `i915 gmbus …`, `AUX …`, `AMDGPU DM …`, `AMDGPU i2c …`, `Radeon i2c …` or `nvkm-…` (DisplayPort AUX channels and display DDC of i915, xe, amdgpu, radeon and nouveau; names from the kernel source). No UGREEN device sits there, UGREEN's own driver skips every adapter not named `SMBus` or `Synopsys`, and a boot-time scan of 14 such buses took more than 30 s. Each one stays in the output as `/dev/i2c-3 (i915 gmbus dpc): skipped, display bus …`. An adapter with an unknown name is scanned. `ugreen-led-i2c scan all --include-display` and `diag --full-scan` scan the display buses too (30 s limit, as before). If the scan still times out, `diag` prints the buses finished so far and lists the ones it did not reach.
 
-No hardware writes: no LED, fan, EC or Super-I/O register is written. The pad words are read through `/dev/mem` opened read-only (`0xFFFFFFFF` means the box does not answer there); the network block reads sysfs and `/proc/net/route` and sends nothing, the LED daemon's own probe supplies the ping verdict. The only system change is `modprobe i2c-dev` when the module is missing, because the I2C scan needs `/dev/i2c-*`; the tools it runs keep their own lock and cache files as in normal use. The output says so (`loaded i2c-dev for the scan`). When the LED probe fails and an I2C controller has no driver bound or an `HT32` ACPI device exists, _Checks_ adds one line saying the LED controller probably sits behind that controller. The new reads only list sysfs and `/proc/modules`; nothing is loaded or sent on any bus. `diag` does not load `i2c_i801`: without the SMBus adapter it skips `ugreen-led-ctl status` and says why.
+No hardware writes: no LED, fan, EC or Super-I/O register is written. The pad words are read through `/dev/mem` opened read-only (`0xFFFFFFFF` means the box does not answer there); the network block reads sysfs and `/proc/net/route` and sends nothing, the LED daemon's own probe supplies the ping verdict. The only system change is `modprobe i2c-dev` when the module is missing, because the I2C scan needs `/dev/i2c-*`; the tools it runs keep their own lock and cache files as in normal use. The output says so (`loaded i2c-dev for the scan`). The temperature line shows `acpi zone` apart from `board`, marked unreliable. When the LED probe fails and an I2C controller has no driver bound or an `HT32` ACPI device exists, _Checks_ adds one line saying the LED controller probably sits behind that controller. The new reads only list sysfs and `/proc/modules`; nothing is loaded or sent on any bus. `diag` does not load `i2c_i801`: without the SMBus adapter it skips `ugreen-led-ctl status` and says why.
 
 ### Feedback JSON
 
 `ugreen-nas-ctl diag --json` runs the same diagnosis and prints one JSON line (`"schema":"feedback/1"`) for the plugin's Feedback page:
 
 - `model`: `id`, `name`, `known` (in the registry); `versions`: `plugin`, `unraid`, `kernel`.
-- `summary`: one paragraph of at most 600 bytes, built from the checks: the ids that are `MISMATCH`, `ok` and not compared, the fan chip, the LED probe with address and LED count, and the I2C controllers without a driver. A new check shows up in it by itself.
+- `summary`: one paragraph of at most 600 bytes, built from the checks: the ids that are `MISMATCH`, `ok` and not compared, the fan chip, the LED probe with address and LED count, and the I2C controllers without a driver (LPSS I2C and SMBus functions only; the SPI flash controller and other class 0c80 functions are listed as "other serial bus" and left out). A new check shows up in it by itself.
 - `checks`: `area`, `id`, `expected`, `detected`, `ok` per check of the `diag/1` evidence; `ok` is `null` where nothing can be compared.
 - `diag_markdown`: the text `diag` prints. `took_ms`: run time.
 

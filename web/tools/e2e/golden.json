@@ -136,6 +136,7 @@
           "led GET {\"action\":\"status\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
@@ -150,7 +151,7 @@
       "de nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "20ea9bbbd5d0"
+        "text": "cf5185ba9180"
       },
       "de nav sensors": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -185,12 +186,12 @@
       "de nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "d8b8a0745bd0"
+        "text": "2ba102488316"
       },
       "de nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "db8e53d26095"
+        "text": "72fb9678b47f"
       },
       "de nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -200,7 +201,7 @@
       "de nav about": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "6970270cb70e"
+        "text": "a4fec6a73152"
       },
       "language es": {
         "requests": [
@@ -214,17 +215,17 @@
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Guardado [success]"],
-        "text": "4fcab3feafe4"
+        "text": "fefb9d4c6c5e"
       },
       "es nav overview": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "4fcab3feafe4"
+        "text": "fefb9d4c6c5e"
       },
       "es nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "1d7ec7fae2e7"
+        "text": "0155062a6ed3"
       },
       "es nav sensors": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -234,7 +235,7 @@
       "es nav curves": {
         "requests": ["nas GET {\"action\":\"fan_probe_status\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "3217d6992451"
+        "text": "9849363b5740"
       },
       "es nav led:overview": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -259,12 +260,12 @@
       "es nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "87ff527ce9fa"
+        "text": "4bc08cb978ee"
       },
       "es nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "639895e46aa3"
+        "text": "2ae2ee55be4a"
       },
       "es nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -274,7 +275,7 @@
       "es nav about": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "5f98a26e3394"
+        "text": "43e5909d1831"
       },
       "language fr": {
         "requests": [
@@ -298,7 +299,7 @@
       "fr nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "b044b2a86c8d"
+        "text": "19e3256e0ac7"
       },
       "fr nav sensors": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -333,12 +334,12 @@
       "fr nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "56911cdd1619"
+        "text": "a216004e38c9"
       },
       "fr nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "6dc64e2b452c"
+        "text": "2426ec135490"
       },
       "fr nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -348,7 +349,7 @@
       "fr nav about": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "d5af1ef88340"
+        "text": "04ddbeb0630b"
       },
       "language it": {
         "requests": [
@@ -372,7 +373,7 @@
       "it nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "4274dd4ed9d1"
+        "text": "cfb765d228b5"
       },
       "it nav sensors": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -407,12 +408,12 @@
       "it nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "a896b561b72c"
+        "text": "0696ed628db1"
       },
       "it nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "26e2bb60e2de"
+        "text": "27d51c694735"
       },
       "it nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -422,7 +423,7 @@
       "it nav about": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "64e8aa84211b"
+        "text": "7018fd6001c0"
       },
       "language nl": {
         "requests": [
@@ -446,7 +447,7 @@
       "nl nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "b99d0fda64da"
+        "text": "65420e522bea"
       },
       "nl nav sensors": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -481,12 +482,12 @@
       "nl nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "ec8ef18910bf"
+        "text": "01319599e7b2"
       },
       "nl nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "9f086061cb7c"
+        "text": "1c425de1e47a"
       },
       "nl nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -496,7 +497,7 @@
       "nl nav about": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "767d903d790a"
+        "text": "75f47c857b9b"
       },
       "language zh": {
         "requests": [
@@ -520,7 +521,7 @@
       "zh nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "d922e594894a"
+        "text": "6c7b9183b558"
       },
       "zh nav sensors": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -555,12 +556,12 @@
       "zh nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "2e4e159ecbf7"
+        "text": "bcd1ef9a5b34"
       },
       "zh nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "101f05d1f330"
+        "text": "278b2f0c345f"
       },
       "zh nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -570,7 +571,7 @@
       "zh nav about": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "1eef006fc3ba"
+        "text": "e6b3b5b85dac"
       },
       "language auto": {
         "requests": [
@@ -595,6 +596,7 @@
           "led GET {\"action\":\"status\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
@@ -609,7 +611,7 @@
       "en nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "1c7adb99b723"
+        "text": "77d3937730de"
       },
       "en nav sensors": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -644,12 +646,12 @@
       "en nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "d159b9012242"
+        "text": "430bacc92318"
       },
       "en nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "c9eea540dab9"
+        "text": "01603a2f2faf"
       },
       "en nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -659,7 +661,7 @@
       "en nav about": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "fe4186898c25"
+        "text": "d141a0c20bf5"
       }
     },
     "led-drives": {
@@ -1066,9 +1068,9 @@
         "text": "01b66539bac2"
       },
       "settings without led pages": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "aa2338f08ab4"
+        "text": "15b7189959e6"
       },
       "led on": {
         "requests": [
@@ -1082,7 +1084,7 @@
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Saved [success]"],
-        "text": "fac3cdad9901"
+        "text": "1a1835f5ebd9"
       },
       "led pages back": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -1176,6 +1178,50 @@
         "text": "24ae9d974318"
       }
     },
+    "mqtt": {
+      "mqtt broker typed": {
+        "requests": [
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": [],
+        "text": "01b3e3e4fa50"
+      },
+      "mqtt test connection": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_test\",\"host\":\"broker.lan\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}"
+        ],
+        "events": [],
+        "text": "c49b27810176"
+      },
+      "mqtt test with a host that does not resolve": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_test\",\"host\":\"nobroker.invalid\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}"
+        ],
+        "events": [],
+        "text": "7f58c09f2141"
+      },
+      "mqtt switched on": {
+        "requests": [],
+        "events": [],
+        "text": "0e8eb5d4f480"
+      },
+      "mqtt saved": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_set\",\"control\":\"0\",\"control_containers\":\"0\",\"control_updates\":\"0\",\"enabled\":\"1\",\"host\":\"nobroker.invalid\",\"interval\":\"\",\"name\":\"\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved. Changes apply within 2 seconds. [success]"],
+        "text": "8e63d197b6c6"
+      }
+    },
     "pages": {
       "load": {
         "requests": [
@@ -1198,7 +1244,7 @@
       "nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "1c7adb99b723"
+        "text": "77d3937730de"
       },
       "nav sensors": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -1233,12 +1279,12 @@
       "nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "d159b9012242"
+        "text": "430bacc92318"
       },
       "nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "c9eea540dab9"
+        "text": "01603a2f2faf"
       },
       "nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -1248,12 +1294,12 @@
       "nav about": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "fe4186898c25"
+        "text": "d141a0c20bf5"
       },
       "overview link": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "1c7adb99b723"
+        "text": "77d3937730de"
       },
       "case -> fan settings link": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -1263,7 +1309,7 @@
       "about: your device card": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "fe4186898c25"
+        "text": "d141a0c20bf5"
       },
       "about: confirm my device": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -1311,11 +1357,12 @@
           "led GET {\"action\":\"status\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
         "events": [],
-        "text": "c9eea540dab9"
+        "text": "a1dee9cbbc65"
       }
     },
     "theme": {
@@ -1328,11 +1375,12 @@
           "led GET {\"action\":\"status\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Saved [success]"],
-        "text": "fc136b174753"
+        "text": "73dacddea2b4"
       },
       "overview in light": {
         "requests": [
@@ -1348,7 +1396,7 @@
       "theme auto": {
         "requests": ["nas POST {\"action\":\"theme\",\"value\":\"auto\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "9dbb5e06a3a0"
+        "text": "29981cd516dd"
       },
       "overview in auto": {
         "requests": [
@@ -1364,7 +1412,7 @@
       "theme dark": {
         "requests": ["nas POST {\"action\":\"theme\",\"value\":\"dark\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "c9eea540dab9"
+        "text": "a1dee9cbbc65"
       },
       "overview in dark": {
         "requests": [
@@ -1374,6 +1422,198 @@
           "nas GET {\"action\":\"hardware\"}",
           "nas GET {\"action\":\"status\"}"
         ],
+        "events": [],
+        "text": "03d30d240912"
+      }
+    },
+    "unit": {
+      "unit f": {
+        "requests": [
+          "nas POST {\"action\":\"unit\",\"value\":\"f\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "289265a76a6d"
+      },
+      "f nav overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "289265a76a6d"
+      },
+      "f nav case": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1eca2d484b53"
+      },
+      "f nav sensors": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "9149c67082a7"
+      },
+      "f nav curves": {
+        "requests": ["nas GET {\"action\":\"fan_probe_status\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "6e4d5944aaef"
+      },
+      "f nav led:overview": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "888a2639adf8"
+      },
+      "f nav led:drives": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "71bc5ee235b2"
+      },
+      "f nav led:schedules": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "f091f8052ad1"
+      },
+      "f nav led:system": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "24ae9d974318"
+      },
+      "f nav panel": {
+        "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "5469ddae4372"
+      },
+      "f nav settings": {
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "028952ab984d"
+      },
+      "f nav feedback": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "6084620f5211"
+      },
+      "f nav about": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "50c99beddcdb"
+      },
+      "both units on": {
+        "requests": [
+          "nas POST {\"action\":\"unit_both\",\"value\":\"1\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "ae5978e89cd7"
+      },
+      "f and c nav overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "ae5978e89cd7"
+      },
+      "f and c nav case": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "96d533dc1aa9"
+      },
+      "f and c nav sensors": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "bf35bcbe451f"
+      },
+      "f and c nav curves": {
+        "requests": ["nas GET {\"action\":\"fan_probe_status\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "6e4d5944aaef"
+      },
+      "f and c nav led:overview": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "888a2639adf8"
+      },
+      "f and c nav led:drives": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "71bc5ee235b2"
+      },
+      "f and c nav led:schedules": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "f091f8052ad1"
+      },
+      "f and c nav led:system": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "24ae9d974318"
+      },
+      "f and c nav panel": {
+        "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "5469ddae4372"
+      },
+      "f and c nav settings": {
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "5d9f522bee9b"
+      },
+      "f and c nav feedback": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "6084620f5211"
+      },
+      "f and c nav about": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "50c99beddcdb"
+      },
+      "unit c": {
+        "requests": [
+          "nas POST {\"action\":\"unit\",\"value\":\"c\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "563ac0cca4df"
+      },
+      "c and f overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "563ac0cca4df"
+      },
+      "both units off": {
+        "requests": [
+          "nas POST {\"action\":\"unit_both\",\"value\":\"0\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "03d30d240912"
+      },
+      "c overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
         "text": "03d30d240912"
       }
@@ -1910,6 +2150,31 @@
         "text": "3c8416e50997"
       }
     },
+    "host-theme-contrast": {
+      "plugin dark, Unraid light": {
+        "requests": [
+          "nas POST {\"action\":\"theme\",\"value\":\"dark\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "38c8757095bc"
+      },
+      "plugin light, Unraid dark": {
+        "requests": ["nas POST {\"action\":\"theme\",\"value\":\"light\"}", "nas GET {\"action\":\"status\"}"],
+        "events": ["toast: Saved [success]"],
+        "text": "38c8757095bc"
+      }
+    },
     "language": {
       "language de": {
         "requests": [
@@ -1921,6 +2186,7 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
@@ -1983,9 +2249,9 @@
         "text": "d260dece74d6"
       },
       "de nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "2f4f457004e2"
+        "text": "f4e497db07d4"
       },
       "de nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -2010,12 +2276,12 @@
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Guardado [success]"],
-        "text": "f531dea7f257"
+        "text": "cc2eb85d49a2"
       },
       "es nav overview": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "f531dea7f257"
+        "text": "cc2eb85d49a2"
       },
       "es nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -2030,12 +2296,12 @@
       "es nav curves": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "2bad301f825c"
+        "text": "085e364c6a8b"
       },
       "es nav history": {
         "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "57a19d92d169"
+        "text": "540b381b3241"
       },
       "es nav safety": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -2065,12 +2331,12 @@
       "es nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "bf1e4adbe20c"
+        "text": "f12604c840f1"
       },
       "es nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "b3131917c9de"
+        "text": "f1005fc47531"
       },
       "es nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -2153,9 +2419,9 @@
         "text": "306f69778bcc"
       },
       "fr nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "252ee82d046f"
+        "text": "7bcec09fbfdf"
       },
       "fr nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -2238,9 +2504,9 @@
         "text": "b4fe460e9dda"
       },
       "it nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "548a0223e1d6"
+        "text": "404d683861d8"
       },
       "it nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -2323,9 +2589,9 @@
         "text": "b04ce91514c7"
       },
       "nl nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "6402cacd644d"
+        "text": "c09039b949c4"
       },
       "nl nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -2408,9 +2674,9 @@
         "text": "44f477ce1a3d"
       },
       "zh nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "6ada249072e3"
+        "text": "bd88cb66af82"
       },
       "zh nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -2447,6 +2713,7 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
@@ -2509,9 +2776,9 @@
         "text": "c55fce546b32"
       },
       "en nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "b3971d954867"
+        "text": "61854e9b1df4"
       },
       "en nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -2932,9 +3199,9 @@
         "text": "7f837f665b9c"
       },
       "settings without led pages": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "8fb4c972f7ea"
+        "text": "37cde4e82b07"
       },
       "led on": {
         "requests": [
@@ -2949,7 +3216,7 @@
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Saved [success]"],
-        "text": "32c6a5d2cf83"
+        "text": "5fdb7e2a957a"
       },
       "led pages back": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -3044,6 +3311,51 @@
         "text": "b09699d3cbf0"
       }
     },
+    "mqtt": {
+      "mqtt broker typed": {
+        "requests": [
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": [],
+        "text": "57c5bec13205"
+      },
+      "mqtt test connection": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_test\",\"host\":\"broker.lan\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}"
+        ],
+        "events": [],
+        "text": "99606d68c553"
+      },
+      "mqtt test with a host that does not resolve": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_test\",\"host\":\"nobroker.invalid\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}"
+        ],
+        "events": [],
+        "text": "8196ae914a86"
+      },
+      "mqtt switched on": {
+        "requests": [],
+        "events": [],
+        "text": "3413168a8597"
+      },
+      "mqtt saved": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_set\",\"control\":\"0\",\"control_containers\":\"0\",\"control_updates\":\"0\",\"enabled\":\"1\",\"host\":\"nobroker.invalid\",\"interval\":\"\",\"name\":\"\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved. Changes apply within 2 seconds. [success]"],
+        "text": "58c245af1d07"
+      }
+    },
     "pages": {
       "load": {
         "requests": [
@@ -3115,9 +3427,9 @@
         "text": "c55fce546b32"
       },
       "nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "b3971d954867"
+        "text": "61854e9b1df4"
       },
       "nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -3247,21 +3559,22 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
         "events": [],
-        "text": "b3971d954867"
+        "text": "9b95e4646186"
       },
       "fan control off": {
         "requests": ["nas POST {\"action\":\"fan_control\",\"value\":\"off\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "bddd15f5fe28"
+        "text": "c4eec40f2c4e"
       },
       "fan control on": {
         "requests": ["nas POST {\"action\":\"fan_control\",\"value\":\"on\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "b3971d954867"
+        "text": "9b95e4646186"
       }
     },
     "theme": {
@@ -3275,11 +3588,12 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Saved [success]"],
-        "text": "dcec1ea53148"
+        "text": "b3d4095d548d"
       },
       "overview in light": {
         "requests": [
@@ -3295,7 +3609,7 @@
       "theme auto": {
         "requests": ["nas POST {\"action\":\"theme\",\"value\":\"auto\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "2e0a6c073bd9"
+        "text": "954b63408acb"
       },
       "overview in auto": {
         "requests": [
@@ -3311,7 +3625,7 @@
       "theme dark": {
         "requests": ["nas POST {\"action\":\"theme\",\"value\":\"dark\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "b3971d954867"
+        "text": "9b95e4646186"
       },
       "overview in dark": {
         "requests": [
@@ -3321,6 +3635,222 @@
           "nas GET {\"action\":\"hardware\"}",
           "nas GET {\"action\":\"status\"}"
         ],
+        "events": [],
+        "text": "d672e61064ad"
+      }
+    },
+    "unit": {
+      "unit f": {
+        "requests": [
+          "nas POST {\"action\":\"unit\",\"value\":\"f\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "7cc95ab0152e"
+      },
+      "f nav overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "7cc95ab0152e"
+      },
+      "f nav case": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "33210176d15c"
+      },
+      "f nav sensors": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "6563f87d3d86"
+      },
+      "f nav curves": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "8b46c64fb005"
+      },
+      "f nav history": {
+        "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "71b870019249"
+      },
+      "f nav safety": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "77765920053b"
+      },
+      "f nav led:overview": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "e2a343eb1ff7"
+      },
+      "f nav led:drives": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "95c44eaa154b"
+      },
+      "f nav led:schedules": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "40e1c2002362"
+      },
+      "f nav led:system": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "b09699d3cbf0"
+      },
+      "f nav panel": {
+        "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "2d7593f9b6e1"
+      },
+      "f nav settings": {
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "b0f89cab67d0"
+      },
+      "f nav feedback": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "61ce417205d3"
+      },
+      "f nav about": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "ebf8701ad793"
+      },
+      "both units on": {
+        "requests": [
+          "nas POST {\"action\":\"unit_both\",\"value\":\"1\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "834dbc7e98e6"
+      },
+      "f and c nav overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "834dbc7e98e6"
+      },
+      "f and c nav case": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "4f408e954039"
+      },
+      "f and c nav sensors": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "0bd464a65b5e"
+      },
+      "f and c nav curves": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1a34bda54ac0"
+      },
+      "f and c nav history": {
+        "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "fc137c2b7899"
+      },
+      "f and c nav safety": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "4486ad956e60"
+      },
+      "f and c nav led:overview": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "e2a343eb1ff7"
+      },
+      "f and c nav led:drives": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "95c44eaa154b"
+      },
+      "f and c nav led:schedules": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "40e1c2002362"
+      },
+      "f and c nav led:system": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "b09699d3cbf0"
+      },
+      "f and c nav panel": {
+        "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "2d7593f9b6e1"
+      },
+      "f and c nav settings": {
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "a50e5d78f2a9"
+      },
+      "f and c nav feedback": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "61ce417205d3"
+      },
+      "f and c nav about": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "ebf8701ad793"
+      },
+      "unit c": {
+        "requests": [
+          "nas POST {\"action\":\"unit\",\"value\":\"c\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "f688fa33e189"
+      },
+      "c and f overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "f688fa33e189"
+      },
+      "both units off": {
+        "requests": [
+          "nas POST {\"action\":\"unit_both\",\"value\":\"0\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "d672e61064ad"
+      },
+      "c overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
         "text": "d672e61064ad"
       }
@@ -3857,6 +4387,31 @@
         "text": "ce88708dd874"
       }
     },
+    "host-theme-contrast": {
+      "plugin dark, Unraid light": {
+        "requests": [
+          "nas POST {\"action\":\"theme\",\"value\":\"dark\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "754fd2a04e3f"
+      },
+      "plugin light, Unraid dark": {
+        "requests": ["nas POST {\"action\":\"theme\",\"value\":\"light\"}", "nas GET {\"action\":\"status\"}"],
+        "events": ["toast: Saved [success]"],
+        "text": "754fd2a04e3f"
+      }
+    },
     "language": {
       "language de": {
         "requests": [
@@ -3868,6 +4423,7 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
@@ -3930,9 +4486,9 @@
         "text": "a07e323fe8f9"
       },
       "de nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "9dd326299128"
+        "text": "8fd16a06eb1b"
       },
       "de nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -3957,12 +4513,12 @@
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Guardado [success]"],
-        "text": "72d45afb9bcb"
+        "text": "afc0807e5125"
       },
       "es nav overview": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "72d45afb9bcb"
+        "text": "afc0807e5125"
       },
       "es nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -3977,12 +4533,12 @@
       "es nav curves": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "8010db55ca1b"
+        "text": "3b8280beee22"
       },
       "es nav history": {
         "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "92c8323d2d38"
+        "text": "7b99fb588c91"
       },
       "es nav safety": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -4012,12 +4568,12 @@
       "es nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "bdd8b66b05c4"
+        "text": "1ace2f54ef3e"
       },
       "es nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "033903eae35d"
+        "text": "0cf73e8e8725"
       },
       "es nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -4100,9 +4656,9 @@
         "text": "28ae9cf39c95"
       },
       "fr nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "e32b5ad0ed79"
+        "text": "288ccc249c04"
       },
       "fr nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -4185,9 +4741,9 @@
         "text": "d21ba7924edc"
       },
       "it nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "e83e4c0774ad"
+        "text": "157ee24bc4a8"
       },
       "it nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -4270,9 +4826,9 @@
         "text": "ad7f1e48227d"
       },
       "nl nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "29827b16674c"
+        "text": "9362aafd740d"
       },
       "nl nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -4355,9 +4911,9 @@
         "text": "5ea9f52ba80b"
       },
       "zh nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "c211608b1770"
+        "text": "ab4a19915159"
       },
       "zh nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -4394,6 +4950,7 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
@@ -4456,9 +5013,9 @@
         "text": "b69497efff0e"
       },
       "en nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "9df3f1ebcf15"
+        "text": "0db495f6f4ee"
       },
       "en nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -4879,9 +5436,9 @@
         "text": "872a173320f2"
       },
       "settings without led pages": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "ff8e2ac9b223"
+        "text": "3d0bb57685aa"
       },
       "led on": {
         "requests": [
@@ -4896,12 +5453,12 @@
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Saved [success]"],
-        "text": "455e7c4355ac"
+        "text": "1291101f9a42"
       },
       "led pages back": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "0de7dab63c72"
+        "text": "a26c3360ede5"
       }
     },
     "led-system": {
@@ -4991,6 +5548,51 @@
         "text": "54e718a90f93"
       }
     },
+    "mqtt": {
+      "mqtt broker typed": {
+        "requests": [
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": [],
+        "text": "6b7b88cf3659"
+      },
+      "mqtt test connection": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_test\",\"host\":\"broker.lan\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}"
+        ],
+        "events": [],
+        "text": "2b817c7c1951"
+      },
+      "mqtt test with a host that does not resolve": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_test\",\"host\":\"nobroker.invalid\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}"
+        ],
+        "events": [],
+        "text": "33ba735e540b"
+      },
+      "mqtt switched on": {
+        "requests": [],
+        "events": [],
+        "text": "efc5c3476a73"
+      },
+      "mqtt saved": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_set\",\"control\":\"0\",\"control_containers\":\"0\",\"control_updates\":\"0\",\"enabled\":\"1\",\"host\":\"nobroker.invalid\",\"interval\":\"\",\"name\":\"\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved. Changes apply within 2 seconds. [success]"],
+        "text": "cef33f535583"
+      }
+    },
     "pages": {
       "load": {
         "requests": [
@@ -5062,9 +5664,9 @@
         "text": "b69497efff0e"
       },
       "nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "9df3f1ebcf15"
+        "text": "0db495f6f4ee"
       },
       "nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -5194,21 +5796,22 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
         "events": [],
-        "text": "9df3f1ebcf15"
+        "text": "685001b9483f"
       },
       "fan control off": {
         "requests": ["nas POST {\"action\":\"fan_control\",\"value\":\"off\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "f523019c924d"
+        "text": "158fb4f9b173"
       },
       "fan control on": {
         "requests": ["nas POST {\"action\":\"fan_control\",\"value\":\"on\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "9df3f1ebcf15"
+        "text": "685001b9483f"
       }
     },
     "theme": {
@@ -5222,11 +5825,12 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Saved [success]"],
-        "text": "6eedcde63953"
+        "text": "8314b3f7fddc"
       },
       "overview in light": {
         "requests": [
@@ -5242,7 +5846,7 @@
       "theme auto": {
         "requests": ["nas POST {\"action\":\"theme\",\"value\":\"auto\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "a38b550947e6"
+        "text": "994943bf4925"
       },
       "overview in auto": {
         "requests": [
@@ -5258,7 +5862,7 @@
       "theme dark": {
         "requests": ["nas POST {\"action\":\"theme\",\"value\":\"dark\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "9df3f1ebcf15"
+        "text": "685001b9483f"
       },
       "overview in dark": {
         "requests": [
@@ -5268,6 +5872,222 @@
           "nas GET {\"action\":\"hardware\"}",
           "nas GET {\"action\":\"status\"}"
         ],
+        "events": [],
+        "text": "2f52aabe2722"
+      }
+    },
+    "unit": {
+      "unit f": {
+        "requests": [
+          "nas POST {\"action\":\"unit\",\"value\":\"f\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "4dbf773fe5b3"
+      },
+      "f nav overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "4dbf773fe5b3"
+      },
+      "f nav case": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "267c36f30b0f"
+      },
+      "f nav sensors": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "d83192f0cac5"
+      },
+      "f nav curves": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "976784443097"
+      },
+      "f nav history": {
+        "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "b0031b80b66c"
+      },
+      "f nav safety": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "e5b3f7c25251"
+      },
+      "f nav led:overview": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "be4b53ef48a7"
+      },
+      "f nav led:drives": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1d20607fb88a"
+      },
+      "f nav led:schedules": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "b3bf0a3e58ef"
+      },
+      "f nav led:system": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "54e718a90f93"
+      },
+      "f nav panel": {
+        "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "48f02100ff06"
+      },
+      "f nav settings": {
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "d2b89edf58d3"
+      },
+      "f nav feedback": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "fb3050bd55e9"
+      },
+      "f nav about": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "7b0bb9fe5b3d"
+      },
+      "both units on": {
+        "requests": [
+          "nas POST {\"action\":\"unit_both\",\"value\":\"1\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "6a9703989e8a"
+      },
+      "f and c nav overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "6a9703989e8a"
+      },
+      "f and c nav case": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "11b4da7f550e"
+      },
+      "f and c nav sensors": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "ca84c5090e9b"
+      },
+      "f and c nav curves": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "15cc95e1dccc"
+      },
+      "f and c nav history": {
+        "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "65d30e566bd0"
+      },
+      "f and c nav safety": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "ffb39352ced4"
+      },
+      "f and c nav led:overview": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "be4b53ef48a7"
+      },
+      "f and c nav led:drives": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1d20607fb88a"
+      },
+      "f and c nav led:schedules": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "b3bf0a3e58ef"
+      },
+      "f and c nav led:system": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "54e718a90f93"
+      },
+      "f and c nav panel": {
+        "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "48f02100ff06"
+      },
+      "f and c nav settings": {
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "0adff91ff8ea"
+      },
+      "f and c nav feedback": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "fb3050bd55e9"
+      },
+      "f and c nav about": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "7b0bb9fe5b3d"
+      },
+      "unit c": {
+        "requests": [
+          "nas POST {\"action\":\"unit\",\"value\":\"c\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "014116f7a873"
+      },
+      "c and f overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "014116f7a873"
+      },
+      "both units off": {
+        "requests": [
+          "nas POST {\"action\":\"unit_both\",\"value\":\"0\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "2f52aabe2722"
+      },
+      "c overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
         "text": "2f52aabe2722"
       }
@@ -5813,6 +6633,32 @@
         "text": "34fdf947bee0"
       }
     },
+    "host-theme-contrast": {
+      "plugin dark, Unraid light": {
+        "requests": [
+          "nas POST {\"action\":\"theme\",\"value\":\"dark\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_backlight\"}",
+          "nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "32089b01bde2"
+      },
+      "plugin light, Unraid dark": {
+        "requests": ["nas POST {\"action\":\"theme\",\"value\":\"light\"}", "nas GET {\"action\":\"status\"}"],
+        "events": ["toast: Saved [success]"],
+        "text": "32089b01bde2"
+      }
+    },
     "language": {
       "language de": {
         "requests": [
@@ -5825,6 +6671,7 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
@@ -5887,9 +6734,9 @@
         "text": "4dc1d7d4e915"
       },
       "de nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "f189ce0ce711"
+        "text": "6f652406eda1"
       },
       "de nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -5915,12 +6762,12 @@
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Guardado [success]"],
-        "text": "4e0831269be4"
+        "text": "d18085e1493b"
       },
       "es nav overview": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "4e0831269be4"
+        "text": "d18085e1493b"
       },
       "es nav case": {
         "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
@@ -5935,12 +6782,12 @@
       "es nav curves": {
         "requests": ["nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "b3a1e76188ad"
+        "text": "6206630affc6"
       },
       "es nav history": {
         "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "232010bc5076"
+        "text": "d48ee04fa8e6"
       },
       "es nav safety": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -5970,12 +6817,12 @@
       "es nav panel": {
         "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "c2f9663e9370"
+        "text": "34145c18ba48"
       },
       "es nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "89429a496e46"
+        "text": "8579a0ede0f9"
       },
       "es nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -6059,9 +6906,9 @@
         "text": "7ba9eff8adff"
       },
       "fr nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "6ca9bf386020"
+        "text": "847efc8c2234"
       },
       "fr nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -6145,9 +6992,9 @@
         "text": "fa7c7c1ab838"
       },
       "it nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "0e520d175af9"
+        "text": "8fccdc717348"
       },
       "it nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -6231,9 +7078,9 @@
         "text": "02e0d3efdff7"
       },
       "nl nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "535a5ef83a1d"
+        "text": "a51ffe577eb1"
       },
       "nl nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -6317,9 +7164,9 @@
         "text": "53b5e21df2d1"
       },
       "zh nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "e1777c8e80ad"
+        "text": "c4e691e2bbef"
       },
       "zh nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -6358,6 +7205,7 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
@@ -6420,9 +7268,9 @@
         "text": "9cb9c800c28c"
       },
       "en nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "bac6d319188c"
+        "text": "532486bcc665"
       },
       "en nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -6847,9 +7695,9 @@
         "text": "0e2637be6eb3"
       },
       "settings without led pages": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "b4593346b260"
+        "text": "36e51657db29"
       },
       "led on": {
         "requests": [
@@ -6865,7 +7713,7 @@
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Saved [success]"],
-        "text": "fff263b67fc8"
+        "text": "93ae97de7a0c"
       },
       "led pages back": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -6961,6 +7809,52 @@
         "text": "a86df666eb94"
       }
     },
+    "mqtt": {
+      "mqtt broker typed": {
+        "requests": [
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_backlight\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": [],
+        "text": "47261c0a3953"
+      },
+      "mqtt test connection": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_test\",\"host\":\"broker.lan\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}"
+        ],
+        "events": [],
+        "text": "b149b1316298"
+      },
+      "mqtt test with a host that does not resolve": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_test\",\"host\":\"nobroker.invalid\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}"
+        ],
+        "events": [],
+        "text": "e242e9d63734"
+      },
+      "mqtt switched on": {
+        "requests": [],
+        "events": [],
+        "text": "3e2a6839c22c"
+      },
+      "mqtt saved": {
+        "requests": [
+          "nas POST {\"action\":\"mqtt_set\",\"control\":\"0\",\"control_containers\":\"0\",\"control_updates\":\"0\",\"enabled\":\"1\",\"host\":\"nobroker.invalid\",\"interval\":\"\",\"name\":\"\",\"pass\":\"\",\"pass_clear\":\"0\",\"port\":\"\",\"tls\":\"0\",\"user\":\"\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved. Changes apply within 2 seconds. [success]"],
+        "text": "b09f981ad433"
+      }
+    },
     "pages": {
       "load": {
         "requests": [
@@ -7033,9 +7927,9 @@
         "text": "9cb9c800c28c"
       },
       "nav settings": {
-        "requests": ["nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
-        "text": "bac6d319188c"
+        "text": "532486bcc665"
       },
       "nav feedback": {
         "requests": ["nas GET {\"action\":\"status\"}"],
@@ -7168,31 +8062,32 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
         "events": [],
-        "text": "bac6d319188c"
+        "text": "3783980119ab"
       },
       "backlight 40 %": {
         "requests": ["nas POST {\"action\":\"fan_backlight\",\"pct\":\"40\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "e10e7e0bb912"
+        "text": "b660b77a0334"
       },
       "backlight 100 %": {
         "requests": ["nas POST {\"action\":\"fan_backlight\",\"pct\":\"100\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "031a66afd60a"
+        "text": "5adf00767f47"
       },
       "fan control off": {
         "requests": ["nas POST {\"action\":\"fan_control\",\"value\":\"off\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "9913bec9a48e"
+        "text": "dc71ed596fdd"
       },
       "fan control on": {
         "requests": ["nas POST {\"action\":\"fan_control\",\"value\":\"on\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "031a66afd60a"
+        "text": "5adf00767f47"
       }
     },
     "theme": {
@@ -7207,11 +8102,12 @@
           "nas GET {\"action\":\"fan_inputs\"}",
           "nas GET {\"action\":\"fan_profile_sources\"}",
           "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
           "nas GET {\"action\":\"power_ac_get\"}",
           "nas GET {\"action\":\"status\"}"
         ],
         "events": ["toast: Saved [success]"],
-        "text": "1a2d9ffcf17e"
+        "text": "12f3eedb71c9"
       },
       "overview in light": {
         "requests": [
@@ -7227,7 +8123,7 @@
       "theme auto": {
         "requests": ["nas POST {\"action\":\"theme\",\"value\":\"auto\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "eee6a7950391"
+        "text": "95abbb97f0ab"
       },
       "overview in auto": {
         "requests": [
@@ -7243,7 +8139,7 @@
       "theme dark": {
         "requests": ["nas POST {\"action\":\"theme\",\"value\":\"dark\"}", "nas GET {\"action\":\"status\"}"],
         "events": ["toast: Saved [success]"],
-        "text": "bac6d319188c"
+        "text": "3783980119ab"
       },
       "overview in dark": {
         "requests": [
@@ -7253,6 +8149,226 @@
           "nas GET {\"action\":\"hardware\"}",
           "nas GET {\"action\":\"status\"}"
         ],
+        "events": [],
+        "text": "11bdedd0fb0c"
+      }
+    },
+    "unit": {
+      "unit f": {
+        "requests": [
+          "nas POST {\"action\":\"unit\",\"value\":\"f\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_backlight\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "675d72fbb50f"
+      },
+      "f nav overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "675d72fbb50f"
+      },
+      "f nav case": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "c71044a08230"
+      },
+      "f nav sensors": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "26e2f6ceb189"
+      },
+      "f nav curves": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "7476b1706cb2"
+      },
+      "f nav history": {
+        "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "e885179e0ade"
+      },
+      "f nav safety": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "81d4dd906c24"
+      },
+      "f nav led:overview": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1a11c6699f3d"
+      },
+      "f nav led:drives": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1892361c2aa4"
+      },
+      "f nav led:schedules": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "80444439143e"
+      },
+      "f nav led:system": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "a86df666eb94"
+      },
+      "f nav panel": {
+        "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "02a7ae20b3a1"
+      },
+      "f nav settings": {
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "ec0b25f06741"
+      },
+      "f nav feedback": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "280cc9edc1a7"
+      },
+      "f nav about": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "38e0eda9be91"
+      },
+      "both units on": {
+        "requests": [
+          "nas POST {\"action\":\"unit_both\",\"value\":\"1\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_backlight\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "1671c214e3a7"
+      },
+      "f and c nav overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1671c214e3a7"
+      },
+      "f and c nav case": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "c75041d07ae4"
+      },
+      "f and c nav sensors": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "3b6daacf8333"
+      },
+      "f and c nav curves": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "f32fe5b37c44"
+      },
+      "f and c nav history": {
+        "requests": ["nas GET {\"action\":\"fan_history\",\"range\":\"1h\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "6be00e82e907"
+      },
+      "f and c nav safety": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "b17cc56e9822"
+      },
+      "f and c nav led:overview": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1a11c6699f3d"
+      },
+      "f and c nav led:drives": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "1892361c2aa4"
+      },
+      "f and c nav led:schedules": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "80444439143e"
+      },
+      "f and c nav led:system": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "a86df666eb94"
+      },
+      "f and c nav panel": {
+        "requests": ["nas GET {\"action\":\"panel_buttons\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "02a7ae20b3a1"
+      },
+      "f and c nav settings": {
+        "requests": ["nas GET {\"action\":\"mqtt_get\"}", "nas GET {\"action\":\"power_ac_get\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "4f9fb6bc115c"
+      },
+      "f and c nav feedback": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "280cc9edc1a7"
+      },
+      "f and c nav about": {
+        "requests": ["nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "38e0eda9be91"
+      },
+      "unit c": {
+        "requests": [
+          "nas POST {\"action\":\"unit\",\"value\":\"c\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_backlight\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "610ee62d2001"
+      },
+      "c and f overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
+        "events": [],
+        "text": "610ee62d2001"
+      },
+      "both units off": {
+        "requests": [
+          "nas POST {\"action\":\"unit_both\",\"value\":\"0\"}",
+          "led GET {\"action\":\"all\"}",
+          "led GET {\"action\":\"bays\"}",
+          "led GET {\"action\":\"schedule\"}",
+          "led GET {\"action\":\"status\"}",
+          "nas GET {\"action\":\"fan_backlight\"}",
+          "nas GET {\"action\":\"fan_inputs\"}",
+          "nas GET {\"action\":\"fan_profile_sources\"}",
+          "nas GET {\"action\":\"hardware\"}",
+          "nas GET {\"action\":\"mqtt_get\"}",
+          "nas GET {\"action\":\"power_ac_get\"}",
+          "nas GET {\"action\":\"status\"}"
+        ],
+        "events": ["toast: Saved [success]"],
+        "text": "11bdedd0fb0c"
+      },
+      "c overview": {
+        "requests": ["nas GET {\"action\":\"hardware\"}", "nas GET {\"action\":\"status\"}"],
         "events": [],
         "text": "11bdedd0fb0c"
       }

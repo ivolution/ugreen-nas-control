@@ -2,6 +2,79 @@
 
 User-visible changes per release, newest first. Written by `bun plugin/tools/changes.ts release` from the files in .changes/; the plugin's change list is generated from this file.
 
+## 5.9.1
+
+- Fans: an emergency no longer logs "fan inputs readable again" and then "unreadable" again (with an Unraid notification) for an input that stayed unreadable; thanks to [Bollex43](https://github.com/Bollex43) (#364).
+- Fans: confirming the fan probe (or the DXP2800 GT fans) starts the fan daemon at once, so the chosen mode applies without switching to BIOS and back; forgetting the map hands the fans back (thanks to [DawidZwd](https://github.com/DawidZwd), #391).
+- Watchdog: status and diag show the raw IT8613E watchdog registers, so reports like the DXP2800 reset with the BIOS watchdog on (thanks to [PauloJSPereira](https://github.com/PauloJSPereira)) can be analysed.
+
+## 5.9.0
+
+- Front panel: the DXP2800 GT no longer shows a reset button, it has none; thanks to [nlvw](https://github.com/nlvw) for reporting it.
+- DXP8800 Ultra: the case view draws the power inlet upright, RAM 1 beside the M.2 slots and the connector of M.2-1 on the right, after the photo and manual pages from [pullingj](https://github.com/pullingj).
+- Fans: no "Fan input unreadable" notification or log warning while all disks of a disk input are spun down; an awake disk without a reading or a missing disk still warns. Thanks to [Bollex43](https://github.com/Bollex43) for the report (#388).
+- LED overview: the preview draws the front of your model, the same as the Overview, instead of a generic case. Thanks to [nlvw](https://github.com/nlvw) for the report.
+- DXP2800 GT: Identify, colour, blink and brightness are confirmed on all 4 LEDs with `cs201x_leds="1"` in leds.cfg. Thanks to [nlvw](https://github.com/nlvw) for testing (#366).
+- DXP4800 Plus: the internal M2-KEYM2 slot (root port 00:1c.4) is named as the system slot, so the boot SSD no longer counts as one M.2 SSD too many in the report; thanks to [zeusmaggy-web](https://github.com/zeusmaggy-web) for identifying the slot and [Atsukio](https://github.com/Atsukio) for the second report.
+- DXP4800 Pro: the M.2 slots are mapped by root port like the Plus (00:06.2 M.2-1, 00:06.0 M.2-2, 00:1c.4 the internal system slot), so the case view no longer shows the boot SSD in a user slot; thanks to [DawidZwd](https://github.com/DawidZwd) for the report with the diagnostic.
+- DXP6800 Plus: LEDs, fan control, case view, sensors, the reset button and the beeper are confirmed on plugin 5.8.0; the held power button is not. Thanks to [LiboGuo](https://github.com/LiboGuo) for the first DXP6800 Plus report: a full diag, a fan probe run, the LED, fan, case view and sensor confirmation and the front-panel button and beeper tests (#386).
+- DXP8800 Ultra: the two M.2 slots are named by their root ports (00:06.0 is M.2-1, 00:1c.0 is M.2-2) instead of a plain "M.2"; thanks to [pullingj](https://github.com/pullingj) for the diag and the manual pages.
+- Power on after AC loss: confirmed on a DXP6800 Pro after a pulled plug on 5.8.0, the saved choice survived ([manilx](https://github.com/manilx)).
+- Release notes @-mention every contributor and credited reporter, so GitHub shows their avatars.
+
+## 5.8.0
+
+- Temperatures can be shown in °F: a Temperature unit setting on the Settings page changes the display, and a switch adds the other unit in brackets; fan curves, limits and MQTT stay in °C. Thanks to [jmsaham](https://github.com/jmsaham) for the request (#338).
+- Use the actual default-route interface for gateway neighbour checks, including Unraid's shim-br0; keep the physical uplink for network LED speed/activity. Beep conflict errors no longer claim root is needed. First-time LED enabling initializes status mode and a steady white power LED only when settings are absent or empty, preserving existing and imported settings. Reported by [deiviest](https://github.com/deiviest) (#332, #333, #334).
+- LED commands poll for a delayed controller acknowledgement before resending, while still reporting commands that exhaust their retries. Addresses a timing weakness investigated after [halloleo](https://github.com/halloleo)'s DXP8800 Ultra report ([#340](https://github.com/ugreen-nas-control/ugreen-nas-control/issues/340)); confirmation on that hardware is still needed.
+- DXP4800 Plus case view: each RAM label now sits next to its own socket and the hint calls DIMM1 the front socket, so DIMM1 and DIMM2 are no longer mixed up. Reported by [ivolution](https://github.com/ivolution), who also proposed the clearer socket labels (#297).
+- Power on after AC loss: IT8613E models (DXP2800, DXP4800, DXP4800 Plus/Pro, DXP6800 Pro, DXP8800 Plus) write the saved choice back at every boot, because the BIOS set its own default again at each start. Reported by [manilx](https://github.com/manilx).
+- Fans: on the DXP4800 Plus/Pro and the other probed IT8613E models, the minimum speed, the targets shown and "Measure fans" now use the 25 % floor the fan chip already enforces. Reported by [bram-van](https://github.com/bram-van).
+- DXP2800 GT: the CS201x LEDs are confirmed working with `cs201x_leds="1"` in leds.cfg, and diag no longer lists that key as unknown. Thanks to [nlvw](https://github.com/nlvw) for testing and reporting (#366).
+- DXP8800 Ultra: record LED colour and Identify bay-order confirmation, with intermittent controller errors still open; skip fan startup on models without fan control. Thanks to [halloleo](https://github.com/halloleo) for testing and reporting [#293](https://github.com/ugreen-nas-control/ugreen-nas-control/issues/293).
+- Document concise support replies, explicit credit for code and non-code contributions, release follow-ups, fan safety-floor diagnosis and hardware test evidence.
+- Release cleanup also posts the publication link and removes the waiting label when GitHub already closed an issue from a release merge's closing keyword.
+- Release notes preserve the changelog's reporter and testing acknowledgements and list commit authors and co-authors, including contributors whose work was incorporated through another person's PR.
+
+## 5.7.0
+
+- MQTT: a card on the Settings page sets the broker, login, topic name and interval and what a display may control, shows whether the publisher is connected and tests a connection.
+- Case view: after a reboot the Inside view showed the RAM slots as empty (and no maximum LAN speed) until something else had read the memory; the plugin page started its tools without a search path, so dmidecode and ethtool were not found.
+- Fans: a single hot CPU reading no longer triggers the CPU emergency (all fans at 100 %); the curve and the emergency use the median of the last three readings (6 s), only a reading 10 °C over the limit counts at once. Refs [#306](https://github.com/ugreen-nas-control/ugreen-nas-control/issues/306). Reported and measured by [snipah](https://github.com/snipah).
+- Diag and the boot start ask the LED controller up to three times before they call the probe failed, and diag shows the tool's real reason instead of "failed: -" (DXP8800 Ultra report). The LED page no longer greys out its controls after one missed answer. Thanks to [halloleo](https://github.com/halloleo).
+- Diagnostics: the drive serial in the `smart_ack_` keys of the LED settings is hidden, and a host name that equals the model (DXP6800) no longer wipes the model name from the report (#302, #306). Reported by [manilx](https://github.com/manilx) and [snipah](https://github.com/snipah).
+- Case: the DXP2800 GT now reports its two drive bays and treats its NVMe drives as M.2 drives so they appear in the inside view. Bay order and M.2 numbering remain unconfirmed. Refs #95.
+- DXP4800: the Inside view now shows what the box has, two M.2 slots at the left and a single RAM slot, instead of the layout of the Plus. Thanks to [rogvalinger-ops](https://github.com/rogvalinger-ops).
+- Case view: draw the DXP4800 Plus with overlapping RAM sockets at the right and M.2-1 / M.2-3 at the left, following the photos from [ivolution](https://github.com/ivolution) (#297). SSDs follow the confirmed PCI root ports, so they stay in the correct slots after a reboot. RAM numbering remains unconfirmed.
+- Case view: place a detected DXP4800 Plus 2.5G interface on its physical socket even when the 10G interface is missing. Thanks to [bram-van](https://github.com/bram-van) (#323). Clarify the confirmed physical DIMM1/DIMM2 labels versus the unconfirmed software-to-socket mapping from [ivolution](https://github.com/ivolution) (#297). LEDs: check brightness, colour and timing when reconciling activity blinks, so an incorrect blink no longer bypasses correction. Investigated after [Killerkomando](https://github.com/Killerkomando)'s iDX6011 Pro night-mode report (#324); the cause of brightness changing on the hardware still needs confirmation.
+- Times, including the fan history axis, follow the browser's time zone instead of Europe/Berlin ([#305](https://github.com/ugreen-nas-control/ugreen-nas-control/issues/305)). Reported by [manilx](https://github.com/manilx) (#305).
+- EC reads and beeper transactions share ug-fand's /run/ug-ec.lock, and ug-fand is recognized as a competing fan controller while LED control remains available. Install and update honor fan control being off before probing. Reported by [deiviest](https://github.com/deiviest) (#318); hardware confirmation of coexistence is still needed.
+- LEDs: preserve brightness when blinking starts on the DXP4800 GT, and restore Identify mode, colour and brightness before handing the bay back to the status daemon. A failed restoration keeps its saved state for retry.
+- LED discovery checks native I801 and DesignWare adapters for a valid MCU response, preferring the HT32 ACPI adapter, before considering the existing memory fallbacks. An empty first adapter no longer hides a working one, and an Intel DesignWare adapter keeps its model's write protocol. Address scans and --force still work, and LPSS boards keep the fast check of an empty I801 adapter.
+- LEDs: drives outside the array and pools now follow Unraid's standby state, including dim, off and pulse, without querying the drive. Suggested by NotRetarded on the Unraid forum; refs discussion #146.
+- MQTT: the IP address of a port is found when the port belongs to a bond that belongs to a bridge (eth0, bond0, br0, the usual Unraid layout); before, only the first step up was tried and `ip` stayed empty.
+- Fans: history keeps the measured CPU temperatures while the fan curve and emergency check use the spike filter. Refs #306.
+- The non-Pro DX4600 has its own Celeron N5105 model entry instead of inheriting the DX4600 Pro's specifications. Upstream CLI LED control was confirmed on DSM by [sbbbsbbb](https://github.com/sbbbsbbb); this plugin and the physical bay order remain unconfirmed. Other DX4600 variants stay recognized with unknown specifications; the plain model and those variants show front and rear only until their inside layout is established.
+- DXP4800: LEDs, fan control (header 3 drives the case fan, no cpu fan output), case view and sensors confirmed by a user; the model has two 2.5G LAN ports, and the rear view now shows two 2.5G ports. Thanks to [rogvalinger-ops](https://github.com/rogvalinger-ops).
+- DXP4800 Plus: the reset button is seen by the front panel test, the power button is not (it still starts the box); the power button is a standard ACPI button that Unraid handles under Settings > Power Options. Thanks to [ivolution](https://github.com/ivolution).
+- Models: record [manilx](https://github.com/manilx)'s DXP6800 Pro community confirmation of LEDs, fans, case view and sensors on 5.6.0 from #302. The front-panel report is noted, but held power-button detection and the watchdog remain unconfirmed.
+- DXP8800 Plus: the reset button is seen by the front panel test, the power button only as one short pulse after holding it for about 10 s, so the shutdown on a held power button is not offered on this model; the power button is a standard ACPI button that Unraid handles under Settings > Power Options. Thanks to [Chiconydu69](https://github.com/Chiconydu69).
+- LED control on the plain iDX6011 is confirmed with 5.6.0 by [deiviest](https://github.com/deiviest): Identify, power colour and brightness, and status mode with sleeping drives staying asleep. Activity and the full physical bay map remain untested; the Pro and iDX6012 remain unconfirmed. EC coexistence with ug-fand is tracked separately (#318).
+- Credits: add recent issue reporters, expand hardware-testing and photo/map acknowledgements, and credit the iDX protocol and cooperative EC-lock research. Correct the DXP6800 Pro 5.6.0 report attribution to [manilx](https://github.com/manilx); that report is community confirmation, not a maintainer test.
+- Release workflow: comment and close resolved issues after stable publication, keeping issues with unanswered questions, partial fixes, hardware tests or holds open.
+
+## 5.6.0
+
+- Front panel: optional clean shutdown when the power button is held for 1 to 3 seconds (off by default, only on models where users confirmed the buttons), idea from [Chiconydu69](https://github.com/Chiconydu69).
+- Sensors: the ACPI thermal zone, a fixed BIOS value of about 28 °C on UGREEN boards, is no longer shown as the mainboard temperature; the Sensors page lists it as "ACPI zone, not a measurement" and diag marks it unreliable. Diag also points to the Feedback page for "Confirm my device" and no longer lists the SPI flash controller as an I2C controller without driver. Reported by [ivolution](https://github.com/ivolution).
+- Diagnosis on the DXP480T Plus: no false LED controller mismatch (diag now checks the power LED chip), no LED or fan chip hints for hardware the model does not have, "power LED only" instead of an LED count, and an unknown M.2 slot order is no longer reported as a mismatch. Thanks to [datarepos76](https://github.com/datarepos76) for the report.
+- Spanish: clearer wording on the fan history, fan input, front panel, power, schedule and tools pages. Thanks to [ivolution](https://github.com/ivolution).
+- Fans: the "Show as table" view under History is readable again when the plugin colour scheme and the Unraid theme differ (thanks to [ivolution](https://github.com/ivolution)).
+- Network LED: the gateway check looks up the router in the system's address table instead of pinging it, so a router that ignores pings no longer turns the LED red. Thanks to [Chiconydu69](https://github.com/Chiconydu69).
+- About and Front panel: a capability users confirmed only in part now shows as "Partly confirmed" instead of "Confirmed by users".
+- DXP4800 Plus: LEDs, fan control and case view confirmed, and the front-panel beeper works; the buttons are still open. Thanks to [ivolution](https://github.com/ivolution).
+- DXP480T Plus: sensors confirmed, case view and front panel partly confirmed on 5.5.0; the LEDs are still open. Thanks to [datarepos76](https://github.com/datarepos76).
+
 ## 5.5.0
 
 - DXP2800 SUB2 boards: LED control through the Intel I2C controller is on by default, no `lpss_leds="1"` needed; the LEDs also came back by themselves after a cold reboot. `lpss_leds="0"` in `leds.cfg` turns it off. Thanks to [DanielRuppen](https://github.com/DanielRuppen).

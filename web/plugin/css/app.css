@@ -2719,6 +2719,7 @@
 .unc-rear8800 .r-lan svg { width: 6cqi; }
 .unc-rear8800 .r-reset svg { width: 1.6cqi; }
 .unc-rear8800 .r-ac svg { width: 8cqi; }
+.unc-rear8800 .r-ac-up svg { width: 4.9cqi; }
 .unc-rear8800 .r-psufan svg { width: 10.5cqi; }
 .unc-rear8800 .r-kens svg { width: 1.7cqi; }
 
@@ -3049,7 +3050,7 @@
 .unc-about-help { margin: 14px 0 0; font-size: 13px; }
 .unc-channel { display: grid; gap: 10px; margin-top: 14px; }
 .unc-channel p { margin: 0; font-size: 13px; }
-.unc-channel-code { display: block; padding: 8px 10px; border: 1px solid var(--unc-border); border-radius: 8px; background: var(--unc-card-2); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; user-select: all; }
+.unc-channel-code { display: block; padding: 8px 10px; border: 1px solid var(--unc-border); border-radius: 8px; background: var(--unc-card-2); color: var(--unc-text); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; user-select: all; }
 .unc-confirm-comment { display: grid; gap: 4px; font-size: 12px; color: var(--unc-muted); }
 .unc-confirm-comment textarea { width: 100%; resize: vertical; padding: 8px 10px; border: 1px solid var(--unc-border); border-radius: 8px; background: var(--unc-card-2); color: var(--unc-text); font: inherit; }
 

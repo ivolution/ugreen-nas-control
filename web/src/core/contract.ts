@@ -21,6 +21,7 @@ import type {
     FanProbeStatusResponse,
     FanProbeTachsResponse,
     PanelBeepResponse,
+    PanelPowerResponse,
     PanelButtonsResponse,
     PowerAcMode,
     PowerAcResponse,
@@ -28,6 +29,7 @@ import type {
 } from './contract-fan-probe';
 import type { FanScheduleResponse } from './contract-fan-schedule';
 import type { FanHistoryResponse } from './contract-fan-history';
+import type { MqttResponse, MqttSet, MqttTest, MqttTestResponse } from './contract-mqtt';
 
 export type ApiFailure = { ok: false; error: string };
 export type ApiOk = { ok: true };
@@ -49,6 +51,10 @@ export interface Settings {
     ignore_drives: string[];
     ui_lang: string;
     ui_theme: string;
+    /** The unit temperatures are shown in; the page converts, everything stored and sent is °C. Absent counts as `c`. */
+    ui_unit?: 'c' | 'f';
+    /** The other unit is shown beside it, in brackets. Absent counts as off. */
+    ui_unit_both?: boolean;
     /** The effective v2 fan configuration (backend/internal/fan/config_v2.go View); absent until the status reports it. */
     fan_config?: FanConfigV2;
 }
@@ -182,6 +188,8 @@ export interface Sensors {
     board: number | null;
     /** Inputs that report no real temperature (an unwired sensor); left out of the values above. */
     not_connected?: { source: string; name: string; raw: number }[];
+    /** The ACPI thermal zone (acpitz): a fixed BIOS value on UGREEN boards, no measurement. */
+    acpi_zone?: number | null;
 }
 
 export type FanRole = 'cpu' | 'case' | '';
@@ -393,7 +401,9 @@ export interface NasGet {
     fan_backlight: FanBacklightResponse;
     cs201x_read: Cs201xReadResponse;
     panel_buttons: PanelButtonsResponse;
+    panel_power: PanelPowerResponse;
     power_ac_get: PowerAcResponse;
+    mqtt_get: MqttResponse;
 }
 
 type Flag = '0' | '1';
@@ -406,6 +416,8 @@ export interface NasPost {
     safety: { cpu_crit: string; disk_crit: string; nvme_offset: string; stall_notify: Flag; ignore_drives: string };
     lang: { value: string };
     theme: { value: string };
+    unit: { value: 'c' | 'f' };
+    unit_both: { value: '0' | '1' };
     fan_control: { value: 'on' | 'off' };
     led_import: Record<string, never>;
     led: { value: 'on' | 'off' };
@@ -425,7 +437,10 @@ export interface NasPost {
     cs201x_confirm: { fans?: string };
     cs201x_forget: Record<string, never>;
     panel_beep: { ms?: number };
+    panel_power: { enabled: Flag; hold?: string };
     power_ac_set: { mode: PowerAcMode };
+    mqtt_set: MqttSet;
+    mqtt_test: MqttTest;
 }
 
 /** Answers of POSTs that carry more than {ok: true}. */
@@ -438,7 +453,10 @@ export interface NasPostReply {
     fan_backlight: FanBacklightSetResponse;
     cs201x_confirm: Cs201xConfirmResponse;
     panel_beep: PanelBeepResponse;
+    panel_power: PanelPowerResponse;
     power_ac_set: PowerAcResponse;
+    mqtt_set: MqttResponse;
+    mqtt_test: MqttTestResponse;
 }
 
 /* ---------- LED: web/plugin/led/api.php ---------- */

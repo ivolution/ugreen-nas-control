@@ -184,13 +184,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -259,13 +261,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -317,10 +321,12 @@
         "case_follows_cpu": false,
         "ignore_drives": [],
         "ui_lang": "auto",
-        "ui_theme": "dark"
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"Caf\\u00e9 \\u2615 a/b\",\"temps\":{\"cpu\":41.5,\"case\":33},\"empty_list\":[],\"empty_map\":[],\"big\":10000000000,\"conflicts\":[],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\"}}",
+    "raw": "{\"ok\":true,\"model\":\"Caf\\u00e9 \\u2615 a/b\",\"temps\":{\"cpu\":41.5,\"case\":33},\"empty_list\":[],\"empty_map\":[],\"big\":10000000000,\"conflicts\":[],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false}}",
     "calls": [
       {
         "tool": "fan",
@@ -389,13 +395,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"4.3-next.000005\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"4.3-next.000005\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -464,13 +472,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"dev\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"dev\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -539,13 +549,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"dev\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"dev\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -614,13 +626,15 @@
         "ignore_drives": ["sda", "sdb"],
         "ui_lang": "fr",
         "ui_theme": "light",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"custom\",\"cpu_curve\":\"40:30,60:50\",\"case_curve\":\"40:20,70:60\",\"min_pct\":30,\"cpu_crit\":95,\"disk_crit\":60,\"nvme_offset\":10,\"stall_notify\":false,\"fan_control\":true,\"case_follows_cpu\":true,\"ignore_drives\":[\"sda\",\"sdb\"],\"ui_lang\":\"fr\",\"ui_theme\":\"light\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"custom\",\"cpu_curve\":\"40:30,60:50\",\"case_curve\":\"40:20,70:60\",\"min_pct\":30,\"cpu_crit\":95,\"disk_crit\":60,\"nvme_offset\":10,\"stall_notify\":false,\"fan_control\":true,\"case_follows_cpu\":true,\"ignore_drives\":[\"sda\",\"sdb\"],\"ui_lang\":\"fr\",\"ui_theme\":\"light\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -689,13 +703,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"quiet\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"quiet\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -764,13 +780,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -839,13 +857,15 @@
         "ignore_drives": ["sda", "sdb"],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":false,\"case_follows_cpu\":false,\"ignore_drives\":[\"sda\",\"sdb\"],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":false,\"case_follows_cpu\":false,\"ignore_drives\":[\"sda\",\"sdb\"],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -914,13 +934,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":0,\"cpu_crit\":99,\"disk_crit\":0,\"nvme_offset\":-5,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":0,\"cpu_crit\":99,\"disk_crit\":0,\"nvme_offset\":-5,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -989,13 +1011,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":false,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":false,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -1064,13 +1088,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":false,\"blocker\":\"model\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":false,\"blocker\":\"model\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -1139,13 +1165,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":false,\"blocker\":\"model\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":false,\"blocker\":\"model\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -1214,13 +1242,15 @@
         "ignore_drives": [],
         "ui_lang": "auto",
         "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
         "fan_config": {
           "mode": "standard",
           "version": 2
         }
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":false,\"blocker\":\"model\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":false,\"blocker\":\"model\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
     "calls": [
       {
         "tool": "fan",
@@ -1270,10 +1300,12 @@
         "case_follows_cpu": false,
         "ignore_drives": [],
         "ui_lang": "auto",
-        "ui_theme": "dark"
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false
       }
     },
-    "raw": "{\"ok\":true,\"conflicts\":[{\"id\":\"unraid-led\",\"severity\":\"block\",\"controls\":[\"led\",\"fan\"]}],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":true,\"blocker\":\"rival\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\"}}",
+    "raw": "{\"ok\":true,\"conflicts\":[{\"id\":\"unraid-led\",\"severity\":\"block\",\"controls\":[\"led\",\"fan\"]}],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":true,\"blocker\":\"rival\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false}}",
     "calls": [
       {
         "tool": "fan",
@@ -1323,10 +1355,12 @@
         "case_follows_cpu": false,
         "ignore_drives": [],
         "ui_lang": "auto",
-        "ui_theme": "dark"
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false
       }
     },
-    "raw": "{\"ok\":true,\"conflicts\":[{\"id\":\"unraid-led\",\"severity\":\"block\",\"controls\":[\"led\"]}],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\"}}",
+    "raw": "{\"ok\":true,\"conflicts\":[{\"id\":\"unraid-led\",\"severity\":\"block\",\"controls\":[\"led\"]}],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false}}",
     "calls": [
       {
         "tool": "fan",
@@ -1376,10 +1410,12 @@
         "case_follows_cpu": false,
         "ignore_drives": [],
         "ui_lang": "auto",
-        "ui_theme": "dark"
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false
       }
     },
-    "raw": "{\"ok\":true,\"conflicts\":[{\"id\":\"x\",\"severity\":\"block\",\"controls\":[\"led\"]}],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":false,\"blocker\":\"model\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\"}}",
+    "raw": "{\"ok\":true,\"conflicts\":[{\"id\":\"x\",\"severity\":\"block\",\"controls\":[\"led\"]}],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":false,\"blocker\":\"model\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false}}",
     "calls": [
       {
         "tool": "fan",
@@ -1437,10 +1473,12 @@
         "case_follows_cpu": false,
         "ignore_drives": [],
         "ui_lang": "auto",
-        "ui_theme": "dark"
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false
       }
     },
-    "raw": "{\"ok\":true,\"conflicts\":[{\"id\":\"a\",\"severity\":\"block\",\"controls\":[\"fan\"]},{\"id\":\"b\",\"severity\":\"warn\",\"controls\":[\"led\"]},{\"id\":\"c\"}],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\"}}",
+    "raw": "{\"ok\":true,\"conflicts\":[{\"id\":\"a\",\"severity\":\"block\",\"controls\":[\"fan\"]},{\"id\":\"b\",\"severity\":\"warn\",\"controls\":[\"led\"]},{\"id\":\"c\"}],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":false,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false}}",
     "calls": [
       {
         "tool": "fan",
@@ -1484,10 +1522,12 @@
         "case_follows_cpu": false,
         "ignore_drives": [],
         "ui_lang": "auto",
-        "ui_theme": "dark"
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false
       }
     },
-    "raw": "{\"ok\":true,\"conflicts\":[],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\"}}",
+    "raw": "{\"ok\":true,\"conflicts\":[],\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false}}",
     "calls": [
       {
         "tool": "fan",
@@ -1532,10 +1572,12 @@
         "case_follows_cpu": false,
         "ignore_drives": [],
         "ui_lang": "auto",
-        "ui_theme": "dark"
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false
       }
     },
-    "raw": "{\"ok\":true,\"model\":\"x\",\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"conflicts\":[],\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\"}}",
+    "raw": "{\"ok\":true,\"model\":\"x\",\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"conflicts\":[],\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false}}",
     "calls": [
       {
         "tool": "fan",
@@ -1646,10 +1688,12 @@
         "case_follows_cpu": false,
         "ignore_drives": [],
         "ui_lang": "auto",
-        "ui_theme": "dark"
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false
       }
     },
-    "raw": "{\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"conflicts\":[],\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\"}}",
+    "raw": "{\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"conflicts\":[],\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false}}",
     "calls": [
       {
         "tool": "fan",
@@ -2608,6 +2652,10 @@
       {
         "tool": "fan",
         "args": ["cs201x", "confirm"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
       }
     ]
   },
@@ -2629,6 +2677,10 @@
       {
         "tool": "fan",
         "args": ["cs201x", "confirm", "fan3"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
       }
     ]
   },
@@ -2650,6 +2702,10 @@
       {
         "tool": "fan",
         "args": ["cs201x", "confirm", "fan1", "fan3"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
       }
     ]
   },
@@ -2671,6 +2727,10 @@
       {
         "tool": "fan",
         "args": ["cs201x", "confirm"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
       }
     ]
   },
@@ -2739,6 +2799,27 @@
       }
     ]
   },
+  "nas.cs201x_confirm.daemon-fails-500": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Fan daemon did not start: no ports"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Fan daemon did not start: no ports\"}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["cs201x", "confirm", "fan1"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
+      }
+    ]
+  },
   "nas.cs201x_forget.ok": {
     "status": 200,
     "headers": {
@@ -2752,6 +2833,10 @@
       {
         "tool": "fan",
         "args": ["cs201x", "forget"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
       }
     ]
   },
@@ -3002,6 +3087,1899 @@
       }
     ]
   },
+  "nas.mqtt_get.defaults": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.connected": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "connected",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"connected\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.connecting": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "connecting",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"connecting\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.failed": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "failed",
+      "reason": "dial tcp 192.168.40.99:1883: connect: no route to host"
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"failed\",\"reason\":\"dial tcp 192.168.40.99:1883: connect: no route to host\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.failed-login": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "failed",
+      "reason": "connection refused: bad user name or password (code 4)"
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"failed\",\"reason\":\"connection refused: bad user name or password (code 4)\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.failed-reason-long": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "failed",
+      "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"failed\",\"reason\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.failed-without-reason": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "failed",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"failed\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.failed-reason-non-ascii": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "failed",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"failed\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.state-unknown-word": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "unknown",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"unknown\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.state-garbage": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "unknown",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"unknown\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.state-empty-file": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "unknown",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"unknown\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.no-status-file-while-running": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": true,
+      "connection": "unknown",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":true,\"connection\":\"unknown\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.status-file-while-stopped": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_test.connected": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"secret\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.keeps-saved-password": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"secret\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.typed-password-wins": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"typed\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.cleared-password-not-used": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.saved-password-stays-with-its-broker": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"other.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.saved-password-stays-with-its-user": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"someone\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.tls-on-default-port": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":0,\"tls\":true,\"user\":\"nas\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.no-saved-settings": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"10.0.0.5\",\"port\":1883,\"tls\":false,\"user\":\"\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.refused": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": false,
+      "reason": "connection refused: bad user name or password (code 4)"
+    },
+    "raw": "{\"ok\":true,\"connected\":false,\"reason\":\"connection refused: bad user name or password (code 4)\"}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.reason-too-long": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": false,
+      "reason": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    "raw": "{\"ok\":true,\"connected\":false,\"reason\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.tool-refuses-409": {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "no MQTT host to test"
+    },
+    "raw": "{\"ok\":false,\"error\":\"no MQTT host to test\"}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.tool-gives-no-answer-409": {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "The fan tool gave no answer"
+    },
+    "raw": "{\"ok\":false,\"error\":\"The fan tool gave no answer\"}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.tool-silent-failure-409": {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "The fan tool gave no answer"
+    },
+    "raw": "{\"ok\":false,\"error\":\"The fan tool gave no answer\"}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.host-missing": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.host-space": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.host-with-port": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.port-too-big": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_port"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_port\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.port-text": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_port"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_port\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.user-quote": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_user"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_user\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.pass-interpolation": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_pass"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_pass\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.tls-missing": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_tls"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_tls\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.tls-2": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_tls"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_tls\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.host-ipv6": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "fe80::1",
+      "port": 1883,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"fe80::1\",\"port\":1883,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"fe80::1\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.host-ipv6-loopback": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "::1",
+      "port": 1883,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"::1\",\"port\":1883,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"::1\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.host-ipv6-with-ipv4-tail": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "::ffff:192.168.1.5",
+      "port": 1883,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"::ffff:192.168.1.5\",\"port\":1883,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"::ffff:192.168.1.5\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.host-ipv6-brackets": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.host-ipv6-zone": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.host-ipv6-too-many-groups": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_test.ipv6": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "connected": true
+    },
+    "raw": "{\"ok\":true,\"connected\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["mqtt-test", "--stdin"],
+        "stdin": "{\"host\":\"2001:db8::10\",\"port\":0,\"tls\":false,\"user\":\"\",\"pass\":\"\"}"
+      }
+    ]
+  },
+  "nas.mqtt_test.ipv6-brackets": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_get.configured-running": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 8883,
+      "tls": true,
+      "user": "nas",
+      "pass_set": true,
+      "name": "tower",
+      "interval": 10,
+      "control": true,
+      "control_updates": true,
+      "control_containers": true,
+      "running": true,
+      "connection": "unknown",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":8883,\"tls\":true,\"user\":\"nas\",\"pass_set\":true,\"name\":\"tower\",\"interval\":10,\"control\":true,\"control_updates\":true,\"control_containers\":true,\"running\":true,\"connection\":\"unknown\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.v2-file": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 8883,
+      "tls": true,
+      "user": "nas",
+      "pass_set": true,
+      "name": "tower",
+      "interval": 10,
+      "control": true,
+      "control_updates": true,
+      "control_containers": true,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":8883,\"tls\":true,\"user\":\"nas\",\"pass_set\":true,\"name\":\"tower\",\"interval\":10,\"control\":true,\"control_updates\":true,\"control_containers\":true,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_get.invalid-values": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": false,
+      "name": "mynas",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":false,\"name\":\"mynas\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.ok-full": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.ok-all-on": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 8883,
+      "tls": true,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": true,
+      "control_updates": true,
+      "control_containers": true,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":8883,\"tls\":true,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":true,\"control_updates\":true,\"control_containers\":true,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mqtt_control=\"1\"\nmqtt_control_containers=\"1\"\nmqtt_control_updates=\"1\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"8883\"\nmqtt_tls=\"1\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.defaults-remove-keys": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": null,
+      "tls": false,
+      "user": "",
+      "pass_set": true,
+      "name": "",
+      "interval": null,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":null,\"tls\":false,\"user\":\"\",\"pass_set\":true,\"name\":\"\",\"interval\":null,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mode=\"quiet\"\nmqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_pass=\"secret\"\nmqtt_tls=\"0\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.disabled-without-host": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "host": "",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"host\":\"\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"0\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.keeps-password": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": true,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":true,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mode=\"quiet\"\nmqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_pass=\"secret\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.new-password": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": true,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":true,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mode=\"quiet\"\nmqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_pass=\"new pass: ü#;\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.clear-password": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mode=\"quiet\"\nmqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.clear-wins-over-password": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mode=\"quiet\"\nmqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.keeps-other-settings-v1": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "cpu_curve=\"40:30,60:50\"\nmin_pct=\"30\"\nmode=\"custom\"\nmqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.keeps-v2-file": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "cfg_version=\"2\"\nmode=\"quiet\"\nmqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\nquiet_enabled=\"1\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.start-fails-reported": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": "",
+      "start_failed": "ERROR: MQTT publisher did not start: no route to host"
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\",\"start_failed\":\"ERROR: MQTT publisher did not start: no route to host\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.stop-fails-ignored": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "host": "broker.lan",
+      "port": 1883,
+      "tls": false,
+      "user": "nas",
+      "pass_set": false,
+      "name": "tower",
+      "interval": 10,
+      "control": false,
+      "control_updates": false,
+      "control_containers": false,
+      "running": false,
+      "connection": "off",
+      "reason": ""
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"host\":\"broker.lan\",\"port\":1883,\"tls\":false,\"user\":\"nas\",\"pass_set\":false,\"name\":\"tower\",\"interval\":10,\"control\":false,\"control_updates\":false,\"control_containers\":false,\"running\":false,\"connection\":\"off\",\"reason\":\"\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "mqtt_control=\"0\"\nmqtt_control_containers=\"0\"\nmqtt_control_updates=\"0\"\nmqtt_enabled=\"1\"\nmqtt_host=\"broker.lan\"\nmqtt_interval=\"10\"\nmqtt_name=\"tower\"\nmqtt_port=\"1883\"\nmqtt_tls=\"0\"\nmqtt_user=\"nas\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["mqtt-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["mqtt-status"]
+      }
+    ]
+  },
+  "nas.mqtt_set.unwritable-500": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "/boot/config/plugins/ugreen-nas-control/fan.cfg is not writable"
+    },
+    "raw": "{\"ok\":false,\"error\":\"/boot/config/plugins/ugreen-nas-control/fan.cfg is not writable\"}",
+    "calls": [],
+    "phpErrors": [
+      "Warning:  file_put_contents(/boot/config/plugins/ugreen-nas-control/fan.cfg.<pid>.tmp): Failed to open stream: Not a directory in /usr/local/emhttp/plugins/ugreen-nas-control/api.php"
+    ]
+  },
+  "nas.mqtt_set.enabled-without-host": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.missing-flag": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_tls"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_tls\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.flag-not-01": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_control"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_control\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.flag-array": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_control_updates"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_control_updates\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.host-space": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.host-port-inside": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.host-too-long": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.host-injection": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_host"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_host\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.port-zero": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_port"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_port\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.port-too-big": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_port"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_port\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.port-text": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_port"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_port\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.port-sign": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_port"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_port\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.port-leading-zero": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_port"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_port\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.interval-low": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_interval"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_interval\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.interval-high": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_interval"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_interval\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.interval-text": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_interval"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_interval\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.name-space": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_name"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_name\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.name-slash": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_name"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_name\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.name-wildcard": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_name"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_name\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.name-too-long": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_name"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_name\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.user-quote": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_user"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_user\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.user-backslash": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_user"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_user\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.user-newline": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_user"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_user\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.user-too-long": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_user"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_user\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.user-invalid-utf8": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_user"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_user\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.pass-quote": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_pass"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_pass\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.pass-backslash": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_pass"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_pass\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.pass-interpolation": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_pass"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_pass\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.pass-newline": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_pass"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_pass\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.pass-too-long": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_pass"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_pass\"}",
+    "calls": []
+  },
+  "nas.mqtt_set.pass-array": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value for mqtt_pass"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value for mqtt_pass\"}",
+    "calls": []
+  },
   "nas.panel_buttons.ok": {
     "status": 200,
     "headers": {
@@ -3204,6 +5182,306 @@
         "tool": "nas",
         "args": ["panel", "beep", "--ms", "200"]
       }
+    ]
+  },
+  "nas.panel_power.get-default": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "hold": 1.5
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"hold\":1.5}",
+    "calls": []
+  },
+  "nas.panel_power.get-on": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "hold": 2.5
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"hold\":2.5}",
+    "calls": []
+  },
+  "nas.panel_power.get-bad-hold": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "hold": 1.5
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"hold\":1.5}",
+    "calls": []
+  },
+  "nas.panel_power.set-on": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "hold": 1.5
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"hold\":1.5}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "panel_power_shutdown=\"1\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["power-start"]
+      }
+    ]
+  },
+  "nas.panel_power.set-on-hold": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "hold": 2
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"hold\":2}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "panel_power_hold=\"2\"\npanel_power_shutdown=\"1\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["power-start"]
+      }
+    ]
+  },
+  "nas.panel_power.set-hold-min": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "hold": 1
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"hold\":1}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "panel_power_hold=\"1\"\npanel_power_shutdown=\"1\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["power-start"]
+      }
+    ]
+  },
+  "nas.panel_power.set-hold-max": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": true,
+      "hold": 3
+    },
+    "raw": "{\"ok\":true,\"enabled\":true,\"hold\":3}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "panel_power_hold=\"3\"\npanel_power_shutdown=\"1\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["power-start"]
+      }
+    ]
+  },
+  "nas.panel_power.set-off": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "enabled": false,
+      "hold": 2
+    },
+    "raw": "{\"ok\":true,\"enabled\":false,\"hold\":2}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "panel_power_hold=\"2\"\npanel_power_shutdown=\"0\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      }
+    ]
+  },
+  "nas.panel_power.set-missing": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.panel_power.set-text": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.panel_power.set-hold-too-short": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.panel_power.set-hold-too-long": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.panel_power.set-hold-four": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.panel_power.set-hold-text": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.panel_power.refused-409-settings-back": {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Power button watcher did not start: the buttons of the DXP4800 Plus are not confirmed by users yet"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Power button watcher did not start: the buttons of the DXP4800 Plus are not confirmed by users yet\"}",
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["power-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      }
+    ]
+  },
+  "nas.panel_power.refused-409-no-file-before": {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "open /dev/mem: permission denied"
+    },
+    "raw": "{\"ok\":false,\"error\":\"open /dev/mem: permission denied\"}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "panel_power_shutdown=\"0\"\n"
+    },
+    "calls": [
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["power-start"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["power-stop"]
+      }
+    ]
+  },
+  "nas.panel_power.unwritable-500": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "/boot/config/plugins/ugreen-nas-control/fan.cfg is not writable"
+    },
+    "raw": "{\"ok\":false,\"error\":\"/boot/config/plugins/ugreen-nas-control/fan.cfg is not writable\"}",
+    "calls": [],
+    "phpErrors": [
+      "Warning:  file_put_contents(/boot/config/plugins/ugreen-nas-control/fan.cfg.<pid>.tmp): Failed to open stream: No such file or directory in /usr/local/emhttp/plugins/ugreen-nas-control/api.php"
     ]
   },
   "nas.mode.quiet-new-file": {
@@ -4281,6 +6559,611 @@
       "Warning:  file_put_contents(/boot/config/plugins/ugreen-nas-control/fan.cfg.<pid>.tmp): Failed to open stream: No such file or directory in /usr/local/emhttp/plugins/ugreen-nas-control/api.php"
     ]
   },
+  "nas.unit.f": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true
+    },
+    "raw": "{\"ok\":true}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "ui_theme=\"dark\"\nui_unit=\"f\"\n"
+    },
+    "calls": []
+  },
+  "nas.unit.c": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true
+    },
+    "raw": "{\"ok\":true}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "ui_unit=\"c\"\n"
+    },
+    "calls": []
+  },
+  "nas.unit.invalid": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid unit"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid unit\"}",
+    "calls": []
+  },
+  "nas.unit.upper-case": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid unit"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid unit\"}",
+    "calls": []
+  },
+  "nas.unit.long-name": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid unit"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid unit\"}",
+    "calls": []
+  },
+  "nas.unit.missing": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid unit"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid unit\"}",
+    "calls": []
+  },
+  "nas.unit.empty": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid unit"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid unit\"}",
+    "calls": []
+  },
+  "nas.unit.array": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid unit"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid unit\"}",
+    "calls": [],
+    "phpErrors": ["Warning:  Array to string conversion in /usr/local/emhttp/plugins/ugreen-nas-control/api.php"]
+  },
+  "nas.unit.unwritable-500": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "/boot/config/plugins/ugreen-nas-control/fan.cfg is not writable"
+    },
+    "raw": "{\"ok\":false,\"error\":\"/boot/config/plugins/ugreen-nas-control/fan.cfg is not writable\"}",
+    "calls": [],
+    "phpErrors": [
+      "Warning:  file_put_contents(/boot/config/plugins/ugreen-nas-control/fan.cfg.<pid>.tmp): Failed to open stream: No such file or directory in /usr/local/emhttp/plugins/ugreen-nas-control/api.php"
+    ]
+  },
+  "nas.status.unit-f": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "model": "DXP6800 Pro",
+      "daemon": {
+        "time": 1759999995,
+        "quiet_active": false,
+        "job": "",
+        "cap": null
+      },
+      "conflicts": [],
+      "fans": [
+        {
+          "id": "fan1",
+          "rpm": 1200,
+          "pct": 35
+        },
+        {
+          "id": "fan2",
+          "rpm": 0,
+          "pct": 0
+        }
+      ],
+      "temps": {
+        "cpu": 41.5,
+        "case": 33
+      },
+      "fan_control": true,
+      "running": true,
+      "version": "2026.10.30",
+      "led": {
+        "enabled": true,
+        "supported": true,
+        "blocker": ""
+      },
+      "settings": {
+        "mode": "standard",
+        "cpu_curve": "",
+        "case_curve": "",
+        "min_pct": 25,
+        "cpu_crit": 90,
+        "disk_crit": 55,
+        "nvme_offset": 15,
+        "stall_notify": true,
+        "fan_control": true,
+        "case_follows_cpu": false,
+        "ignore_drives": [],
+        "ui_lang": "auto",
+        "ui_theme": "dark",
+        "ui_unit": "f",
+        "ui_unit_both": false,
+        "fan_config": {
+          "mode": "standard",
+          "version": 2
+        }
+      }
+    },
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"f\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["led-status"]
+      }
+    ]
+  },
+  "nas.status.unit-garbage": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "model": "DXP6800 Pro",
+      "daemon": {
+        "time": 1759999995,
+        "quiet_active": false,
+        "job": "",
+        "cap": null
+      },
+      "conflicts": [],
+      "fans": [
+        {
+          "id": "fan1",
+          "rpm": 1200,
+          "pct": 35
+        },
+        {
+          "id": "fan2",
+          "rpm": 0,
+          "pct": 0
+        }
+      ],
+      "temps": {
+        "cpu": 41.5,
+        "case": 33
+      },
+      "fan_control": true,
+      "running": true,
+      "version": "2026.10.30",
+      "led": {
+        "enabled": true,
+        "supported": true,
+        "blocker": ""
+      },
+      "settings": {
+        "mode": "standard",
+        "cpu_curve": "",
+        "case_curve": "",
+        "min_pct": 25,
+        "cpu_crit": 90,
+        "disk_crit": 55,
+        "nvme_offset": 15,
+        "stall_notify": true,
+        "fan_control": true,
+        "case_follows_cpu": false,
+        "ignore_drives": [],
+        "ui_lang": "auto",
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
+        "fan_config": {
+          "mode": "standard",
+          "version": 2
+        }
+      }
+    },
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["led-status"]
+      }
+    ]
+  },
+  "nas.status.unit-default": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "model": "DXP6800 Pro",
+      "daemon": {
+        "time": 1759999995,
+        "quiet_active": false,
+        "job": "",
+        "cap": null
+      },
+      "conflicts": [],
+      "fans": [
+        {
+          "id": "fan1",
+          "rpm": 1200,
+          "pct": 35
+        },
+        {
+          "id": "fan2",
+          "rpm": 0,
+          "pct": 0
+        }
+      ],
+      "temps": {
+        "cpu": 41.5,
+        "case": 33
+      },
+      "fan_control": true,
+      "running": true,
+      "version": "2026.10.30",
+      "led": {
+        "enabled": true,
+        "supported": true,
+        "blocker": ""
+      },
+      "settings": {
+        "mode": "standard",
+        "cpu_curve": "",
+        "case_curve": "",
+        "min_pct": 25,
+        "cpu_crit": 90,
+        "disk_crit": 55,
+        "nvme_offset": 15,
+        "stall_notify": true,
+        "fan_control": true,
+        "case_follows_cpu": false,
+        "ignore_drives": [],
+        "ui_lang": "auto",
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
+        "fan_config": {
+          "mode": "standard",
+          "version": 2
+        }
+      }
+    },
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["led-status"]
+      }
+    ]
+  },
+  "nas.unit_both.on": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true
+    },
+    "raw": "{\"ok\":true}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "ui_unit=\"f\"\nui_unit_both=\"1\"\n"
+    },
+    "calls": []
+  },
+  "nas.unit_both.off": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true
+    },
+    "raw": "{\"ok\":true}",
+    "files": {
+      "/boot/config/plugins/ugreen-nas-control/fan.cfg": "ui_unit_both=\"0\"\n"
+    },
+    "calls": []
+  },
+  "nas.unit_both.invalid": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.unit_both.word": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.unit_both.missing": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.unit_both.empty": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": []
+  },
+  "nas.unit_both.array": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Invalid value"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Invalid value\"}",
+    "calls": [],
+    "phpErrors": ["Warning:  Array to string conversion in /usr/local/emhttp/plugins/ugreen-nas-control/api.php"]
+  },
+  "nas.unit_both.unwritable-500": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "/boot/config/plugins/ugreen-nas-control/fan.cfg is not writable"
+    },
+    "raw": "{\"ok\":false,\"error\":\"/boot/config/plugins/ugreen-nas-control/fan.cfg is not writable\"}",
+    "calls": [],
+    "phpErrors": [
+      "Warning:  file_put_contents(/boot/config/plugins/ugreen-nas-control/fan.cfg.<pid>.tmp): Failed to open stream: No such file or directory in /usr/local/emhttp/plugins/ugreen-nas-control/api.php"
+    ]
+  },
+  "nas.status.unit-both": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "model": "DXP6800 Pro",
+      "daemon": {
+        "time": 1759999995,
+        "quiet_active": false,
+        "job": "",
+        "cap": null
+      },
+      "conflicts": [],
+      "fans": [
+        {
+          "id": "fan1",
+          "rpm": 1200,
+          "pct": 35
+        },
+        {
+          "id": "fan2",
+          "rpm": 0,
+          "pct": 0
+        }
+      ],
+      "temps": {
+        "cpu": 41.5,
+        "case": 33
+      },
+      "fan_control": true,
+      "running": true,
+      "version": "2026.10.30",
+      "led": {
+        "enabled": true,
+        "supported": true,
+        "blocker": ""
+      },
+      "settings": {
+        "mode": "standard",
+        "cpu_curve": "",
+        "case_curve": "",
+        "min_pct": 25,
+        "cpu_crit": 90,
+        "disk_crit": 55,
+        "nvme_offset": 15,
+        "stall_notify": true,
+        "fan_control": true,
+        "case_follows_cpu": false,
+        "ignore_drives": [],
+        "ui_lang": "auto",
+        "ui_theme": "dark",
+        "ui_unit": "f",
+        "ui_unit_both": true,
+        "fan_config": {
+          "mode": "standard",
+          "version": 2
+        }
+      }
+    },
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"f\",\"ui_unit_both\":true,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["led-status"]
+      }
+    ]
+  },
+  "nas.status.unit-both-garbage": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true,
+      "model": "DXP6800 Pro",
+      "daemon": {
+        "time": 1759999995,
+        "quiet_active": false,
+        "job": "",
+        "cap": null
+      },
+      "conflicts": [],
+      "fans": [
+        {
+          "id": "fan1",
+          "rpm": 1200,
+          "pct": 35
+        },
+        {
+          "id": "fan2",
+          "rpm": 0,
+          "pct": 0
+        }
+      ],
+      "temps": {
+        "cpu": 41.5,
+        "case": 33
+      },
+      "fan_control": true,
+      "running": true,
+      "version": "2026.10.30",
+      "led": {
+        "enabled": true,
+        "supported": true,
+        "blocker": ""
+      },
+      "settings": {
+        "mode": "standard",
+        "cpu_curve": "",
+        "case_curve": "",
+        "min_pct": 25,
+        "cpu_crit": 90,
+        "disk_crit": 55,
+        "nvme_offset": 15,
+        "stall_notify": true,
+        "fan_control": true,
+        "case_follows_cpu": false,
+        "ignore_drives": [],
+        "ui_lang": "auto",
+        "ui_theme": "dark",
+        "ui_unit": "c",
+        "ui_unit_both": false,
+        "fan_config": {
+          "mode": "standard",
+          "version": 2
+        }
+      }
+    },
+    "raw": "{\"ok\":true,\"model\":\"DXP6800 Pro\",\"daemon\":{\"time\":1759999995,\"quiet_active\":false,\"job\":\"\",\"cap\":null},\"conflicts\":[],\"fans\":[{\"id\":\"fan1\",\"rpm\":1200,\"pct\":35},{\"id\":\"fan2\",\"rpm\":0,\"pct\":0}],\"temps\":{\"cpu\":41.5,\"case\":33},\"fan_control\":true,\"running\":true,\"version\":\"2026.10.30\",\"led\":{\"enabled\":true,\"supported\":true,\"blocker\":\"\"},\"settings\":{\"mode\":\"standard\",\"cpu_curve\":\"\",\"case_curve\":\"\",\"min_pct\":25,\"cpu_crit\":90,\"disk_crit\":55,\"nvme_offset\":15,\"stall_notify\":true,\"fan_control\":true,\"case_follows_cpu\":false,\"ignore_drives\":[],\"ui_lang\":\"auto\",\"ui_theme\":\"dark\",\"ui_unit\":\"c\",\"ui_unit_both\":false,\"fan_config\":{\"mode\":\"standard\",\"version\":2}}}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["status"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["led-status"]
+      }
+    ]
+  },
   "nas.fan_control.on": {
     "status": 200,
     "headers": {
@@ -4728,6 +7611,10 @@
       {
         "tool": "fan",
         "args": ["probe-fans", "confirm", "pwm2=cpu", "pwm3=case"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
       }
     ]
   },
@@ -4825,6 +7712,27 @@
       }
     ]
   },
+  "nas.fan_probe_confirm.daemon-fails-500": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": false,
+      "error": "Fan daemon did not start: no ports"
+    },
+    "raw": "{\"ok\":false,\"error\":\"Fan daemon did not start: no ports\"}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["probe-fans", "confirm", "pwm2=cpu"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
+      }
+    ]
+  },
   "nas.fan_probe_forget.ok": {
     "status": 200,
     "headers": {
@@ -4838,6 +7746,10 @@
       {
         "tool": "fan",
         "args": ["probe-fans", "forget"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
       }
     ]
   },
@@ -4855,6 +7767,26 @@
       {
         "tool": "fan",
         "args": ["probe-fans", "forget"]
+      }
+    ]
+  },
+  "nas.fan_probe_forget.restart-refused-is-ok": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "ok": true
+    },
+    "raw": "{\"ok\":true}",
+    "calls": [
+      {
+        "tool": "fan",
+        "args": ["probe-fans", "forget"]
+      },
+      {
+        "tool": "ctl",
+        "args": ["restart"]
       }
     ]
   },

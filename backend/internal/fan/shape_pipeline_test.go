@@ -236,3 +236,42 @@ func TestSensorSourceMax(t *testing.T) {
 		}
 	}
 }
+
+// Disks that are all in standby are normal operation: the group still follows on_missing, but nothing is reported as
+// missing (no log, no notification). An awake disk without a reading, or an absent one, is a fault and is reported.
+func TestSpunDownDiskInputIsNotMissing(t *testing.T) {
+	temp := 40
+	up := Disk{Name: "disk2", Temp: &temp}
+	asleep := func(name string) Disk { return Disk{Name: name, Standby: true} }
+	cases := []struct {
+		name    string
+		input   string
+		disks   []Disk
+		missing bool
+	}{
+		{"all selected asleep", "disk_max:disk1+disk2", []Disk{asleep("disk1"), asleep("disk2")}, false},
+		{"avg all asleep", "disk_avg:disk1+disk2", []Disk{asleep("disk1"), asleep("disk2")}, false},
+		{"no names, all asleep", "disk_max", []Disk{asleep("disk1"), asleep("disk2")}, false},
+		{"unselected disk awake", "disk_max:disk1", []Disk{asleep("disk1"), up}, false},
+		{"awake without reading", "disk_max:disk1+disk2", []Disk{asleep("disk1"), {Name: "disk2"}}, true},
+		{"selected disk absent", "disk_max:disk1+disk9", []Disk{asleep("disk1")}, true},
+		{"no disks at all", "disk_max:disk1", nil, true},
+	}
+	for _, tc := range cases {
+		c := cfgFrom(t, v2Base+"case_input=\""+tc.input+"\"\ncase_on_missing=\"curve_low\"\n")
+		s := Sensors{Disks: tc.disks}
+		cpu := 40
+		s.CPU = &cpu
+		p := newController().step(context.Background(), tickIn{Cfg: c, Sens: s, In: sensorSource{c, s}, Now: mon3pm, Dt: dt2, IDs: ids4})
+		if got := len(p.Missing) > 0; got != tc.missing {
+			t.Errorf("%s: missing %v, want %v", tc.name, p.Missing, tc.missing)
+		}
+		d := p.Drive["fan3"]
+		if tc.missing && (d.Source != SrcMissing || d.Mods&ModMissing == 0) || !tc.missing && (d.Source != SrcIdle || d.Mods&ModMissing != 0) {
+			t.Errorf("%s: drive %+v", tc.name, d)
+		}
+		if p.Out["fan3"] != 25 {
+			t.Errorf("%s: fan3 %d %%, want the curve low point (25)", tc.name, p.Out["fan3"])
+		}
+	}
+}

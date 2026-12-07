@@ -17,7 +17,7 @@ default:
 
 # Everything CI runs
 [group('check')]
-check: _deps fmt-check go-lint go-vet go-test parity sh-lint php-lint xml-lint web-check plg-check changes-check generated-check models-check workflows-lint docs-check kernel-canary-test
+check: _deps fmt-check go-lint go-vet go-test parity sh-lint php-lint xml-lint web-check plg-check changes-check generated-check models-check workflows-lint workflows-policy-test docs-check kernel-canary-test fmt-hint-test
 
 # Format everything (writes files): Bun (TS/JS/CSS/HTML/JSON/YAML/Markdown), Go, shell, PHP, XML, Nix
 [group('check')]
@@ -147,6 +147,7 @@ plg-serve version='' host='': go-build web-build
 [group('plugin')]
 plg-check: _deps
     bun plugin/tools/plg.ts check
+    bun test plugin/tools/release-notes.test.ts
 
 [group('plugin')]
 changes-check:
@@ -155,6 +156,13 @@ changes-check:
 [group('plugin')]
 workflows-lint:
     if ls .github/workflows/*.yml >/dev/null 2>&1; then actionlint; else echo "skip: no .github/workflows"; fi
+    bun scripts/workflows-policy.ts
+
+# Tests of the workflow policy lint
+[group('check')]
+workflows-policy-test:
+    bun test scripts/workflows-policy.test.ts
+    bun test scripts/release-issues.test.ts
 
 # Fake Unraid on php -S around the plugin files, API from the fixture of one model in web/models/: just harness dxp4800-gt
 [group('dev')]
@@ -223,7 +231,7 @@ generated-check:
 # --old [ref] compares with the hand-written pre-5.0 UI of a ref (default upstream/main; needs src/web/js), --update rewrites the golden file
 [group('web')]
 e2e *args: web-build
-    bun web/tools/e2e/run.ts {{ args }}
+    TZ=Europe/Berlin bun web/tools/e2e/run.ts {{ args }}
 
 # Use the repo's git hooks (.github/hooks/pre-commit: staged-only format and syntax checks)
 [group('check')]
@@ -239,6 +247,11 @@ site-preview *args: web-build
 [group('check')]
 kernel-canary-test:
     bun test scripts/kernel-canary.test.ts
+
+# Unit tests of the CI format-check hint (fake commands)
+[group('check')]
+fmt-hint-test:
+    bun test scripts/fmt-hint.test.ts
 
 # Newest Unraid kernel config against what the plugin relies on (docs/decisions.md); needs network; --issue opens or updates the GitHub issue (weekly in kernel-canary.yml)
 [group('check')]
